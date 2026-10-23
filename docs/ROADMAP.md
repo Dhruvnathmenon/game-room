@@ -25,7 +25,7 @@ Branch per task: `<owner>/<task-slug>`. Edit this table in the same PR.
 | Mode: acronyms, captions, "real or fake" | either | | todo |
 | Stats and leaderboard page from `profiles` | either | | todo |
 | Unit tests for `engine.ts` (vitest) | either | | todo |
-| Game #2 | either | | todo |
+| Game #2: Impostor (Undercover - Local Pass & Play + Online) | antigravity | antigravity | done |
 
 ## Ideas parking lot
 - Spectator mode, reactions, room chat
