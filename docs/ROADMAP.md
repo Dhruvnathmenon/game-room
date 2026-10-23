@@ -6,16 +6,16 @@ Branch per task: `<owner>/<task-slug>`. Edit this table in the same PR.
 ## Setup (one time, by you)
 | Task | Owner | Status |
 |---|---|---|
-| Create Supabase project, run `supabase/schema.sql`, copy URL + anon key | you | todo |
-| Create `.env.local` from `.env.example` | you | todo |
-| `npm run seed` then `npm run import:trivia` | you or claude | todo |
-| Push repo to GitHub, connect Netlify, add the two env vars | you | todo |
+| Create Supabase project, run `supabase/schema.sql`, copy URL + anon key | claude | done |
+| Create `.env.local` from `.env.example` | claude | done |
+| `npm run seed` then `npm run import:trivia` | claude | done (3,000+ questions) |
+| Push repo to GitHub, connect Netlify, add the two env vars | you + claude | done |
 
 ## Build
 | Task | Good for | Owner | Status |
 |---|---|---|---|
 | Hub, profiles, rooms, full Get Psyched game loop (local transport) | claude | claude | done |
-| Test the Supabase transport end to end with real devices | claude | | todo |
+| Test the Supabase transport end to end with real devices | claude | | doing (3 tabs verified, phones pending) |
 | Host migration: if the host drops, next player takes over | claude | | todo |
 | Rejoin after refresh (restore player state from a snapshot) | claude | | todo |
 | Sound effects and haptics (tap, lock, reveal, win) | antigravity | | todo |
