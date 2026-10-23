@@ -11,6 +11,7 @@
     "import:trivia": "node scripts/import-opentdb.mjs"
   },
   "dependencies": {
+    "@netlify/functions": "^2.8.2",
     "@supabase/supabase-js": "^2.45.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
