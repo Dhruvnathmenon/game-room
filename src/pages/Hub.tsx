@@ -43,11 +43,16 @@ export function Hub() {
           <strong>{PSYCH_NAME}</strong>
           <span>Fake answers. Real laughs.</span>
         </Link>
-        <div className="game-card soon">
-          <span className="game-emoji">🎲</span>
-          <strong>Next game</strong>
-          <span>Coming soon</span>
-        </div>
+        <Link
+          to="/impostor"
+          className="game-card"
+          style={{ background: 'linear-gradient(160deg,#0ea5e9,#0284c7)' }}
+          onClick={() => sound.tap()}
+        >
+          <span className="game-emoji">🕵️</span>
+          <strong>Undercover</strong>
+          <span>Spot the fake word. Catch the spy.</span>
+        </Link>
       </div>
       {edit && <ProfileEditor onDone={() => setEdit(false)} onCancel={() => setEdit(false)} />}
     </main>

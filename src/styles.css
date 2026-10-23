@@ -183,3 +183,178 @@ select { background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 0; bo
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
+
+/* ================= Impostor / Undercover ================= */
+.impostor-bg {
+  background: linear-gradient(180deg, #182234 0%, #0b111c 100%);
+}
+
+.spy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  color: #fda4af;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  align-self: center;
+}
+
+.secret-card {
+  background: #1e293b;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 240px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.secret-word {
+  font-size: 38px;
+  font-weight: 900;
+  color: #38bdf8;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(56, 189, 248, 0.4);
+  word-break: break-word;
+}
+
+.hold-btn {
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: 900;
+  width: 100%;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 6px 0 #991b1b;
+  touch-action: manipulation;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.hold-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #991b1b;
+}
+
+.speaker-spotlight {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 24px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.role-tag {
+  font-size: 13px;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.role-tag.impostor {
+  background: #ef4444;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+}
+
+.role-tag.civilian {
+  background: #10b981;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.5);
+}
+
+.role-tag.mrWhite {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.elim-card {
+  border-radius: 24px;
+  padding: 26px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.elim-card.impostor {
+  background: linear-gradient(160deg, #7f1d1d 0%, #450a0a 100%);
+  border-color: #ef4444;
+}
+
+.elim-card.civilian {
+  background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
+  border-color: #10b981;
+}
+
+.candidate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.candidate-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 80ms, border-color 120ms;
+}
+
+.candidate-card:active {
+  transform: scale(0.96);
+  border-color: #38bdf8;
+}
+
+.candidate-card.picked {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+
+.btn.danger {
+  background: #ef4444;
+  color: #fff;
+  box-shadow: 0 5px 0 #b91c1c;
+}
