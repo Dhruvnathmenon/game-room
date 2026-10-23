@@ -1,0 +1,72 @@
+{
+  "decks": [
+    {
+      "id": "wild-facts",
+      "name": "Wild Facts",
+      "blurb": "True facts that sound fake. Invent a believable lie and fool your friends.",
+      "color": "#e8892b",
+      "emoji": "🤯",
+      "questions": [
+        { "prompt": "A group of flamingos is called a ____.", "answer": "flamboyance" },
+        { "prompt": "Honey never spoils. Archaeologists have found edible honey in ancient ____ tombs.", "answer": "Egyptian" },
+        { "prompt": "Octopuses have this many hearts: ____.", "answer": "three" },
+        { "prompt": "The shortest war in recorded history, between Britain and Zanzibar in 1896, lasted about ____ minutes.", "answer": "38" },
+        { "prompt": "Bananas are technically classified as a type of ____.", "answer": "berry" },
+        { "prompt": "Wombat poop is famously shaped like ____.", "answer": "cubes" },
+        { "prompt": "The only letter that does not appear in any US state name is ____.", "answer": "Q" },
+        { "prompt": "A day on Venus is longer than its ____.", "answer": "year" },
+        { "prompt": "Sea otters hold hands while sleeping so they do not ____.", "answer": "drift apart" },
+        { "prompt": "The Eiffel Tower can grow up to 15 cm taller in summer because of ____.", "answer": "thermal expansion of the iron" },
+        { "prompt": "A shrimp's heart is located in its ____.", "answer": "head" },
+        { "prompt": "Scotland's national animal is the ____.", "answer": "unicorn" },
+        { "prompt": "Cows have best friends and get stressed when they are ____.", "answer": "separated from them" },
+        { "prompt": "The inventor of the Pringles can, Fredric Baur, had his ashes buried in a ____.", "answer": "Pringles can" },
+        { "prompt": "Oxford University is older than the ____ Empire.", "answer": "Aztec" }
+      ]
+    },
+    {
+      "id": "odd-words",
+      "name": "Odd Words",
+      "blurb": "Real definitions of unusual words. Make up a word that sounds right.",
+      "color": "#3f9b3a",
+      "emoji": "📖",
+      "questions": [
+        { "prompt": "What does the word GONGOOZLER mean?", "answer": "A person who enjoys watching canal boats" },
+        { "prompt": "What does the word PETRICHOR mean?", "answer": "The smell of rain on dry earth" },
+        { "prompt": "What does the word DEFENESTRATE mean?", "answer": "To throw someone out of a window" },
+        { "prompt": "What does the word ULTRACREPIDARIAN mean?", "answer": "Someone who gives opinions on things they know nothing about" },
+        { "prompt": "What does the word ABSQUATULATE mean?", "answer": "To leave abruptly" },
+        { "prompt": "What does the word COLLYWOBBLES mean?", "answer": "A stomach ache or sudden nervousness" },
+        { "prompt": "What does the word SNOLLYGOSTER mean?", "answer": "A shrewd, unprincipled person" },
+        { "prompt": "What does the word BORBORYGMUS mean?", "answer": "A rumbling noise in the stomach" },
+        { "prompt": "What does the word QUOCKERWODGER mean?", "answer": "A wooden puppet, or a politician controlled by others" },
+        { "prompt": "What does the word TITTYNOPE mean?", "answer": "A small amount of something left over" },
+        { "prompt": "What does the word LIMERENCE mean?", "answer": "The state of being intensely infatuated with someone" },
+        { "prompt": "What does the word PETTIFOGGER mean?", "answer": "A lawyer who engages in petty quibbling" },
+        { "prompt": "What does the word SONDER mean?", "answer": "Realizing that every stranger has a life as complex as your own" },
+        { "prompt": "What does the word FLUMMOX mean?", "answer": "To bewilder or confuse" }
+      ]
+    },
+    {
+      "id": "what-it-stands-for",
+      "name": "Stands For",
+      "blurb": "Famous acronyms with surprising full names. Can you spot the real one?",
+      "color": "#1d8aa0",
+      "emoji": "🔤",
+      "questions": [
+        { "prompt": "SCUBA stands for ____.", "answer": "Self-Contained Underwater Breathing Apparatus" },
+        { "prompt": "RADAR stands for ____.", "answer": "Radio Detection And Ranging" },
+        { "prompt": "LASER stands for ____.", "answer": "Light Amplification by Stimulated Emission of Radiation" },
+        { "prompt": "SONAR stands for ____.", "answer": "Sound Navigation And Ranging" },
+        { "prompt": "NASA stands for ____.", "answer": "National Aeronautics and Space Administration" },
+        { "prompt": "SIM, as in SIM card, stands for ____.", "answer": "Subscriber Identity Module" },
+        { "prompt": "PIN, as in PIN number, stands for ____.", "answer": "Personal Identification Number" },
+        { "prompt": "ZIP, as in ZIP code, stands for ____.", "answer": "Zone Improvement Plan" },
+        { "prompt": "AWOL stands for ____.", "answer": "Absent Without Official Leave" },
+        { "prompt": "TASER stands for ____.", "answer": "Thomas A. Swift's Electric Rifle" },
+        { "prompt": "CAPTCHA stands for ____.", "answer": "Completely Automated Public Turing test to tell Computers and Humans Apart" },
+        { "prompt": "WiFi was not an acronym. The name was invented by a branding firm to sound like ____.", "answer": "Hi-Fi" }
+      ]
+    }
+  ]
+}

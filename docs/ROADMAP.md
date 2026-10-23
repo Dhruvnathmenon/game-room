@@ -1,0 +1,33 @@
+# Roadmap and task board
+
+Status: `todo`, `doing`, `done`. Owner: `claude`, `antigravity`, or `you`.
+Branch per task: `<owner>/<task-slug>`. Edit this table in the same PR.
+
+## Setup (one time, by you)
+| Task | Owner | Status |
+|---|---|---|
+| Create Supabase project, run `supabase/schema.sql`, copy URL + anon key | you | todo |
+| Create `.env.local` from `.env.example` | you | todo |
+| `npm run seed` then `npm run import:trivia` | you or claude | todo |
+| Push repo to GitHub, connect Netlify, add the two env vars | you | todo |
+
+## Build
+| Task | Good for | Owner | Status |
+|---|---|---|---|
+| Hub, profiles, rooms, full Get Psyched game loop (local transport) | claude | claude | done |
+| Test the Supabase transport end to end with real devices | claude | | todo |
+| Host migration: if the host drops, next player takes over | claude | | todo |
+| Rejoin after refresh (restore player state from a snapshot) | claude | | todo |
+| Sound effects and haptics (tap, lock, reveal, win) | antigravity | | todo |
+| Polish: animations, deck art, illustrated avatars, dark mode | antigravity | | todo |
+| Custom deck editor UI + CSV import | antigravity | | todo |
+| Custom modes API (`GameMode` interface: scoring, prompts, timers) | claude | | todo |
+| Mode: acronyms, captions, "real or fake" | either | | todo |
+| Stats and leaderboard page from `profiles` | either | | todo |
+| Unit tests for `engine.ts` (vitest) | either | | todo |
+| Game #2 | either | | todo |
+
+## Ideas parking lot
+- Spectator mode, reactions, room chat
+- Per-room custom house rules (points, round count, timers)
+- AI-generated questions through a free Netlify function
