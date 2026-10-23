@@ -18,7 +18,7 @@ Branch per task: `<owner>/<task-slug>`. Edit this table in the same PR.
 | Test the Supabase transport end to end with real devices | claude | | doing (3 tabs verified, phones pending) |
 | Host migration: if the host drops, next player takes over | claude | | todo |
 | Rejoin after refresh (restore player state from a snapshot) | claude | | todo |
-| Sound effects and haptics (tap, lock, reveal, win) | antigravity | | todo |
+| Sound effects and haptics (tap, lock, reveal, win) | antigravity | antigravity | done |
 | Polish: animations, deck art, illustrated avatars, dark mode | antigravity | | todo |
 | Custom deck editor UI + CSV import | antigravity | | todo |
 | Custom modes API (`GameMode` interface: scoring, prompts, timers) | claude | | todo |

@@ -4,6 +4,8 @@ import { HUB_NAME, PSYCH_NAME } from '../config';
 import { useProfile, getStats } from '../lib/profile';
 import { Avatar } from '../components/Avatar';
 import { ProfileEditor } from '../components/ProfileSheet';
+import { SoundToggle } from '../components/SoundToggle';
+import { sound } from '../lib/sound';
 
 export function Hub() {
   const me = useProfile()!;
@@ -13,15 +15,30 @@ export function Hub() {
     <main className="screen">
       <header className="topbar">
         <h1 className="title">{HUB_NAME}</h1>
-        <button className="icon-btn" onClick={() => setEdit(true)} aria-label="Edit profile">
-          <Avatar p={me} size={40} />
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <SoundToggle />
+          <button
+            className="icon-btn"
+            onClick={() => {
+              sound.tap();
+              setEdit(true);
+            }}
+            aria-label="Edit profile"
+          >
+            <Avatar p={me} size={40} />
+          </button>
+        </div>
       </header>
       <p className="muted center">
         {s.games} games · {s.wins} wins · {s.fooled} friends fooled
       </p>
       <div className="grid">
-        <Link to="/psych" className="game-card" style={{ background: 'linear-gradient(160deg,#ffb627,#ff7a3d)' }}>
+        <Link
+          to="/psych"
+          className="game-card"
+          style={{ background: 'linear-gradient(160deg,#ffb627,#ff7a3d)' }}
+          onClick={() => sound.tap()}
+        >
           <span className="game-emoji">🤪</span>
           <strong>{PSYCH_NAME}</strong>
           <span>Fake answers. Real laughs.</span>
