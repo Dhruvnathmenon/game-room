@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { PSYCH_NAME } from '../config';
 import { useDecks } from '../lib/decks';
 import { newCode } from '../games/psych/useRoom';
+import { SoundToggle } from '../components/SoundToggle';
+import { sound } from '../lib/sound';
 
 export function PsychHome() {
   const nav = useNavigate();
@@ -13,11 +15,11 @@ export function PsychHome() {
   return (
     <main className="screen psych-bg">
       <header className="topbar">
-        <Link to="/" className="icon-btn" aria-label="Back to hub">
+        <Link to="/" className="icon-btn" aria-label="Back to hub" onClick={() => sound.tap()}>
           ‹
         </Link>
         <h1 className="title">{PSYCH_NAME}!</h1>
-        <span style={{ width: 44 }} />
+        <SoundToggle />
       </header>
 
       <div className="carousel" role="list">
@@ -27,7 +29,10 @@ export function PsychHome() {
             role="listitem"
             className="deck-card"
             style={{ background: d.color }}
-            onClick={() => nav('/psych/decks', { state: { open: d.id } })}
+            onClick={() => {
+              sound.select();
+              nav('/psych/decks', { state: { open: d.id } });
+            }}
           >
             <span className="deck-emoji">{d.emoji}</span>
             <strong>{d.name}</strong>
@@ -36,28 +41,46 @@ export function PsychHome() {
       </div>
 
       <div className="stack bottom">
-        <button className="btn primary" onClick={() => setJoining(true)}>
+        <button
+          className="btn primary"
+          onClick={() => {
+            sound.tap();
+            setJoining(true);
+          }}
+        >
           Join Game
         </button>
         <button
           className="btn light"
-          onClick={() => nav(`/psych/room/${newCode()}`, { state: { host: { deck: decks[0] } } })}
+          onClick={() => {
+            sound.submit();
+            nav(`/psych/room/${newCode()}`, { state: { host: { deck: decks[0] } } });
+          }}
         >
           Start Game
         </button>
-        <Link to="/psych/decks" className="btn ghost">
+        <Link to="/psych/decks" className="btn ghost" onClick={() => sound.tap()}>
           Choose deck
         </Link>
       </div>
 
       {joining && (
-        <div className="sheet" onClick={() => setJoining(false)}>
+        <div
+          className="sheet"
+          onClick={() => {
+            sound.tap();
+            setJoining(false);
+          }}
+        >
           <form
             className="sheet-card pop"
             onClick={(e) => e.stopPropagation()}
             onSubmit={(e) => {
               e.preventDefault();
-              if (code.length === 4) nav(`/psych/room/${code}`);
+              if (code.length === 4) {
+                sound.submit();
+                nav(`/psych/room/${code}`);
+              }
             }}
           >
             <h2>Enter game code</h2>

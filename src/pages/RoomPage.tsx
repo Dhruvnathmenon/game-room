@@ -6,6 +6,8 @@ import { useDecks } from '../lib/decks';
 import type { Player, PublicState } from '../games/psych/types';
 import { Avatar } from '../components/Avatar';
 import { TimerBar } from '../components/TimerBar';
+import { SoundToggle } from '../components/SoundToggle';
+import { sound } from '../lib/sound';
 import { PSYCH_NAME } from '../config';
 
 export function RoomPage() {
@@ -16,6 +18,40 @@ export function RoomPage() {
   const upper = code.toUpperCase();
   const { state, status, notice, offset, isHost, actions } = useRoom(upper, me, hostInit);
   const nav = useNavigate();
+
+  const prevPhase = useRef<string | undefined>(state?.phase);
+  const prevLocking = useRef<boolean | undefined>(state?.locking);
+
+  useEffect(() => {
+    if (!state) return;
+
+    if (state.locking && !prevLocking.current) {
+      sound.timeUp();
+    }
+    prevLocking.current = state.locking;
+
+    if (state.phase !== prevPhase.current) {
+      const oldPhase = prevPhase.current;
+      prevPhase.current = state.phase;
+
+      if (state.phase === 'reveal' && oldPhase !== 'reveal') {
+        sound.reveal();
+        const timer = setTimeout(() => {
+          const votedReal = state.reveal?.some((r) => r.isReal && r.voters.includes(me.id));
+          const earned = (state.roundDelta?.[me.id] ?? 0) > 0;
+          if (votedReal || earned) {
+            sound.correct();
+          } else {
+            const votedFake = state.reveal?.some((r) => !r.isReal && r.voters.includes(me.id));
+            if (votedFake) sound.psyched();
+          }
+        }, 320);
+        return () => clearTimeout(timer);
+      } else if (state.phase === 'final' && oldPhase !== 'final') {
+        sound.win();
+      }
+    }
+  }, [state, me.id]);
 
   if (status === 'notfound')
     return (
@@ -76,7 +112,10 @@ function RoomHeader({ s }: { s: PublicState }) {
           </span>
         )}
       </div>
-      <span className="code-pill">{s.code}</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <SoundToggle />
+        <span className="code-pill">{s.code}</span>
+      </div>
     </header>
   );
 }
@@ -89,6 +128,7 @@ function Lobby({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
   const active = s.players.filter((p) => p.connected).length;
 
   const share = async () => {
+    sound.tap();
     try {
       if (navigator.share) await navigator.share({ title: PSYCH_NAME, text: `Join my game: ${s.code}`, url: link });
       else {
@@ -119,7 +159,10 @@ function Lobby({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
             value={s.deck.id}
             onChange={(e) => {
               const d = decks.find((x) => x.id === e.target.value);
-              if (d) actions.changeDeck(d);
+              if (d) {
+                sound.select();
+                actions.changeDeck(d);
+              }
             }}
           >
             {decks.map((d) => (
@@ -141,7 +184,14 @@ function Lobby({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
       {isHost ? (
         <>
           <Settings s={s} actions={actions} />
-          <button className="btn primary" disabled={active < 2} onClick={actions.start}>
+          <button
+            className="btn primary"
+            disabled={active < 2}
+            onClick={() => {
+              sound.submit();
+              actions.start();
+            }}
+          >
             {active < 2 ? 'Waiting for players…' : 'Start game'}
           </button>
         </>
@@ -157,7 +207,13 @@ function Settings({ s, actions }: { s: PublicState; actions: Actions }) {
   const row = (label: string, value: number, key: 'rounds' | 'writeSecs' | 'voteSecs', opts: number[]) => (
     <label className="setting">
       <span>{label}</span>
-      <select value={value} onChange={(e) => actions.settings({ [key]: Number(e.target.value) })}>
+      <select
+        value={value}
+        onChange={(e) => {
+          sound.select();
+          actions.settings({ [key]: Number(e.target.value) });
+        }}
+      >
         {opts.map((o) => (
           <option key={o} value={o}>
             {o}
@@ -234,7 +290,10 @@ function Write({
           className="stack"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!s.locking) actions.answer(text);
+            if (!s.locking && text.trim()) {
+              sound.submit();
+              actions.answer(text);
+            }
           }}
         >
           <input
@@ -302,6 +361,7 @@ function Vote({
             style={{ animationDelay: `${i * 40}ms` }}
             disabled={done || s.locking}
             onClick={() => {
+              sound.select();
               setPicked(o.id);
               actions.vote(o.id);
             }}
@@ -381,7 +441,13 @@ function Reveal({
         </>
       )}
       {isHost && (
-        <button className="btn light small" onClick={actions.skip}>
+        <button
+          className="btn light small"
+          onClick={() => {
+            sound.tap();
+            actions.skip();
+          }}
+        >
           Skip ›
         </button>
       )}
@@ -419,13 +485,19 @@ function Final({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
         ))}
       </ul>
       {isHost ? (
-        <button className="btn primary" onClick={actions.playAgain}>
+        <button
+          className="btn primary"
+          onClick={() => {
+            sound.submit();
+            actions.playAgain();
+          }}
+        >
           Play again
         </button>
       ) : (
         <p className="muted center">Waiting for the host…</p>
       )}
-      <Link to="/psych" className="btn ghost">
+      <Link to="/psych" className="btn ghost" onClick={() => sound.tap()}>
         Leave
       </Link>
     </section>

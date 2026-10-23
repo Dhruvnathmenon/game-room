@@ -2,9 +2,11 @@ import { useState, type ReactNode } from 'react';
 import { AVATARS, COLORS, saveProfile, useProfile } from '../lib/profile';
 import { Avatar } from './Avatar';
 import { HUB_NAME } from '../config';
+import { useSoundSettings, sound } from '../lib/sound';
 
 export function ProfileEditor({ onDone, onCancel }: { onDone: () => void; onCancel?: () => void }) {
   const current = useProfile();
+  const { soundEnabled, hapticsEnabled, setSoundEnabled, setHapticsEnabled } = useSoundSettings();
   const [name, setName] = useState(current?.name ?? '');
   const [avatar, setAvatar] = useState(current?.avatar ?? AVATARS[0]);
   const [color, setColor] = useState(current?.color ?? COLORS[3]);
@@ -30,7 +32,10 @@ export function ProfileEditor({ onDone, onCancel }: { onDone: () => void; onCanc
             <button
               key={a}
               className={`sw ${a === avatar ? 'on' : ''}`}
-              onClick={() => setAvatar(a)}
+              onClick={() => {
+                sound.tap();
+                setAvatar(a);
+              }}
               aria-label={`Avatar ${a}`}
             >
               {a}
@@ -43,15 +48,41 @@ export function ProfileEditor({ onDone, onCancel }: { onDone: () => void; onCanc
               key={c}
               className={`sw dot ${c === color ? 'on' : ''}`}
               style={{ background: c }}
-              onClick={() => setColor(c)}
+              onClick={() => {
+                sound.tap();
+                setColor(c);
+              }}
               aria-label={`Color ${c}`}
             />
           ))}
         </div>
+
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 20, margin: '4px 0' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={soundEnabled}
+              onChange={(e) => setSoundEnabled(e.target.checked)}
+              style={{ width: 18, height: 18, accentColor: 'var(--accent)' }}
+            />
+            Sound
+          </label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={hapticsEnabled}
+              onChange={(e) => setHapticsEnabled(e.target.checked)}
+              style={{ width: 18, height: 18, accentColor: 'var(--accent)' }}
+            />
+            Haptics
+          </label>
+        </div>
+
         <button
           className="btn primary"
           disabled={!ok}
           onClick={() => {
+            sound.submit();
             saveProfile({ name: name.trim(), avatar, color });
             onDone();
           }}
@@ -59,7 +90,13 @@ export function ProfileEditor({ onDone, onCancel }: { onDone: () => void; onCanc
           {current ? 'Save' : 'Let us play'}
         </button>
         {onCancel && (
-          <button className="btn ghost" onClick={onCancel}>
+          <button
+            className="btn ghost"
+            onClick={() => {
+              sound.tap();
+              onCancel();
+            }}
+          >
             Cancel
           </button>
         )}
