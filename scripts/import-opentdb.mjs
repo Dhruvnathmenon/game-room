@@ -52,7 +52,7 @@ for (let i = 0; i < pages; i++) {
       category: decode(q.category),
       source: 'opentdb'
     }));
-  const { error } = await sb.from('questions').upsert(rows, { onConflict: 'deck_id,prompt' });
+  const { error } = await sb.from('questions').upsert(rows, { onConflict: 'deck_id,prompt', ignoreDuplicates: true });
   if (error) throw error;
   total += rows.length;
   console.log(`page ${i + 1}: +${rows.length} (total ${total})`);

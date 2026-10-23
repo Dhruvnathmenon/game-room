@@ -17,7 +17,7 @@ for (const d of seed.decks) {
     .upsert({ id: d.id, name: d.name, blurb: d.blurb, color: d.color, emoji: d.emoji, sort: sort++ });
   if (error) throw error;
   const rows = d.questions.map((q) => ({ deck_id: d.id, prompt: q.prompt, answer: q.answer, source: 'seed' }));
-  const { error: qe } = await sb.from('questions').upsert(rows, { onConflict: 'deck_id,prompt' });
+  const { error: qe } = await sb.from('questions').upsert(rows, { onConflict: 'deck_id,prompt', ignoreDuplicates: true });
   if (qe) throw qe;
   console.log(`${d.name}: ${rows.length} questions`);
 }
