@@ -28,6 +28,7 @@ Branch per task: `<owner>/<task-slug>`. Edit this table in the same PR.
 | Game #2: Impostor (Undercover - Local Pass & Play + Online) | antigravity | antigravity | done |
 | Game #3: ROLECALL (Role Models spin-off: 1-to-1 drag matching & Frankenstein rounds) | antigravity | antigravity | done |
 | Retro Lab Engine Brand Kit (Role Models style: cream canvas, zero-blur hard shadows, Paytone One / Jakarta Sans) | antigravity | antigravity | done |
+| Massive content expansion (487 Psych questions in 6 decks, 210 Rolecall archetypes in 21 categories, 158 Impostor word pairs, seeded into Supabase) | antigravity | antigravity | done |
 
 ## Ideas parking lot
 - Spectator mode, reactions, room chat

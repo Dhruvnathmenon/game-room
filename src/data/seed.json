@@ -3,48 +3,799 @@
     {
       "id": "wild-facts",
       "name": "Wild Facts",
-      "blurb": "True facts that sound fake. Invent a believable lie and fool your friends.",
+      "blurb": "Mind-blowing true facts that sound fake. Invent a believable lie and fool your friends.",
       "color": "#e8892b",
       "emoji": "🤯",
       "questions": [
-        { "prompt": "A group of flamingos is called a ____.", "answer": "flamboyance" },
-        { "prompt": "Honey never spoils. Archaeologists have found edible honey in ancient ____ tombs.", "answer": "Egyptian" },
-        { "prompt": "Octopuses have this many hearts: ____.", "answer": "three" },
-        { "prompt": "The shortest war in recorded history, between Britain and Zanzibar in 1896, lasted about ____ minutes.", "answer": "38" },
-        { "prompt": "Bananas are technically classified as a type of ____.", "answer": "berry" },
-        { "prompt": "Wombat poop is famously shaped like ____.", "answer": "cubes" },
-        { "prompt": "The only letter that does not appear in any US state name is ____.", "answer": "Q" },
-        { "prompt": "A day on Venus is longer than its ____.", "answer": "year" },
-        { "prompt": "Sea otters hold hands while sleeping so they do not ____.", "answer": "drift apart" },
-        { "prompt": "The Eiffel Tower can grow up to 15 cm taller in summer because of ____.", "answer": "thermal expansion of the iron" },
-        { "prompt": "A shrimp's heart is located in its ____.", "answer": "head" },
-        { "prompt": "Scotland's national animal is the ____.", "answer": "unicorn" },
-        { "prompt": "Cows have best friends and get stressed when they are ____.", "answer": "separated from them" },
-        { "prompt": "The inventor of the Pringles can, Fredric Baur, had his ashes buried in a ____.", "answer": "Pringles can" },
-        { "prompt": "Oxford University is older than the ____ Empire.", "answer": "Aztec" }
+        {
+          "prompt": "A group of flamingos is called a ____.",
+          "answer": "flamboyance"
+        },
+        {
+          "prompt": "Honey never spoils. Archaeologists have found edible honey in ancient ____ tombs.",
+          "answer": "Egyptian"
+        },
+        {
+          "prompt": "Octopuses have this many hearts: ____.",
+          "answer": "three"
+        },
+        {
+          "prompt": "The shortest war in recorded history, between Britain and Zanzibar in 1896, lasted about ____ minutes.",
+          "answer": "38"
+        },
+        {
+          "prompt": "Bananas are technically classified as a type of ____.",
+          "answer": "berry"
+        },
+        {
+          "prompt": "Wombat poop is famously shaped like ____.",
+          "answer": "cubes"
+        },
+        {
+          "prompt": "The only letter that does not appear in any US state name is ____.",
+          "answer": "Q"
+        },
+        {
+          "prompt": "A day on Venus is longer than its ____.",
+          "answer": "year"
+        },
+        {
+          "prompt": "Sea otters hold hands while sleeping so they do not ____.",
+          "answer": "drift apart"
+        },
+        {
+          "prompt": "The Eiffel Tower can grow up to 15 cm taller in summer because of ____.",
+          "answer": "thermal expansion of the iron"
+        },
+        {
+          "prompt": "A shrimp's heart is located in its ____.",
+          "answer": "head"
+        },
+        {
+          "prompt": "Scotland's national animal is the ____.",
+          "answer": "unicorn"
+        },
+        {
+          "prompt": "Cows have best friends and get stressed when they are ____.",
+          "answer": "separated from them"
+        },
+        {
+          "prompt": "The inventor of the Pringles can, Fredric Baur, had his ashes buried in a ____.",
+          "answer": "Pringles can"
+        },
+        {
+          "prompt": "Oxford University is older than the ____ Empire.",
+          "answer": "Aztec"
+        },
+        {
+          "prompt": "In 2008, Norway officially knighted a king penguin named ____.",
+          "answer": "Nils Olav"
+        },
+        {
+          "prompt": "Before modern toilet paper was invented, Americans commonly used dried ____ in outhouses.",
+          "answer": "corn cobs"
+        },
+        {
+          "prompt": "In 1923, jockey Frank Hayes won a horse race at Belmont Park despite being ____ when crossing the finish line.",
+          "answer": "dead"
+        },
+        {
+          "prompt": "The tiny plastic sheath at the end of a shoelace is called an ____.",
+          "answer": "aglet"
+        },
+        {
+          "prompt": "In Switzerland, it is illegal to own just one ____ because they get lonely.",
+          "answer": "guinea pig"
+        },
+        {
+          "prompt": "During World War II, the British government invented the myth that carrots give pilots ____ to hide radar technology.",
+          "answer": "night vision"
+        },
+        {
+          "prompt": "The founder of Match.com, Gary Kremen, famously lost his girlfriend to a man she met on ____.",
+          "answer": "Match.com"
+        },
+        {
+          "prompt": "An 1808 duel between two Frenchmen was fought while floating in ____.",
+          "answer": "hot air balloons"
+        },
+        {
+          "prompt": "In 16th-century Europe, wealthy aristocrats rented ____ to carry under their arms as status symbols.",
+          "answer": "pineapples"
+        },
+        {
+          "prompt": "Hawaiian pizza with ham and pineapple was actually invented in ____.",
+          "answer": "Canada"
+        },
+        {
+          "prompt": "A single average cumulus cloud weighs roughly 1.1 million ____.",
+          "answer": "pounds"
+        },
+        {
+          "prompt": "Nintendo was originally founded in 1889 as a manufacturer of ____.",
+          "answer": "handmade playing cards"
+        },
+        {
+          "prompt": "In 1998, Sony accidentally released 700,000 camcorders with a night-vision filter that could see through ____.",
+          "answer": "dark clothing"
+        },
+        {
+          "prompt": "Nutella was created during World War II when an Italian baker added ____ to chocolate to stretch short cocoa rations.",
+          "answer": "hazelnuts"
+        },
+        {
+          "prompt": "Ancient Romans used bottled Portuguese ____ as mouthwash to whiten teeth.",
+          "answer": "urine"
+        },
+        {
+          "prompt": "The medical term for the fear of long words is ____.",
+          "answer": "hippopotomonstrosesquippedaliophobia"
+        },
+        {
+          "prompt": "Before the color orange had a name in English, people simply called it ____.",
+          "answer": "yellow-red"
+        },
+        {
+          "prompt": "In 1834, ketchup was sold and patented across America as medicine to treat ____.",
+          "answer": "indigestion"
+        },
+        {
+          "prompt": "The chemical friction match was invented several years after the ____.",
+          "answer": "cigarette lighter"
+        },
+        {
+          "prompt": "Sea otters have a specialized skin pouch under their arms used to store their favorite ____.",
+          "answer": "rock"
+        },
+        {
+          "prompt": "Sloths can slow their heart rate and hold their breath underwater for up to ____ minutes, longer than dolphins.",
+          "answer": "40"
+        },
+        {
+          "prompt": "The copper-rich blood of horseshoe crabs is naturally colored ____.",
+          "answer": "bright blue"
+        },
+        {
+          "prompt": "The inventor of the Frisbee, Walter Morrison, was cremated and his ashes were molded into a ____.",
+          "answer": "Frisbee"
+        },
+        {
+          "prompt": "Crows can recognize human faces and will teach their children to hold a grudge and dive-bomb specific ____.",
+          "answer": "people"
+        },
+        {
+          "prompt": "In 1896, the first driver in the world to be arrested for speeding was driving at ____ miles per hour.",
+          "answer": "8"
+        },
+        {
+          "prompt": "A group of pugs is formally known in English as a ____.",
+          "answer": "grumble"
+        },
+        {
+          "prompt": "The dot placed over the lowercase letters 'i' and 'j' is called a ____.",
+          "answer": "tittle"
+        },
+        {
+          "prompt": "The world's oldest surviving written recipe is a 3,900-year-old Sumerian poem honoring the goddess of ____.",
+          "answer": "beer"
+        },
+        {
+          "prompt": "In 19th-century Britain, 'knocker-uppers' were hired to wake sleeping factory workers by shooting ____ at their windows.",
+          "answer": "dried peas"
+        },
+        {
+          "prompt": "Astronauts on the Apollo missions could not burp in space because gravity does not separate liquid from ____ in their stomachs.",
+          "answer": "gas"
+        },
+        {
+          "prompt": "A snail can sleep continuously for up to ____ years when the weather is too dry.",
+          "answer": "three"
+        },
+        {
+          "prompt": "The national flag of Mozambique features an image of a hoe and an ____ rifle.",
+          "answer": "AK-47"
+        },
+        {
+          "prompt": "Male koalas have two ____.",
+          "answer": "penises"
+        },
+        {
+          "prompt": "The inventor of the telephone, Alexander Graham Bell, proposed answering calls with the word '____' instead of 'Hello'.",
+          "answer": "Ahoy"
+        },
+        {
+          "prompt": "Before eraser rubber was discovered, artists commonly erased pencil marks using rolled-up balls of ____.",
+          "answer": "white bread"
+        },
+        {
+          "prompt": "Bees have been observed in laboratories playing with tiny wooden ____ just for fun.",
+          "answer": "balls"
+        },
+        {
+          "prompt": "A jiffy is an actual scientific unit of time equal to approximately 1/100th of a ____.",
+          "answer": "second"
+        },
+        {
+          "prompt": "The first webcam was set up at Cambridge University in 1991 exclusively to monitor the status of a ____.",
+          "answer": "coffee pot"
+        },
+        {
+          "prompt": "Butterflies taste food using chemical receptors located on their ____.",
+          "answer": "feet"
+        },
+        {
+          "prompt": "The plastic ring left under a bottle cap after you open it is called a ____.",
+          "answer": "coracle"
+        },
+        {
+          "prompt": "Because metal shrinks in extreme cold, the Eiffel Tower shrinks by about 6 inches during the ____.",
+          "answer": "winter"
+        },
+        {
+          "prompt": "Pineapples take almost ____ years to grow a single fruit from a plant.",
+          "answer": "three"
+        },
+        {
+          "prompt": "Turtles are able to absorb oxygen and breathe through their ____ while hibernating in winter.",
+          "answer": "butt"
+        },
+        {
+          "prompt": "In 2014, the dating app Tinder made its first successful match on the continent of ____.",
+          "answer": "Antarctica"
+        },
+        {
+          "prompt": "Sloths can hold their breath underwater for up to ____ minutes, significantly longer than dolphins.",
+          "answer": "40"
+        },
+        {
+          "prompt": "To deter predators, the Texas horned lizard can shoot ____ out of its eyes.",
+          "answer": "blood"
+        },
+        {
+          "prompt": "The inventor of the Frisbee, Walter Morrison, was cremated and turned into a ____.",
+          "answer": "Frisbee"
+        },
+        {
+          "prompt": "A group of ferrets is officially called a ____.",
+          "answer": "business"
+        },
+        {
+          "prompt": "In 1963, a stray cat named Félicette became the first feline launched into space by the country of ____.",
+          "answer": "France"
+        },
+        {
+          "prompt": "Butterflies taste their food using their ____.",
+          "answer": "feet"
+        },
+        {
+          "prompt": "The modern friction match was invented AFTER the cigarette ____.",
+          "answer": "lighter"
+        },
+        {
+          "prompt": "In 1923, jockey Frank Hayes won a steeplechase horse race at Belmont Park despite being ____ during the race.",
+          "answer": "dead"
+        },
+        {
+          "prompt": "The tiny dot over the lowercase letters 'i' and 'j' is officially called a ____.",
+          "answer": "tittle"
+        },
+        {
+          "prompt": "In Victorian England, special teacups were manufactured with built-in ceramic guards to protect a gentleman's ____ from tea steam.",
+          "answer": "mustache"
+        },
+        {
+          "prompt": "An average fluffy white cumulus cloud weighs approximately 1.1 million ____.",
+          "answer": "pounds"
+        },
+        {
+          "prompt": "Before it was used for packaging, Bubble Wrap was originally invented to be sold as textured ____.",
+          "answer": "wallpaper"
+        },
+        {
+          "prompt": "Because your spinal discs decompress while sleeping, you are approximately one centimeter taller in the ____.",
+          "answer": "morning"
+        },
+        {
+          "prompt": "The medical term for the sharp headache known as brain freeze is sphenopalatine ____.",
+          "answer": "ganglioneuralgia"
+        },
+        {
+          "prompt": "In 1999, the United States government spent over $700,000 studying why pigs roll in ____.",
+          "answer": "mud"
+        },
+        {
+          "prompt": "In the 1830s, tomato ketchup was patented and sold across America as a medicine to treat ____.",
+          "answer": "diarrhea"
+        },
+        {
+          "prompt": "Sharks have existed on Earth longer than ____ have existed.",
+          "answer": "trees"
+        },
+        {
+          "prompt": "Koalas have unique ____ that are so similar to human ones that police detectives have confused them at crime scenes.",
+          "answer": "fingerprints"
+        },
+        {
+          "prompt": "Unlike alligators, a crocodile cannot stick out its ____.",
+          "answer": "tongue"
+        },
+        {
+          "prompt": "To cool their legs down in the summer heat, turkey vultures deliberately ____ on them.",
+          "answer": "poop"
+        },
+        {
+          "prompt": "The crumbly paste filling inside Kit Kat bars is made almost entirely from recycled, crushed ____.",
+          "answer": "Kit Kats"
+        },
+        {
+          "prompt": "The national anthem of Spain, the Marcha Real, famously contains no official ____.",
+          "answer": "words"
+        },
+        {
+          "prompt": "To communicate over long distances, schools of herrings produce high-frequency sounds by expelling ____ from their anal ducts.",
+          "answer": "farts"
+        },
+        {
+          "prompt": "When a giant panda gives birth, the newborn cub weighs roughly the same as a stick of ____.",
+          "answer": "butter"
+        },
+        {
+          "prompt": "In 2006, an Australian man was banned from eBay for attempting to sell the entire country of ____.",
+          "answer": "New Zealand"
+        },
+        {
+          "prompt": "Ancient Romans used imported Portuguese ____ to clean their laundry and whiten their teeth.",
+          "answer": "urine"
+        },
+        {
+          "prompt": "Beavers have front teeth that are naturally colored bright ____ because of their high iron content.",
+          "answer": "orange"
+        },
+        {
+          "prompt": "In 1974, when the 3,000-year-old mummy of Pharaoh Ramesses II flew to Paris, the Egyptian government issued him an official ____.",
+          "answer": "passport"
+        },
+        {
+          "prompt": "The small plastic or metal sheaths at the ends of shoelaces are called ____.",
+          "answer": "aglets"
+        },
+        {
+          "prompt": "Sea cucumbers breathe oxygen by pumping water in and out through their ____.",
+          "answer": "anus"
+        },
+        {
+          "prompt": "In 1975, Gary Dahl became an instant millionaire by selling ordinary beach stones in cardboard boxes with breathing holes as Pet ____.",
+          "answer": "Rocks"
+        },
+        {
+          "prompt": "Female dragonflies will fake their own ____ to escape aggressive male suitors.",
+          "answer": "death"
+        },
+        {
+          "prompt": "In 1897, the Indiana State Legislature almost passed a bill attempting to legally change the mathematical value of pi to ____.",
+          "answer": "3.2"
+        },
+        {
+          "prompt": "High heels were originally invented in 10th-century Persia to help male soldiers stay locked in their stirrups while riding ____.",
+          "answer": "horses"
+        },
+        {
+          "prompt": "Starfish do not have brains or blood; they circulate filtered ____ throughout their bodies.",
+          "answer": "seawater"
+        },
+        {
+          "prompt": "In 2013, police in India officially detained a carrier pigeon under suspicion of being an international ____.",
+          "answer": "spy"
+        },
+        {
+          "prompt": "A single individual strand of spaghetti is grammatically called a ____.",
+          "answer": "spaghetto"
+        },
+        {
+          "prompt": "Polar bear fur is not actually white; each individual hair strand is clear and ____.",
+          "answer": "hollow"
+        },
+        {
+          "prompt": "The iconic velociraptor communication barking sounds in Jurassic Park were recorded from mating ____.",
+          "answer": "tortoises"
+        },
+        {
+          "prompt": "A group of crows is a murder, but a group of ravens is officially called an ____.",
+          "answer": "unkindness"
+        },
+        {
+          "prompt": "Flamingos can only swallow food when their heads are positioned ____.",
+          "answer": "upside down"
+        },
+        {
+          "prompt": "Goats, sheep, and horses have pupils shaped like horizontal ____.",
+          "answer": "rectangles"
+        },
+        {
+          "prompt": "In 1969, the Apollo 10 astronauts heard mysterious, unexplainable 'whistling music' on their radios while orbiting the far side of the ____.",
+          "answer": "Moon"
+        },
+        {
+          "prompt": "Consuming two tablespoons of ground nutmeg at once can cause severe dizziness and terrifying ____.",
+          "answer": "hallucinations"
+        },
+        {
+          "prompt": "Cows do not have any teeth on their upper front ____.",
+          "answer": "jaw"
+        },
+        {
+          "prompt": "The electric chair was invented in 1881 by Alfred P. Southwick, whose day job was working as a ____.",
+          "answer": "dentist"
+        },
+        {
+          "prompt": "A group of pugs is officially designated as a ____.",
+          "answer": "grumble"
+        }
       ]
     },
     {
       "id": "odd-words",
       "name": "Odd Words",
-      "blurb": "Real definitions of unusual words. Make up a word that sounds right.",
+      "blurb": "Real definitions of hilarious, bizarre dictionary words. Invent a definition that sounds right.",
       "color": "#3f9b3a",
       "emoji": "📖",
       "questions": [
-        { "prompt": "What does the word GONGOOZLER mean?", "answer": "A person who enjoys watching canal boats" },
-        { "prompt": "What does the word PETRICHOR mean?", "answer": "The smell of rain on dry earth" },
-        { "prompt": "What does the word DEFENESTRATE mean?", "answer": "To throw someone out of a window" },
-        { "prompt": "What does the word ULTRACREPIDARIAN mean?", "answer": "Someone who gives opinions on things they know nothing about" },
-        { "prompt": "What does the word ABSQUATULATE mean?", "answer": "To leave abruptly" },
-        { "prompt": "What does the word COLLYWOBBLES mean?", "answer": "A stomach ache or sudden nervousness" },
-        { "prompt": "What does the word SNOLLYGOSTER mean?", "answer": "A shrewd, unprincipled person" },
-        { "prompt": "What does the word BORBORYGMUS mean?", "answer": "A rumbling noise in the stomach" },
-        { "prompt": "What does the word QUOCKERWODGER mean?", "answer": "A wooden puppet, or a politician controlled by others" },
-        { "prompt": "What does the word TITTYNOPE mean?", "answer": "A small amount of something left over" },
-        { "prompt": "What does the word LIMERENCE mean?", "answer": "The state of being intensely infatuated with someone" },
-        { "prompt": "What does the word PETTIFOGGER mean?", "answer": "A lawyer who engages in petty quibbling" },
-        { "prompt": "What does the word SONDER mean?", "answer": "Realizing that every stranger has a life as complex as your own" },
-        { "prompt": "What does the word FLUMMOX mean?", "answer": "To bewilder or confuse" }
+        {
+          "prompt": "What does the word GONGOOZLER mean?",
+          "answer": "A person who enjoys watching canal boats"
+        },
+        {
+          "prompt": "What does the word PETRICHOR mean?",
+          "answer": "The smell of rain on dry earth"
+        },
+        {
+          "prompt": "What does the word DEFENESTRATE mean?",
+          "answer": "To throw someone out of a window"
+        },
+        {
+          "prompt": "What does the word ULTRACREPIDARIAN mean?",
+          "answer": "Someone who gives opinions on things they know nothing about"
+        },
+        {
+          "prompt": "What does the word ABSQUATULATE mean?",
+          "answer": "To leave abruptly"
+        },
+        {
+          "prompt": "What does the word COLLYWOBBLES mean?",
+          "answer": "A stomach ache or sudden nervousness"
+        },
+        {
+          "prompt": "What does the word SNOLLYGOSTER mean?",
+          "answer": "A shrewd, unprincipled person"
+        },
+        {
+          "prompt": "What does the word BORBORYGMUS mean?",
+          "answer": "A rumbling noise in the stomach"
+        },
+        {
+          "prompt": "What does the word QUOCKERWODGER mean?",
+          "answer": "A wooden puppet, or a politician controlled by others"
+        },
+        {
+          "prompt": "What does the word TITTYNOPE mean?",
+          "answer": "A small amount of something left over"
+        },
+        {
+          "prompt": "What does the word LIMERENCE mean?",
+          "answer": "The state of being intensely infatuated with someone"
+        },
+        {
+          "prompt": "What does the word PETTIFOGGER mean?",
+          "answer": "A lawyer who engages in petty quibbling"
+        },
+        {
+          "prompt": "What does the word SONDER mean?",
+          "answer": "Realizing that every stranger has a life as complex as your own"
+        },
+        {
+          "prompt": "What does the word FLUMMOX mean?",
+          "answer": "To bewilder or confuse"
+        },
+        {
+          "prompt": "What does the word CALLIPYGIAN mean?",
+          "answer": "Having beautifully shaped buttocks"
+        },
+        {
+          "prompt": "What does the word TSUNDOKU mean?",
+          "answer": "The habit of buying books and piling them up unread"
+        },
+        {
+          "prompt": "What does the word OVERMORROW mean?",
+          "answer": "The day after tomorrow"
+        },
+        {
+          "prompt": "What does the word EREESTERDAY mean?",
+          "answer": "The day before yesterday"
+        },
+        {
+          "prompt": "What does the word PHILTRUM mean?",
+          "answer": "The vertical groove between the nose and upper lip"
+        },
+        {
+          "prompt": "What does the word JENTACULAR mean?",
+          "answer": "Pertaining to breakfast"
+        },
+        {
+          "prompt": "What does the word SPANGHEW mean?",
+          "answer": "To launch a frog or toad violently into the air"
+        },
+        {
+          "prompt": "What does the word GASTROMANCY mean?",
+          "answer": "Divination or fortune-telling through stomach rumblings"
+        },
+        {
+          "prompt": "What does the word SLUBBERDEGULLION mean?",
+          "answer": "A slovenly, worthless scoundrel"
+        },
+        {
+          "prompt": "What does the word FARTLEK mean?",
+          "answer": "A Swedish athletic training technique alternating fast and slow running"
+        },
+        {
+          "prompt": "What does the word GIGGLEMUG mean?",
+          "answer": "A person whose face is habitually smiling"
+        },
+        {
+          "prompt": "What does the word PANJANDRUM mean?",
+          "answer": "A pompous, self-important official"
+        },
+        {
+          "prompt": "What does the word BUMBERSHOOT mean?",
+          "answer": "An umbrella"
+        },
+        {
+          "prompt": "What does the word MUGWUMP mean?",
+          "answer": "A person who remains aloof or politically neutral"
+        },
+        {
+          "prompt": "What does the word AGNOSTOLOGY mean?",
+          "answer": "The academic study of ignorance and its cultural production"
+        },
+        {
+          "prompt": "What does the word COCKALORUM mean?",
+          "answer": "A small man with a ridiculously high opinion of himself"
+        },
+        {
+          "prompt": "What does the word POGONOTROPHY mean?",
+          "answer": "The act of cultivating and growing a beard"
+        },
+        {
+          "prompt": "What does the word TARADIDDLE mean?",
+          "answer": "A small fib or pretentious nonsense"
+        },
+        {
+          "prompt": "What does the word GROK mean?",
+          "answer": "To understand something deeply and intuitively"
+        },
+        {
+          "prompt": "What does the word NOCTAMBULIST mean?",
+          "answer": "A sleepwalker"
+        },
+        {
+          "prompt": "What does the word CRAPULENCE mean?",
+          "answer": "Sickness caused by excessive eating or drinking"
+        },
+        {
+          "prompt": "What does the word BIBLIOKLEPT mean?",
+          "answer": "A person who steals books"
+        },
+        {
+          "prompt": "What does the word OMPHALEPSIS mean?",
+          "answer": "Gazing intently at one's own navel as a form of meditation"
+        },
+        {
+          "prompt": "What does the word XEROPHAGY mean?",
+          "answer": "A diet consisting strictly of dried foods"
+        },
+        {
+          "prompt": "What does the word BATRACHOMYOMACHIA mean?",
+          "answer": "A silly, petty altercation over nothing (literally 'Battle of Frogs and Mice')"
+        },
+        {
+          "prompt": "What does the word BLATHERSKITE mean?",
+          "answer": "A person who talks constantly without making any sense"
+        },
+        {
+          "prompt": "What does the word DEIPNOSOPHIST mean?",
+          "answer": "A person skilled in witty dinner conversation"
+        },
+        {
+          "prompt": "What does the word ERGOPHOBIA mean?",
+          "answer": "An abnormal or irrational fear of work"
+        },
+        {
+          "prompt": "What does the word FOOZLE mean?",
+          "answer": "To bungle, mishandle, or play a sports stroke clumsily"
+        },
+        {
+          "prompt": "What does the word GABERLUNZIE mean?",
+          "answer": "A wandering beggar or mendicant"
+        },
+        {
+          "prompt": "What does the word HIRCOSERVUS mean?",
+          "answer": "A mythical creature that is half-goat and half-stag"
+        },
+        {
+          "prompt": "What does the word INGLUVIEST mean?",
+          "answer": "Gluttonous or voracious"
+        },
+        {
+          "prompt": "What does the word JUGULATE mean?",
+          "answer": "To cut the throat of, or to silence decisively"
+        },
+        {
+          "prompt": "What does the word KAKORRHAPHIOPHOBIA mean?",
+          "answer": "An abnormal, intense fear of failure"
+        },
+        {
+          "prompt": "What does the word LANT mean?",
+          "answer": "Stale urine historically stored and used for washing wool"
+        },
+        {
+          "prompt": "What does the word MUMBLECRUST mean?",
+          "answer": "A toothless old beggar from medieval theater"
+        },
+        {
+          "prompt": "What does the word NUDNIK mean?",
+          "answer": "A pestering, nagging, or irritating nuisance of a person"
+        },
+        {
+          "prompt": "What does the word OBFUSCATE mean?",
+          "answer": "To make obscure, unclear, or unintelligible"
+        },
+        {
+          "prompt": "What does the word PANTOPHOBIA mean?",
+          "answer": "A persistent, irrational fear of absolutely everything"
+        },
+        {
+          "prompt": "What does the word QUISQUILIOUS mean?",
+          "answer": "Made of trash or rubbish"
+        },
+        {
+          "prompt": "What does the word RAMSHACKLE mean?",
+          "answer": "In a state of severe disrepair or likely to collapse"
+        },
+        {
+          "prompt": "What does the word APRICITY mean?",
+          "answer": "The warmth of the sun in the winter"
+        },
+        {
+          "prompt": "What does the word GROAK mean?",
+          "answer": "To silently stare at someone while they eat in hopes they will share"
+        },
+        {
+          "prompt": "What does the word DYSANIA mean?",
+          "answer": "The state of finding it almost impossible to get out of bed"
+        },
+        {
+          "prompt": "What does the word FOPDOODLE mean?",
+          "answer": "An insignificant, foolish, or silly man"
+        },
+        {
+          "prompt": "What does the word GARGALESTHESIA mean?",
+          "answer": "The tickling sensation caused by someone tickling you"
+        },
+        {
+          "prompt": "What does the word GLABELLA mean?",
+          "answer": "The smooth patch of skin directly between your eyebrows"
+        },
+        {
+          "prompt": "What does the word JARGOGLE mean?",
+          "answer": "To confuse, mix up, or throw into chaos"
+        },
+        {
+          "prompt": "What does the word LETHOLOGICA mean?",
+          "answer": "The temporary inability to remember a specific word you want to say"
+        },
+        {
+          "prompt": "What does the word PANDICULATION mean?",
+          "answer": "Yawning and stretching your limbs at the same time upon waking"
+        },
+        {
+          "prompt": "What does the word POTVALIANT mean?",
+          "answer": "Feeling courageous or brave only because you are drunk"
+        },
+        {
+          "prompt": "What does the word RAMFEEZLED mean?",
+          "answer": "Completely exhausted and worn out"
+        },
+        {
+          "prompt": "What does the word RHINOTILLEXOMANIA mean?",
+          "answer": "The obsessive, compulsive habit of picking one's nose"
+        },
+        {
+          "prompt": "What does the word SCURRYFUNGE mean?",
+          "answer": "A frantic, hasty cleaning of the house right before guests arrive"
+        },
+        {
+          "prompt": "What does the word SMELLFEAST mean?",
+          "answer": "Someone who always shows up uninvited right when food is being served"
+        },
+        {
+          "prompt": "What does the word TARSLE mean?",
+          "answer": "To shake, rattle, or toss someone or something around roughly"
+        },
+        {
+          "prompt": "What does the word UHTCEARE mean?",
+          "answer": "Lying awake before dawn full of worry and anxiety"
+        },
+        {
+          "prompt": "What does the word ZOANTHROPY mean?",
+          "answer": "A mental delusion where a person believes they have transformed into an animal"
+        },
+        {
+          "prompt": "What does the word AGLEPRICK mean?",
+          "answer": "An icicle hanging precariously from the edge of a roof"
+        },
+        {
+          "prompt": "What does the word BIBLIOSMIA mean?",
+          "answer": "The distinctive, comforting aroma of old paper books"
+        },
+        {
+          "prompt": "What does the word BRUMMAGEM mean?",
+          "answer": "Something flashy and attractive that is actually cheap and counterfeit"
+        },
+        {
+          "prompt": "What does the word CHANKINGS mean?",
+          "answer": "Spit-out scraps of chewed food like fruit seeds or gristle"
+        },
+        {
+          "prompt": "What does the word CURGLAFF mean?",
+          "answer": "The sharp shock felt when jumping suddenly into freezing cold water"
+        },
+        {
+          "prompt": "What does the word EPROCTATION mean?",
+          "answer": "The act of passing gas or farting"
+        },
+        {
+          "prompt": "What does the word GOUND mean?",
+          "answer": "The crusty dried mucus in the corner of your eyes after waking up"
+        },
+        {
+          "prompt": "What does the word HIRQUITIENCE mean?",
+          "answer": "The cracking or breaking of a teenage boy's voice during puberty"
+        },
+        {
+          "prompt": "What does the word MAMIHICHLAPINATAPAI mean?",
+          "answer": "A shared look between two people who both want something to happen but neither will start"
+        },
+        {
+          "prompt": "What does the word NOVERCAL mean?",
+          "answer": "Relating to or resembling a wicked stepmother"
+        },
+        {
+          "prompt": "What does the word QUISQUILIAN mean?",
+          "answer": "Worthless, trashy, or consisting entirely of garbage"
+        },
+        {
+          "prompt": "What does the word TATTARRATTAT mean?",
+          "answer": "A sharp knock on a wooden door"
+        },
+        {
+          "prompt": "What does the word TWATTLEMENT mean?",
+          "answer": "Senseless, idle chatter and gossip"
+        },
+        {
+          "prompt": "What does the word VALETUDINARIAN mean?",
+          "answer": "A person who constantly obsesses over their health and imagines illnesses"
+        },
+        {
+          "prompt": "What does the word VEXILLOLOGY mean?",
+          "answer": "The scientific study of flags and banners"
+        },
+        {
+          "prompt": "What does the word WINKLEPICKER mean?",
+          "answer": "A style of shoe with an extremely long, sharp pointed toe"
+        },
+        {
+          "prompt": "What does the word MISOSOPHY mean?",
+          "answer": "An intense, absolute hatred of wisdom or education"
+        }
       ]
     },
     {
@@ -54,18 +805,1201 @@
       "color": "#1d8aa0",
       "emoji": "🔤",
       "questions": [
-        { "prompt": "SCUBA stands for ____.", "answer": "Self-Contained Underwater Breathing Apparatus" },
-        { "prompt": "RADAR stands for ____.", "answer": "Radio Detection And Ranging" },
-        { "prompt": "LASER stands for ____.", "answer": "Light Amplification by Stimulated Emission of Radiation" },
-        { "prompt": "SONAR stands for ____.", "answer": "Sound Navigation And Ranging" },
-        { "prompt": "NASA stands for ____.", "answer": "National Aeronautics and Space Administration" },
-        { "prompt": "SIM, as in SIM card, stands for ____.", "answer": "Subscriber Identity Module" },
-        { "prompt": "PIN, as in PIN number, stands for ____.", "answer": "Personal Identification Number" },
-        { "prompt": "ZIP, as in ZIP code, stands for ____.", "answer": "Zone Improvement Plan" },
-        { "prompt": "AWOL stands for ____.", "answer": "Absent Without Official Leave" },
-        { "prompt": "TASER stands for ____.", "answer": "Thomas A. Swift's Electric Rifle" },
-        { "prompt": "CAPTCHA stands for ____.", "answer": "Completely Automated Public Turing test to tell Computers and Humans Apart" },
-        { "prompt": "WiFi was not an acronym. The name was invented by a branding firm to sound like ____.", "answer": "Hi-Fi" }
+        {
+          "prompt": "SCUBA stands for ____.",
+          "answer": "Self-Contained Underwater Breathing Apparatus"
+        },
+        {
+          "prompt": "RADAR stands for ____.",
+          "answer": "Radio Detection And Ranging"
+        },
+        {
+          "prompt": "LASER stands for ____.",
+          "answer": "Light Amplification by Stimulated Emission of Radiation"
+        },
+        {
+          "prompt": "SONAR stands for ____.",
+          "answer": "Sound Navigation And Ranging"
+        },
+        {
+          "prompt": "NASA stands for ____.",
+          "answer": "National Aeronautics and Space Administration"
+        },
+        {
+          "prompt": "SIM, as in SIM card, stands for ____.",
+          "answer": "Subscriber Identity Module"
+        },
+        {
+          "prompt": "PIN, as in PIN number, stands for ____.",
+          "answer": "Personal Identification Number"
+        },
+        {
+          "prompt": "ZIP, as in ZIP code, stands for ____.",
+          "answer": "Zone Improvement Plan"
+        },
+        {
+          "prompt": "AWOL stands for ____.",
+          "answer": "Absent Without Official Leave"
+        },
+        {
+          "prompt": "TASER stands for ____.",
+          "answer": "Thomas A. Swift's Electric Rifle"
+        },
+        {
+          "prompt": "CAPTCHA stands for ____.",
+          "answer": "Completely Automated Public Turing test to tell Computers and Humans Apart"
+        },
+        {
+          "prompt": "WiFi was not an acronym. The name was invented by a branding firm to sound like ____.",
+          "answer": "Hi-Fi"
+        },
+        {
+          "prompt": "GIF stands for ____.",
+          "answer": "Graphics Interchange Format"
+        },
+        {
+          "prompt": "JPEG stands for ____.",
+          "answer": "Joint Photographic Experts Group"
+        },
+        {
+          "prompt": "USB stands for ____.",
+          "answer": "Universal Serial Bus"
+        },
+        {
+          "prompt": "GPS stands for ____.",
+          "answer": "Global Positioning System"
+        },
+        {
+          "prompt": "HDMI stands for ____.",
+          "answer": "High-Definition Multimedia Interface"
+        },
+        {
+          "prompt": "PDF stands for ____.",
+          "answer": "Portable Document Format"
+        },
+        {
+          "prompt": "URL stands for ____.",
+          "answer": "Uniform Resource Locator"
+        },
+        {
+          "prompt": "LEGO is a contraction of the Danish phrase 'leg godt', which translates to '____'.",
+          "answer": "play well"
+        },
+        {
+          "prompt": "IKEA is an acronym formed from the founder's initials, his family farm, and his village: Ingvar Kamprad, ____, and Agunnaryd.",
+          "answer": "Elmtaryd"
+        },
+        {
+          "prompt": "SPAM canned meat was created as a portmanteau of the words 'spiced' and '____'.",
+          "answer": "ham"
+        },
+        {
+          "prompt": "ADIDAS was not an acronym for sports. It was named after its German founder, ____ Dassler.",
+          "answer": "Adolf (Adi)"
+        },
+        {
+          "prompt": "PEZ candy was named by taking letters from the German word for peppermint: ____.",
+          "answer": "PfeffErminZ"
+        },
+        {
+          "prompt": "WD-40 stands for 'Water Displacement, 40th ____'.",
+          "answer": "Formula"
+        },
+        {
+          "prompt": "3M company originally stood for Minnesota Mining and ____.",
+          "answer": "Manufacturing"
+        },
+        {
+          "prompt": "M&M's candies were named after the two founders, Forrest Mars and Bruce ____.",
+          "answer": "Murrie"
+        },
+        {
+          "prompt": "NERF, the toy brand, stands for Non-Expanding ____ Foam.",
+          "answer": "Recreational"
+        },
+        {
+          "prompt": "SWAT team stands for Special Weapons And ____.",
+          "answer": "Tactics"
+        },
+        {
+          "prompt": "OLED display technology stands for Organic Light-____ Diode.",
+          "answer": "Emitting"
+        },
+        {
+          "prompt": "SMS text messaging stands for Short ____ Service.",
+          "answer": "Message"
+        },
+        {
+          "prompt": "RAM in computers stands for Random ____ Memory.",
+          "answer": "Access"
+        },
+        {
+          "prompt": "VPN stands for Virtual ____ Network.",
+          "answer": "Private"
+        },
+        {
+          "prompt": "BLT sandwich stands for Bacon, Lettuce, and ____.",
+          "answer": "Tomato"
+        },
+        {
+          "prompt": "CCTV security camera stands for Closed-____ Television.",
+          "answer": "Circuit"
+        },
+        {
+          "prompt": "POTUS stands for President Of The ____.",
+          "answer": "United States"
+        },
+        {
+          "prompt": "FLOTUS stands for First Lady Of The ____.",
+          "answer": "United States"
+        },
+        {
+          "prompt": "SCOTUS stands for Supreme Court Of The ____.",
+          "answer": "United States"
+        },
+        {
+          "prompt": "EPCOT at Disney World stands for Experimental Prototype Community Of ____.",
+          "answer": "Tomorrow"
+        },
+        {
+          "prompt": "MODEM is a portmanteau of the words Modulator and ____.",
+          "answer": "Demodulator"
+        },
+        {
+          "prompt": "PIXEL is a portmanteau of the words 'Picture' and '____'.",
+          "answer": "Element"
+        },
+        {
+          "prompt": "BIT in computer data is a portmanteau of 'Binary' and '____'.",
+          "answer": "Digit"
+        },
+        {
+          "prompt": "CFL lightbulbs stand for Compact ____ Lamp.",
+          "answer": "Fluorescent"
+        },
+        {
+          "prompt": "ATM stands for Automated ____ Machine.",
+          "answer": "Teller"
+        },
+        {
+          "prompt": "AM and PM in time stand for Ante Meridiem and ____ Meridiem.",
+          "answer": "Post"
+        },
+        {
+          "prompt": "SOS does not stand for 'Save Our Souls'. It was chosen for Morse code because it was ____ to transmit.",
+          "answer": "easy and distinct"
+        },
+        {
+          "prompt": "NASDAQ stands for National Association of Securities Dealers Automated ____.",
+          "answer": "Quotations"
+        },
+        {
+          "prompt": "SPAM, the famous canned luncheon meat, officially stands for Spiced ____.",
+          "answer": "Ham"
+        },
+        {
+          "prompt": "JPEG image files stand for Joint Photographic ____ Group.",
+          "answer": "Experts"
+        },
+        {
+          "prompt": "GIF stands for Graphics ____ Format.",
+          "answer": "Interchange"
+        },
+        {
+          "prompt": "IKEA is named after its founder Ingvar Kamprad, plus his childhood farm Elmtaryd and his home village of ____.",
+          "answer": "Agunnaryd"
+        },
+        {
+          "prompt": "LEGO comes from the Danish phrase 'leg godt', which translates into English as 'play ____'.",
+          "answer": "well"
+        },
+        {
+          "prompt": "FIAT, the Italian car manufacturer, stands for Fabbrica Italiana Automobili ____.",
+          "answer": "Torino"
+        },
+        {
+          "prompt": "ASMR stands for Autonomous Sensory ____ Response.",
+          "answer": "Meridian"
+        },
+        {
+          "prompt": "The chocolate candy M&M's is named after its two creators, Forrest Mars and Bruce ____.",
+          "answer": "Murrie"
+        },
+        {
+          "prompt": "GEICO, the auto insurance company, stands for Government ____ Insurance Company.",
+          "answer": "Employees"
+        },
+        {
+          "prompt": "PEZ candy was invented in Austria and takes its name from Pfefferminz, the German word for ____.",
+          "answer": "peppermint"
+        },
+        {
+          "prompt": "HAZMAT is short for Hazardous ____.",
+          "answer": "Materials"
+        },
+        {
+          "prompt": "The internet slang acronym BAE is popularly derived from Before Anyone ____.",
+          "answer": "Else"
+        },
+        {
+          "prompt": "The web directory YAHOO! originally stood for Yet Another Hierarchical Officious ____.",
+          "answer": "Oracle"
+        },
+        {
+          "prompt": "NABISCO, the snack company, is an abbreviation for National ____ Company.",
+          "answer": "Biscuit"
+        },
+        {
+          "prompt": "NERF toy foam originally stood for Non-Expanding Recreational ____.",
+          "answer": "Foam"
+        },
+        {
+          "prompt": "IMAX movie theaters get their name from an abbreviation of Image ____.",
+          "answer": "Maximum"
+        },
+        {
+          "prompt": "OLED television displays stand for Organic Light-Emitting ____.",
+          "answer": "Diode"
+        },
+        {
+          "prompt": "BASE jumping stands for the four launch objects: Building, Antenna, Span, and ____.",
+          "answer": "Earth"
+        },
+        {
+          "prompt": "The universal emergency code SOS was chosen because it had an easy-to-remember pattern in ____.",
+          "answer": "Morse code"
+        },
+        {
+          "prompt": "DVD originally stood for Digital Video Disc, but was officially rebranded to Digital ____ Disc.",
+          "answer": "Versatile"
+        },
+        {
+          "prompt": "REM sleep stands for Rapid ____ Movement.",
+          "answer": "Eye"
+        },
+        {
+          "prompt": "A website's URL address stands for Uniform Resource ____.",
+          "answer": "Locator"
+        },
+        {
+          "prompt": "The sporting acronym ADIDAS was created from the nickname and surname of founder Adolf 'Adi' ____.",
+          "answer": "Dassler"
+        },
+        {
+          "prompt": "Canola oil is a contraction of 'Canada' and '____ low acid'.",
+          "answer": "Oil"
+        },
+        {
+          "prompt": "The plastic fastener VELCRO is a combination of the French words 'velours' (velvet) and '____' (hook).",
+          "answer": "crochet"
+        },
+        {
+          "prompt": "SNAFU, the military slang, stands for Situation Normal: All ____ Up.",
+          "answer": "Fouled"
+        },
+        {
+          "prompt": "The Navy SEALs elite special forces unit stands for Sea, Air, and ____.",
+          "answer": "Land"
+        },
+        {
+          "prompt": "The television genre SITCOM is a portmanteau of Situation ____.",
+          "answer": "Comedy"
+        },
+        {
+          "prompt": "The computer hardware term MODEM stands for Modulator-____.",
+          "answer": "Demodulator"
+        },
+        {
+          "prompt": "The space astronomy term QUASAR stands for Quasi-Stellar Radio ____.",
+          "answer": "Source"
+        },
+        {
+          "prompt": "The smart car name SMART stands for Swatch Mercedes ____.",
+          "answer": "Art"
+        },
+        {
+          "prompt": "A fighter pilot's HUD display stands for Heads-Up ____.",
+          "answer": "Display"
+        },
+        {
+          "prompt": "On formal invitations, RSVP stands for the French phrase Répondez S'il Vous ____.",
+          "answer": "Plaît"
+        },
+        {
+          "prompt": "USB flash drive connectors stand for Universal Serial ____.",
+          "answer": "Bus"
+        }
+      ]
+    },
+    {
+      "id": "bizarre-laws",
+      "name": "Bizarre Laws",
+      "blurb": "Real ridiculous laws from around the world that sound completely fabricated.",
+      "color": "#e05a36",
+      "emoji": "⚖️",
+      "questions": [
+        {
+          "prompt": "In Milan, Italy, an ancient legal statute requires citizens to ____ in public at all times, with exceptions only for funerals and hospitals.",
+          "answer": "smile"
+        },
+        {
+          "prompt": "In Samoa, it is legally classified as a crime to forget your wife's ____.",
+          "answer": "birthday"
+        },
+        {
+          "prompt": "Under Section 32 of Britain's Salmon Act 1986, it is illegal to handle a salmon under ____ circumstances.",
+          "answer": "suspicious"
+        },
+        {
+          "prompt": "In France, it is illegal to name a pet pig ____.",
+          "answer": "Napoleon"
+        },
+        {
+          "prompt": "In Quitman, Georgia, it is literally illegal for a chicken to cross the ____.",
+          "answer": "road"
+        },
+        {
+          "prompt": "In Singapore, the commercial import and sale of non-dental ____ has been strictly banned since 1992.",
+          "answer": "chewing gum"
+        },
+        {
+          "prompt": "In Victoria, Australia, an old statute forbids wearing hot pink pants after noon on ____.",
+          "answer": "Sunday"
+        },
+        {
+          "prompt": "In Georgia, USA, an archaic law forbids carrying an ice cream cone in your back pocket on ____.",
+          "answer": "Sunday"
+        },
+        {
+          "prompt": "In Blythe, California, municipal code says you may only wear cowboy boots in public if you personally own at least two ____.",
+          "answer": "cows"
+        },
+        {
+          "prompt": "In Scotland, if a stranger knocks on your door asking to use your ____, traditional hospitality law dictates you must allow them in.",
+          "answer": "toilet"
+        },
+        {
+          "prompt": "On the tourist island of Capri, Italy, the mayor banned noisy wooden ____ to preserve peace and quiet.",
+          "answer": "flip-flops / clogs"
+        },
+        {
+          "prompt": "In Arizona, it is illegal to allow a donkey to sleep inside your ____.",
+          "answer": "bathtub"
+        },
+        {
+          "prompt": "In Thailand, it is illegal to step outside your private residence without wearing ____.",
+          "answer": "underwear"
+        },
+        {
+          "prompt": "In Baltimore, Maryland, municipal code makes it illegal to bring a pet ____ inside a movie theater.",
+          "answer": "lion"
+        },
+        {
+          "prompt": "In Eureka, Nevada, it is technically illegal for a man with a mustache to ____ a woman.",
+          "answer": "kiss"
+        },
+        {
+          "prompt": "In South Australia, unlawfully disrupting or interrupting a church wedding can lead to up to two years in ____.",
+          "answer": "prison"
+        },
+        {
+          "prompt": "In Gainesville, Georgia, the 'Poultry Capital of the World', city ordinance dictates fried chicken must be eaten with your ____.",
+          "answer": "bare hands"
+        },
+        {
+          "prompt": "Under Japan's 'Metabo Law', companies must measure the ____ of employees aged 40 to 74 every year.",
+          "answer": "waistlines"
+        },
+        {
+          "prompt": "In Athens, Greece, tourists are prohibited from wearing ____ at the Parthenon and historic monuments.",
+          "answer": "high heels"
+        },
+        {
+          "prompt": "In Oklahoma, it is illegal under state sports regulations to engage in competitive wrestling with a ____.",
+          "answer": "bear"
+        },
+        {
+          "prompt": "In Turin, Italy, pet owners must walk their dogs at least ____ times per day or face a €500 fine.",
+          "answer": "three"
+        },
+        {
+          "prompt": "In South Dakota, it is strictly forbidden by law to fall asleep inside a cheese ____.",
+          "answer": "factory"
+        },
+        {
+          "prompt": "On Germany's high-speed Autobahn highway, it is strictly illegal to run out of ____.",
+          "answer": "fuel"
+        },
+        {
+          "prompt": "In Switzerland, apartment tenant guidelines consider it illegal noise pollution to flush your toilet after ____ PM.",
+          "answer": "10"
+        },
+        {
+          "prompt": "In York, England, ancient law allegedly made it legal to shoot a Scotsman with a bow and arrow, except on ____.",
+          "answer": "Sunday"
+        },
+        {
+          "prompt": "In Victoria, British Columbia, street performers are legally barred from making balloon animals shaped like ____.",
+          "answer": "poodles"
+        },
+        {
+          "prompt": "In Victoria, Australia, it used to be illegal for anyone who wasn't a licensed electrician to change a home ____.",
+          "answer": "lightbulb"
+        },
+        {
+          "prompt": "In La Paz, Bolivia, married women are legally restricted to drinking only one glass of ____ in a public restaurant.",
+          "answer": "wine"
+        },
+        {
+          "prompt": "In Sarpourenx, France, the mayor passed an official decree forbidding residents from ____ within town borders without a pre-purchased cemetery plot.",
+          "answer": "dying"
+        },
+        {
+          "prompt": "In Canada, federal currency regulations prohibit paying for an item worth more than $5 using only ____.",
+          "answer": "nickels"
+        },
+        {
+          "prompt": "In Oshawa, Ontario, it is technically illegal under local bylaws to climb a ____ in city parks.",
+          "answer": "tree"
+        },
+        {
+          "prompt": "In Honolulu, Hawaii, it is an infraction to walk across a crosswalk while looking at a ____.",
+          "answer": "smartphone"
+        },
+        {
+          "prompt": "In the United Kingdom, it is legally considered treason to place a postal stamp featuring the monarch's head ____.",
+          "answer": "upside down"
+        },
+        {
+          "prompt": "In Venice, Italy, tourists face hefty fines if caught feeding the ____ in St. Mark's Square.",
+          "answer": "pigeons"
+        },
+        {
+          "prompt": "In Carmel-by-the-Sea, California, women need a municipal permit from City Hall to wear shoes with heels taller than ____ inches.",
+          "answer": "two"
+        },
+        {
+          "prompt": "In Eraclea, Italy, building a sandcastle on the public beach is punished with a €250 fine because it obstructs ____.",
+          "answer": "strolling walkers"
+        },
+        {
+          "prompt": "In Thailand, it is a criminal offense to step on paper currency because it bears the portrait of the ____.",
+          "answer": "King"
+        },
+        {
+          "prompt": "In Australia, it is an illegal offense to impersonate a ____ without an official government license.",
+          "answer": "fortune teller"
+        },
+        {
+          "prompt": "In Washington State, an official law makes it a crime to harass or poach a ____, acknowledging it as an endangered species.",
+          "answer": "Bigfoot (Sasquatch)"
+        },
+        {
+          "prompt": "In North Carolina, it is against the law to plow your cotton fields using an ____.",
+          "answer": "elephant"
+        },
+        {
+          "prompt": "In Milan, Italy, an ancient legal statute requires citizens to ____ at all times in public, except at funerals or in hospitals.",
+          "answer": "smile"
+        },
+        {
+          "prompt": "In Singapore, it has been strictly illegal since 1992 to import or chew ____.",
+          "answer": "chewing gum"
+        },
+        {
+          "prompt": "In France, it is illegal for any farm owner to name their pet pig ____.",
+          "answer": "Napoleon"
+        },
+        {
+          "prompt": "Section 32 of the UK's Salmon Act 1986 makes it a criminal offense to handle salmon under ____ circumstances.",
+          "answer": "suspicious"
+        },
+        {
+          "prompt": "In Samoa, it is legally considered a domestic crime for a husband to forget his wife's ____.",
+          "answer": "birthday"
+        },
+        {
+          "prompt": "In Blythe, California, you may not legally wear cowboy boots in public unless you own at least two ____.",
+          "answer": "cows"
+        },
+        {
+          "prompt": "In South Australia, anyone who deliberately interrupts or disrupts a ____ can be fined up to $10,000.",
+          "answer": "wedding"
+        },
+        {
+          "prompt": "In Quitman, Georgia, it is against the law for a chicken to ____ across the road.",
+          "answer": "walk"
+        },
+        {
+          "prompt": "In Gainesville, Georgia, the self-proclaimed poultry capital of the world, it is illegal to eat fried chicken with anything other than your ____.",
+          "answer": "fingers"
+        },
+        {
+          "prompt": "In Marion, Oregon, a city ordinance makes it illegal to eat a doughnut while walking ____.",
+          "answer": "backward"
+        },
+        {
+          "prompt": "In Fairbanks, Alaska, it is a misdemeanor to feed an alcoholic beverage to a ____.",
+          "answer": "moose"
+        },
+        {
+          "prompt": "In Oklahoma, state law makes it illegal to take a bite out of another person's ____ without permission.",
+          "answer": "hamburger"
+        },
+        {
+          "prompt": "In Baltimore, Maryland, city code prohibits bringing a pet ____ into a movie theater.",
+          "answer": "lion"
+        },
+        {
+          "prompt": "In Victoria, Australia, an old statute made it illegal to wear bright pink pants on Sunday after ____.",
+          "answer": "noon"
+        },
+        {
+          "prompt": "In Thailand, it is a criminal offense to step foot outside of your house without wearing ____.",
+          "answer": "underwear"
+        },
+        {
+          "prompt": "In Japan, the national Metabo Law requires companies to measure the ____ of all employees aged 40 to 74 every year.",
+          "answer": "waistlines"
+        },
+        {
+          "prompt": "In Sarpourenx, France, the mayor passed an official decree forbidding residents from ____ unless they already owned a burial plot.",
+          "answer": "dying"
+        },
+        {
+          "prompt": "On the Italian island of Capri, wearing wooden ____ in public is strictly banned because of the clicking sound.",
+          "answer": "clogs"
+        },
+        {
+          "prompt": "In St. Mark's Square in Venice, it is strictly forbidden to feed the ____, carrying fines up to 700 euros.",
+          "answer": "pigeons"
+        },
+        {
+          "prompt": "In South Carolina, a state law explicitly forbids storing a horse inside a ____.",
+          "answer": "bathtub"
+        },
+        {
+          "prompt": "In Arizona, cutting down or poaching a wild Saguaro cactus is a felony carrying a prison sentence of up to 25 ____.",
+          "answer": "years"
+        },
+        {
+          "prompt": "In Carmel-by-the-Sea, California, you are legally required to obtain a city hall permit before walking in ____.",
+          "answer": "high heels"
+        },
+        {
+          "prompt": "In Honolulu, Hawaii, pedestrian safety laws make it illegal to cross the street while looking at your ____.",
+          "answer": "phone"
+        },
+        {
+          "prompt": "In Alabama, it is completely illegal for anyone to operate a motor vehicle while wearing a ____.",
+          "answer": "blindfold"
+        },
+        {
+          "prompt": "In Eureka, Nevada, it is illegal for any man with a ____ to kiss a woman in public.",
+          "answer": "mustache"
+        },
+        {
+          "prompt": "In Washington state, a 1969 county ordinance made it a felony to hunt, harass, or kill ____.",
+          "answer": "Bigfoot"
+        },
+        {
+          "prompt": "In Prescott, Arizona, no citizen is legally allowed to ride their horse up the stairs of the ____.",
+          "answer": "courthouse"
+        },
+        {
+          "prompt": "In Eboli, Italy, couples caught kissing inside a moving ____ face fines of up to several hundred euros.",
+          "answer": "car"
+        },
+        {
+          "prompt": "In Vermont, an archaic statute stated that a woman could not wear false teeth without written permission from her ____.",
+          "answer": "husband"
+        },
+        {
+          "prompt": "In North Carolina, state regulations prohibit using an elephant to plow a ____ field.",
+          "answer": "cotton"
+        },
+        {
+          "prompt": "In West Virginia, state law explicitly permits residents to scrape up and cook any ____ found on public roads.",
+          "answer": "roadkill"
+        },
+        {
+          "prompt": "In Kentucky, every state elected official must swear an oath upon inauguration that they have never fought in a ____.",
+          "answer": "duel"
+        },
+        {
+          "prompt": "In Mobile, Alabama, it is strictly unlawful to spray, possess, or distribute ____ during Mardi Gras.",
+          "answer": "Silly String"
+        },
+        {
+          "prompt": "In Little Rock, Arkansas, honking your car horn near a ____ after 9:00 PM is legally prohibited.",
+          "answer": "sandwich shop"
+        },
+        {
+          "prompt": "In Germany, running completely out of ____ while driving on the Autobahn is illegal.",
+          "answer": "fuel"
+        },
+        {
+          "prompt": "In Portugal, national maritime law makes it illegal for swimmers to ____ in the ocean.",
+          "answer": "pee"
+        },
+        {
+          "prompt": "At the ancient Acropolis in Athens, tourists are strictly banned from wearing ____ to protect the historic stone.",
+          "answer": "high heels"
+        },
+        {
+          "prompt": "In Turin, Italy, dog owners are legally required to walk their dogs at least ____ times a day.",
+          "answer": "three"
+        },
+        {
+          "prompt": "In Victoria, Australia, until recently, only licensed electricians were legally allowed to change a household ____.",
+          "answer": "lightbulb"
+        },
+        {
+          "prompt": "In Switzerland, it is illegal to flush a toilet in an apartment building after 10:00 PM if it produces excessive ____.",
+          "answer": "noise"
+        }
+      ]
+    },
+    {
+      "id": "absurd-inventions",
+      "name": "Absurd Inventions",
+      "blurb": "Real patents and weird inventions that actually exist in the world.",
+      "color": "#2c989a",
+      "emoji": "💡",
+      "questions": [
+        {
+          "prompt": "In 1963, an inventor patented a 'Cat-Mewing Machine' that mechanical device that meowed 10 times a minute to frighten away ____.",
+          "answer": "mice and rats"
+        },
+        {
+          "prompt": "In 1995, a Japanese inventor patented the 'Subway Chin Rest', a tripod designed to let sleepy commuters rest their chin while ____.",
+          "answer": "standing on a train"
+        },
+        {
+          "prompt": "In 1989, a patent was granted for a 'Greenhouse Helmet', an airtight glass bowl containing potted plants intended to supply the wearer with fresh ____.",
+          "answer": "oxygen"
+        },
+        {
+          "prompt": "In 1970, a US patent was filed for a bird diaper designed specifically for pet ____.",
+          "answer": "parakeets and pigeons"
+        },
+        {
+          "prompt": "A 19th-century patent proposed the 'Coffin Torpedo', an explosive spring-gun buried inside a grave to kill ____.",
+          "answer": "grave robbers"
+        },
+        {
+          "prompt": "In 1955, an inventor unveiled motorized roller skates powered by an 8-pound gasoline engine worn as a ____.",
+          "answer": "backpack"
+        },
+        {
+          "prompt": "In 2005, an inventor patented the 'Beerbrella', a miniature umbrella designed to attach to a bottle neck to prevent beer from being warmed by the ____.",
+          "answer": "sun"
+        },
+        {
+          "prompt": "The 'DaddiLongLegs' patent was an ergonomic saddle that strapped onto a father's thighs so a toddler could ride on his ____.",
+          "answer": "shoulders"
+        },
+        {
+          "prompt": "In 1939, a Canadian inventor designed a plastic cone mask to protect women's makeup from ____ storms.",
+          "answer": "snow and rain"
+        },
+        {
+          "prompt": "In 1964, a French inventor designed shoes equipped with miniature ____ on the soles to help cross muddy streets.",
+          "answer": "stilts"
+        },
+        {
+          "prompt": "A 1999 patent titled 'Apparatus for Simulating a High Five' was an artificial plastic arm designed for lonely people watching ____.",
+          "answer": "sports games"
+        },
+        {
+          "prompt": "In 1931, an Italian engineer created a monowheel motorcycle where the driver sat directly inside the ____.",
+          "answer": "single giant wheel"
+        },
+        {
+          "prompt": "In 1954, an inventor created the 'Smoker's Umbrella', which featured a tiny exhaust pipe to vent out ____.",
+          "answer": "cigarette smoke"
+        },
+        {
+          "prompt": "In 2012, a Japanese company released 'Bubble Wrap Suits', full-body pajamas made of pop-able air plastic to relieve ____.",
+          "answer": "stress"
+        },
+        {
+          "prompt": "A 1974 patent described a toilet seat equipped with a built-in scale that would loudly announce your ____ when you sat down.",
+          "answer": "weight"
+        },
+        {
+          "prompt": "In 1968, an inventor created motorized surfboard skis driven by a small outboard engine steered with ____.",
+          "answer": "reins"
+        },
+        {
+          "prompt": "In 1925, an inventor designed 'Speedometer Glasses' for motorists that projected driving speed onto their ____.",
+          "answer": "eyelids"
+        },
+        {
+          "prompt": "In 1982, a patent was granted for an 'Alarm Fork' that flashed a red light if the diner was chewing too ____.",
+          "answer": "quickly"
+        },
+        {
+          "prompt": "In 1953, a company marketed 'Butter in a Glue Stick', designed to spread cold butter without tearing ____.",
+          "answer": "toast"
+        },
+        {
+          "prompt": "A 1996 US patent described a motorized ice cream cone that automatically ____ the scoop while you held your tongue still.",
+          "answer": "rotated"
+        },
+        {
+          "prompt": "In 1912, inventor Franz Reichelt died testing a wearable parachute suit by jumping off the ____.",
+          "answer": "Eiffel Tower"
+        },
+        {
+          "prompt": "In 1962, a Finnish patent proposed a sauna heated entirely by the exhaust pipe of a parked ____.",
+          "answer": "car"
+        },
+        {
+          "prompt": "A 2008 invention called the 'Hug Shirt' sent simulated tactile hugs over Bluetooth using miniature heating pads and ____.",
+          "answer": "air bladders"
+        },
+        {
+          "prompt": "In 1978, a patent was filed for a clock that shot fragrant ____ into the bedroom instead of ringing an alarm bell.",
+          "answer": "perfume"
+        },
+        {
+          "prompt": "In 1948, a British inventor demonstrated an amphibious bicycle fitted with four hollow wooden ____.",
+          "answer": "beer barrels"
+        },
+        {
+          "prompt": "In 2015, an Australian company raised $12 million to invent a beehive that dispensed pure honey straight from a ____.",
+          "answer": "tap"
+        },
+        {
+          "prompt": "A 1986 Japanese invention called 'The Butter Mill' was a handheld grater that turned solid sticks of butter into fine ____.",
+          "answer": "ribbons"
+        },
+        {
+          "prompt": "In 1937, a doctor patented a motorized crib designed to shake infants at a frequency of 100 vibrations per minute to cure ____.",
+          "answer": "colic"
+        },
+        {
+          "prompt": "In 1997, an inventor patented a collar for dogs that translated barking sounds into English synthesized ____.",
+          "answer": "speech"
+        },
+        {
+          "prompt": "A 1903 patent proposed an anti-eating face cage with a padlock to prevent wearers from midnight ____.",
+          "answer": "snacking"
+        },
+        {
+          "prompt": "In 1995, US Patent #5,443,036 was officially granted for a collar and leash system designed specifically for walking your pet ____.",
+          "answer": "snake"
+        },
+        {
+          "prompt": "In 1963, an inventor patented an 'Anti-Eating Mouthpiece' consisting of a padlocked metal cage strapped to a person's ____.",
+          "answer": "jaw"
+        },
+        {
+          "prompt": "In 1896, James C. Boyle patented a motorized mechanism that automatically tipped your ____ when passing a lady.",
+          "answer": "hat"
+        },
+        {
+          "prompt": "In 1939, a Canadian inventor created the 'Blizzard Cone,' a transparent plastic mask worn over the face to shield a woman's ____ from snow.",
+          "answer": "makeup"
+        },
+        {
+          "prompt": "In 1907, an inventor patented an alarm clock bed that wakes the sleeper by dumping them directly into a tub of ____.",
+          "answer": "cold water"
+        },
+        {
+          "prompt": "In the 1960s, a beauty mask called the 'Glamour Bonnet' lowered the ____ around the head to improve facial blood flow.",
+          "answer": "atmospheric pressure"
+        },
+        {
+          "prompt": "In 1998, an inventor patented an ear-cooling system consisting of tiny battery-powered ____ attached to spectacle frames.",
+          "answer": "fans"
+        },
+        {
+          "prompt": "In 1955, an inventor unveiled a dual cigarette holder that allowed heavy smokers to smoke two cigarettes in ____.",
+          "answer": "parallel"
+        },
+        {
+          "prompt": "In 1982, an inventor patented a rocking chair with an attached wooden churn that churns ____ while you rock.",
+          "answer": "butter"
+        },
+        {
+          "prompt": "In 1978, a patent was filed for a greenhouse helmet allowing the wearer to breathe pure oxygen filtered by live ____ growing on their head.",
+          "answer": "plants"
+        },
+        {
+          "prompt": "In 1931, a prototype pair of roller skates was designed to be propelled by small individual ____ strapped to the skater's back.",
+          "answer": "gasoline engines"
+        },
+        {
+          "prompt": "In 1995, an inventor was granted a patent for a motorized ice cream cone that automatically ____ the scoop as you lick.",
+          "answer": "rotates"
+        },
+        {
+          "prompt": "In 1985, a patent was issued for a spring-loaded artificial arm designed to give lonely sports fans a partner for a ____.",
+          "answer": "high-five"
+        },
+        {
+          "prompt": "In 1965, an inventor received a patent for an electric fork powered by batteries that automatically spins ____ around the prongs.",
+          "answer": "spaghetti"
+        },
+        {
+          "prompt": "In 1975, an inventor patented a fabric 'Beard Shield' designed to protect facial hair while slurping hot ____.",
+          "answer": "soup"
+        },
+        {
+          "prompt": "In 1993, a patent was issued for the 'Baby Mop,' a one-piece jumpsuit with dust mops sewn onto the limbs so crawling infants can clean ____.",
+          "answer": "floors"
+        },
+        {
+          "prompt": "In 1925, an inventor patented a monocle featuring a miniature mechanical windshield ____ for rainy weather.",
+          "answer": "wiper"
+        },
+        {
+          "prompt": "In 1980, an official patent was granted for a pocket-sized arena complete with miniature corner posts for thumb ____.",
+          "answer": "wrestling"
+        },
+        {
+          "prompt": "In 1991, an inventor patented a smart toilet seat that automatically displays the user's ____ on a digital screen.",
+          "answer": "weight"
+        },
+        {
+          "prompt": "In 1948, an inventor debuted the Cigarette Umbrella, a tiny water-resistant canopy clipped to a cigarette for smoking in the ____.",
+          "answer": "rain"
+        },
+        {
+          "prompt": "In 1984, the 'Daddi-Saddle' was patented, turning a human parent on all fours into a rideable ____.",
+          "answer": "horse"
+        },
+        {
+          "prompt": "In 1937, the 'Baby Cage' was patented in London, allowing city mothers to hang their infants in wire baskets outside apartment ____.",
+          "answer": "windows"
+        },
+        {
+          "prompt": "In 1966, an inventor patented a car steering wheel that violently vibrated whenever the driver began to ____.",
+          "answer": "fall asleep"
+        },
+        {
+          "prompt": "In 1999, an inventor was granted a patent for a protective bird helmet to shield pet parakeets from house ____.",
+          "answer": "cats"
+        },
+        {
+          "prompt": "In 1910, an inventor patented a gentle wake-up device that dropped dozens of small wine ____ onto the sleeper's forehead.",
+          "answer": "corks"
+        },
+        {
+          "prompt": "In 1986, an inventor patented a motorized golf club with a miniature internal chamber of ____ to blast the ball 400 yards.",
+          "answer": "gunpowder"
+        },
+        {
+          "prompt": "In 1971, a patent was filed for a sneeze-catching helmet with an internal ____ that sucks expelled droplets into a filter.",
+          "answer": "vacuum"
+        },
+        {
+          "prompt": "In 1994, an inventor patented a vibrating pillow that plays realistic audio recordings of a purring ____ to cure insomnia.",
+          "answer": "cat"
+        },
+        {
+          "prompt": "In 1953, the US military developed and tested the 'Krummlauf,' an assault rifle equipped with a curved barrel for shooting around ____.",
+          "answer": "corners"
+        },
+        {
+          "prompt": "In 1987, a patent was granted for a hollow driver golf club that stores 54 ounces of cold ____ inside the shaft.",
+          "answer": "beer"
+        },
+        {
+          "prompt": "In 1964, an inventor patented an unsinkable emergency life raft propelled across the ocean using foot-pedals like a ____.",
+          "answer": "bicycle"
+        },
+        {
+          "prompt": "In 1999, a patent was granted for tiny clip-on shoe umbrellas designed to protect high-end sneakers from ____.",
+          "answer": "puddles"
+        },
+        {
+          "prompt": "In 1972, a patent was granted for a bird-catching net disguised inside the hollow body of a fake plastic ____.",
+          "answer": "owl"
+        },
+        {
+          "prompt": "In 1962, a patent was granted for an automated petting machine designed to comfort anxious commercial ____.",
+          "answer": "turkeys"
+        },
+        {
+          "prompt": "In 1896, a bicycle was patented with an air pump built into the pedals that pumped air into your ____ while you rode.",
+          "answer": "tires"
+        },
+        {
+          "prompt": "In 1996, a patent was filed for an electronic dog communicator that converted canine bark frequencies into simulated human ____.",
+          "answer": "words"
+        }
+      ]
+    },
+    {
+      "id": "historical-glitches",
+      "name": "History Glitches",
+      "blurb": "Bizarre, hilarious moments in human history that sound like fever dreams.",
+      "color": "#88c999",
+      "emoji": "📜",
+      "questions": [
+        {
+          "prompt": "In 1807, Napoleon Bonaparte was forced to flee when his hunting party was ambushed by thousands of tame ____.",
+          "answer": "rabbits"
+        },
+        {
+          "prompt": "In 1904, the Olympic marathon in St. Louis was nearly won by Frederick Lorz, who hitched a ride for 11 miles in an ____.",
+          "answer": "automobile"
+        },
+        {
+          "prompt": "In 1325, the Italian city-states of Bologna and Modena went to war over a stolen wooden ____.",
+          "answer": "oak bucket"
+        },
+        {
+          "prompt": "In 1932, the Australian military fought the 'Great Emu War' against 20,000 birds and was officially ____.",
+          "answer": "defeated"
+        },
+        {
+          "prompt": "During the War of 1812, a heavy hurricane and tornado struck Washington D.C., putting out the fires set by the British and killing more British soldiers than the ____.",
+          "answer": "American army"
+        },
+        {
+          "prompt": "In 1974, a man sneaked into the British Parliament building and attempted to deliver a speech while disguised as a giant ____.",
+          "answer": "chicken"
+        },
+        {
+          "prompt": "In 1919, a burst storage tank in Boston unleashed a 25-foot wave of fermented ____ moving at 35 mph, killing 21 people.",
+          "answer": "molasses"
+        },
+        {
+          "prompt": "In 1518, an epidemic in Strasbourg caused hundreds of people to uncontrollably ____ in the streets for days until they collapsed.",
+          "answer": "dance"
+        },
+        {
+          "prompt": "During the Cold War, the CIA spent $20 million on 'Acoustic Kitty', a project to spy on the Soviet embassy using a cat with an implanted ____.",
+          "answer": "microphone and antenna"
+        },
+        {
+          "prompt": "In 1838, Mexico and France fought the 'Pastry War', which began after an angry French baker complained that Mexican officers looted his ____.",
+          "answer": "cake shop"
+        },
+        {
+          "prompt": "In 1961, the US Air Force accidentally dropped two nuclear bombs over North Carolina; on one bomb, three of four safety switches failed, leaving a single switch preventing a ____.",
+          "answer": "nuclear detonation"
+        },
+        {
+          "prompt": "In ancient Greece, the philosopher Chrysippus reportedly died of laughter after watching a donkey eat ____.",
+          "answer": "figs"
+        },
+        {
+          "prompt": "In 1977, the entire nation of Djibouti was granted independence from France, but their official new constitution was delayed because the typist lost their ____.",
+          "answer": "glasses"
+        },
+        {
+          "prompt": "In 1941, a bronze statue of Roman emperor Marcus Aurelius was painted green by Rome officials to camouflage it from ____.",
+          "answer": "Allied bombers"
+        },
+        {
+          "prompt": "In 1898, writer Morgan Robertson published a novella about an unsinkable ocean liner named the Titan that struck an iceberg in April and sank, 14 years before the ____.",
+          "answer": "Titanic"
+        },
+        {
+          "prompt": "In 1908, the Russian Olympic shooting team arrived in London 12 days late because Russia was still using the ____ Calendar.",
+          "answer": "Julian"
+        },
+        {
+          "prompt": "In 1788, the Austrian army mistakenly attacked its own troops at the Battle of Karánsebes after soldiers started fighting over barrels of ____.",
+          "answer": "schnapps"
+        },
+        {
+          "prompt": "King Charles II of England owned over 50 royal wigs and collected the pubic hairs of his mistresses to weave into a ____.",
+          "answer": "hat"
+        },
+        {
+          "prompt": "In 1923, an American dentist named Doc Carver toured the country thrilling crowds with horses that dove from 40-foot towers into a pool of ____.",
+          "answer": "water"
+        },
+        {
+          "prompt": "In 1969, the Cuyahoga River in Cleveland, Ohio was so heavily polluted with oil and industrial waste that the river itself caught ____.",
+          "answer": "on fire"
+        },
+        {
+          "prompt": "In 1903, Thomas Edison electrocuted an elephant named Topsy using alternating current to smear his rival, ____.",
+          "answer": "Nikola Tesla"
+        },
+        {
+          "prompt": "In 1672, a furious Dutch mob lynched and partially ate their own Prime Minister, ____.",
+          "answer": "Johan de Witt"
+        },
+        {
+          "prompt": "In 1971, a thief hijacked a Boeing 727, collected $200,000 in cash, parachuted out the back over Washington state, and was never ____.",
+          "answer": "identified or found"
+        },
+        {
+          "prompt": "In 1567, a man named Hans Steininger died after tripping over his own 4.5-foot-long ____ and breaking his neck.",
+          "answer": "beard"
+        },
+        {
+          "prompt": "In 1945, the crew of the German submarine U-1206 was forced to scuttle their sub after the captain improperly operated the advanced high-pressure ____.",
+          "answer": "toilet"
+        },
+        {
+          "prompt": "In 1983, Soviet duty officer Stanislav Petrov averted global nuclear annihilation by correctly identifying an early warning satellite alert as a false reflection of ____ off clouds.",
+          "answer": "sunlight"
+        },
+        {
+          "prompt": "In 1913, Adolf Hitler, Leon Trotsky, Joseph Tito, Sigmund Freud, and Joseph Stalin all lived within a few square miles of each other in the city of ____.",
+          "answer": "Vienna"
+        },
+        {
+          "prompt": "In 1866, the tiny army of Liechtenstein went to war with 80 soldiers and returned with 81 because they made a friend in ____.",
+          "answer": "Italy"
+        },
+        {
+          "prompt": "During the War of the Pacific in 1879, Bolivia lost its entire coastline to Chile over a tax dispute involving deposits of bird ____.",
+          "answer": "guano (poop)"
+        },
+        {
+          "prompt": "In 1926, the entire population of the town of Centralia, Pennsylvania began abandoning their homes because a coal mine underneath the town caught ____.",
+          "answer": "fire (and is still burning)"
+        },
+        {
+          "prompt": "In 1932, the Australian military deployed soldiers armed with machine guns to wage war against 20,000 ____, and the military lost.",
+          "answer": "emus"
+        },
+        {
+          "prompt": "In 1325, the Italian city-states of Bologna and Modena fought the War of the Oaken Bucket over a stolen wooden ____, killing thousands.",
+          "answer": "bucket"
+        },
+        {
+          "prompt": "In 1814, a massive vat ruptured at a London brewery, unleashing a 15-foot tidal wave of ____ that flooded the streets and killed eight people.",
+          "answer": "beer"
+        },
+        {
+          "prompt": "In 1518, an outbreak in Strasbourg caused hundreds of citizens to uncontrollably ____ in public for over a month until collapsing.",
+          "answer": "dance"
+        },
+        {
+          "prompt": "In 1904, the Olympic marathon in St. Louis was nearly won by Frederick Lorz, who cheated by traveling 11 miles of the course in a ____.",
+          "answer": "car"
+        },
+        {
+          "prompt": "In 1788, the Austrian army suffered 1,200 casualties fighting a battle against itself after a drunken brawl broke out over barrels of ____.",
+          "answer": "schnapps"
+        },
+        {
+          "prompt": "In 1962, the entire country of Tanganyika was paralyzed for months by a contagious epidemic of uncontrollable ____.",
+          "answer": "laughter"
+        },
+        {
+          "prompt": "In 1838, France invaded Mexico in a conflict known as the 'Pastry War', sparked by unpaid damages to a French citizen's ____.",
+          "answer": "pastry shop"
+        },
+        {
+          "prompt": "In 1919, a storage tank ruptured in Boston, releasing a 25-foot tsunami of hot ____ that traveled at 35 mph through the streets.",
+          "answer": "molasses"
+        },
+        {
+          "prompt": "In 1859, the United States and Great Britain almost went to war over the shooting of an unauthorized ____ on San Juan Island.",
+          "answer": "pig"
+        },
+        {
+          "prompt": "In 897 AD, the Catholic Church held the 'Cadaver Synod', where the exhumed skeleton of Pope Formosus was dressed in papal robes and put on ____.",
+          "answer": "trial"
+        },
+        {
+          "prompt": "During the Cold War, the CIA spent $20 million on 'Acoustic Kitty', an operation attempting to train a live ____ as an audio spy.",
+          "answer": "cat"
+        },
+        {
+          "prompt": "In 1924, a baboon named Jack was hired as an official railway signalman in South Africa, working for nine years without making a single ____.",
+          "answer": "mistake"
+        },
+        {
+          "prompt": "In 1908, the Russian Olympic shooting team arrived 12 days late to the London Olympics because Russia was still using the ____ calendar.",
+          "answer": "Julian"
+        },
+        {
+          "prompt": "In 1726, an English woman named Mary Toft convinced several royal physicians that she had given birth to 16 ____.",
+          "answer": "rabbits"
+        },
+        {
+          "prompt": "In 1952, the Great Smog of London was so thick that movie theaters had to cancel screenings because audiences couldn't see the ____.",
+          "answer": "screen"
+        },
+        {
+          "prompt": "In 1969, Ohio's heavily polluted Cuyahoga River became famous across America when the water caught on ____.",
+          "answer": "fire"
+        },
+        {
+          "prompt": "In 1807, Napoleon Bonaparte organized an outdoor rabbit hunt, but was forced to flee in his carriage when 3,000 domesticated rabbits ____ his party.",
+          "answer": "attacked"
+        },
+        {
+          "prompt": "In 1925, Greece and Bulgaria fought the 'War of the Stray Dog', which erupted after a Greek soldier chased his runaway dog across the ____.",
+          "answer": "border"
+        },
+        {
+          "prompt": "In 1567, a man named Hans Steininger, who held the record for the world's longest beard, died when he tripped over his own beard while running from a ____.",
+          "answer": "fire"
+        },
+        {
+          "prompt": "In 1982, truck driver Larry Walters reached 16,000 feet altitude by attaching 45 helium weather balloons to an ordinary ____.",
+          "answer": "lawn chair"
+        },
+        {
+          "prompt": "In 1944, a Great Dane named Juliana was awarded the Blue Cross medal after extinguishing an incendiary bomb by ____ on it.",
+          "answer": "peeing"
+        },
+        {
+          "prompt": "In 1971, the armed forces of Liechtenstein accidentally invaded neighboring ____ during a nighttime military training exercise in heavy rain.",
+          "answer": "Switzerland"
+        },
+        {
+          "prompt": "In 1998, NASA's $125 million Mars Climate Orbiter burned up in the Martian atmosphere because one software team used metric units while the other used ____ units.",
+          "answer": "imperial"
+        },
+        {
+          "prompt": "In 1958, a US Air Force B-47 bomber accidentally dropped an unarmed atomic bomb into a backyard in South Carolina, obliterating the family's flock of ____.",
+          "answer": "chickens"
+        },
+        {
+          "prompt": "In 1667, the first recorded human blood transfusion was performed by King Louis XIV's physician, who infused blood from a ____ into a teenage boy.",
+          "answer": "sheep"
+        },
+        {
+          "prompt": "In 1943, Spanish double agent Juan Pujol García convinced Nazi Germany that D-Day would land at Pas-de-Calais, earning highest military honors from both Britain and ____.",
+          "answer": "Germany"
+        },
+        {
+          "prompt": "In 1963, an underwater volcanic eruption off Iceland's southern coast created an entire brand new ____ in less than 48 hours.",
+          "answer": "island"
+        },
+        {
+          "prompt": "In 1983, Chinese agricultural authorities deployed an army of 10,000 hungry ____ to wipe out a catastrophic swarm of locusts.",
+          "answer": "ducks"
+        },
+        {
+          "prompt": "In 1902, the eruption of Mount Pelée destroyed the city of Saint-Pierre; the sole survivor was a condemned prisoner locked inside an underground ____.",
+          "answer": "dungeon"
+        },
+        {
+          "prompt": "In 1941, British forces in North Africa deceived German reconnaissance planes by constructing a full decoy airfield made out of ____.",
+          "answer": "papier-mâché"
+        },
+        {
+          "prompt": "In 1872, the ghost ship Mary Celeste was discovered drifting at sea completely undamaged, with all cargo aboard and warm mugs of ____ left on the table.",
+          "answer": "tea"
+        },
+        {
+          "prompt": "In 1961, the CIA considered assassinating Fidel Castro by placing an explosive inside a brightly painted tropical ____ on his favorite reef.",
+          "answer": "seashell"
+        },
+        {
+          "prompt": "In 1940, Britain's 'Operation Vegetarian' developed five million cattle cakes laced with deadly ____ to drop across German pastures.",
+          "answer": "anthrax"
+        },
+        {
+          "prompt": "In 1856, eccentric British fossil hunter William Buckland reportedly swallowed the shriveled mummified heart of King Louis XIV of France during a ____.",
+          "answer": "dinner party"
+        }
       ]
     }
   ]

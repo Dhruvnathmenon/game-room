@@ -1,0 +1,345 @@
+// scripts/merge-rolecall-categories.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const categoriesTsPath = join(__dirname, '../src/games/rolecall/categories.ts');
+const existingCode = readFileSync(categoriesTsPath, 'utf8');
+
+// Parse existing array
+const match = existingCode.match(/export const ROLECALL_CATEGORIES: RolecallCategory\[\] = (\[[\s\S]*?\]);\s*\/\*\*/);
+let existingCategories = [];
+if (match) {
+  try {
+    existingCategories = eval(match[1]);
+  } catch (err) {
+    console.error('Error evaluating existing categories:', err);
+  }
+}
+
+// 15 New Categories from Subagent
+const NEW_CATEGORIES = [
+  // --- Category 1: Movie & TV Streaming Habits ---
+  {
+    id: 'streaming-binge',
+    name: 'Movie & TV Streaming Habits',
+    prompt: 'When the group sits down for movie night, who are you on the couch?',
+    roles: [
+      { id: 'sb-1', title: 'The Subtitle Purist', definition: 'Refuses to let anyone breathe unless English subtitles are on at 100% opacity.', emoji: '💬' },
+      { id: 'sb-2', title: 'The 45-Minute Menu Scroller', definition: 'Watches 20 trailers, reads 15 synopses, and by the time a movie is picked, everyone is asleep.', emoji: '📜' },
+      { id: 'sb-3', title: 'The Phone-Screen Zombie', definition: 'Looks down at TikTok during the climax, then asks "Wait, why did he shoot his own brother?"', emoji: '📱' },
+      { id: 'sb-4', title: 'The "I Read the Book" Scholar', definition: 'Audibly groans whenever a minor side character from chapter 14 is omitted from the script.', emoji: '📚' },
+      { id: 'sb-5', title: 'The Sudden Sleep Asphyxiator', definition: 'Begged everyone to watch this specific film, fell unconscious precisely 6 minutes in.', emoji: '💤' },
+      { id: 'sb-6', title: 'The Volume Juggler', definition: 'Turns volume up to 80 for whispers, frantically slams it down to 12 when an explosion happens.', emoji: '🔊' },
+      { id: 'sb-7', title: 'The Snack Dictator', definition: 'Finishes half the communal popcorn during the production logos before the opening scene.', emoji: '🍿' },
+      { id: 'sb-8', title: 'The Mid-Scene Human IMDb', definition: 'Whispers "You know that guy was the third stormtrooper on the left in The Mandalorian?"', emoji: '🧠' },
+      { id: 'sb-9', title: 'The Plot Prophet', definition: 'Predicts the villain 2 minutes in; acts insufferably proud for the next two hours.', emoji: '🔮' },
+      { id: 'sb-10', title: 'The Post-Credits Hostage Taker', definition: 'Forces everyone to sit in silence through 9 minutes of catering credits for a 3-second gag.', emoji: '🎬' }
+    ]
+  },
+
+  // --- Category 2: Gym & Fitness Personalities ---
+  {
+    id: 'gym-fitness',
+    name: 'Gym & Fitness Personalities',
+    prompt: 'If we all signed up for the gym together, who are you on the fitness floor?',
+    roles: [
+      { id: 'gf-1', title: 'The Water Jug Crusader', definition: 'Carries a gallon jug covered in motivational time-markers like a holy religious artifact.', emoji: '🚰' },
+      { id: 'gf-2', title: 'The Pre-Workout Overdoser', definition: 'Took two scoops on an empty stomach; can hear colors and vibrations through the walls.', emoji: '⚡' },
+      { id: 'gf-3', title: 'The Mirror Selfie Connoisseur', definition: 'Did one set of bicep curls, took 42 photos under overhead fluorescent lighting, left immediately.', emoji: '📸' },
+      { id: 'gf-4', title: 'The Unsolicited Form Police', definition: 'Approaches strangers mid-squat to lecture them on knee alignment and lumbar spine torque.', emoji: '👮' },
+      { id: 'gf-5', title: 'The Equipment Squatter', definition: 'Drapes a towel over the leg press, scrolls Instagram for 20 minutes between sets of zero.', emoji: '⛺' },
+      { id: 'gf-6', title: 'The 90s Headphone Grunter', definition: 'Wears wired over-ear cans, drops 15-pound dumbbells with the roar of a wounded grizzly bear.', emoji: '🦍' },
+      { id: 'gf-7', title: 'The Treadmill Reality-TV Walker', definition: 'Walking 2.1 MPH while completely glued to 4 consecutive episodes of Love Island.', emoji: '📺' },
+      { id: 'gf-8', title: 'The Chalk Cloud Monster', definition: 'Covers entire hands, forearms, and half the facility in white gymnastics chalk before lifting 30 lbs.', emoji: '☁️' },
+      { id: 'gf-9', title: 'The Foam Roller Agony Model', definition: 'Spends entire 60-minute gym session rolling back and forth making quiet sounds of suffering.', emoji: '🪵' },
+      { id: 'gf-10', title: 'The Sauna Philosopher', definition: 'Sitting silently in 190°F heat for 45 minutes making unnerving eye contact with newcomers.', emoji: '🧖' }
+    ]
+  },
+
+  // --- Category 3: Supermarket Survivors ---
+  {
+    id: 'supermarket-shopper',
+    name: 'Supermarket Survivors',
+    prompt: 'Who are you when you step into the grocery store at 6:00 PM on a Sunday?',
+    roles: [
+      { id: 'ss-1', title: 'The Free Sample Stalker', definition: 'Circles aisle 4 seven times in a fake trench coat to get extra toothpicks of artisanal cheese.', emoji: '🧀' },
+      { id: 'ss-2', title: 'The Cart Drag Racer', definition: 'Drives the grocery cart with both hands on the bumper, drifting around the bakery corner.', emoji: '🏎️' },
+      { id: 'ss-3', title: 'The Avocado Squeeze Inspector', definition: 'Gently tests 37 individual avocados for 15 minutes before giving up and buying bananas.', emoji: '🥑' },
+      { id: 'ss-4', title: 'The Middle-Aisle Daydreamer', definition: 'Parks their cart horizontally across the busiest aisle while staring blankly at canned beans.', emoji: '🥫' },
+      { id: 'ss-5', title: 'The Self-Checkout Debater', definition: 'Arguing aggressively with the machine after hearing "Unexpected item in the bagging area" for the 4th time.', emoji: '🤖' },
+      { id: 'ss-6', title: 'The Grape Taster', definition: 'Casually eats 12 grapes straight from the bag while pretending to inspect the bunch.', emoji: '🍇' },
+      { id: 'ss-7', title: 'The Forgotten List Wingman', definition: 'Sent to buy garlic and milk; returns with a 3-pack of patio chairs, sriracha almonds, and no milk.', emoji: '🛒' },
+      { id: 'ss-8', title: 'The Impulse Checkout Snacker', definition: 'Resisted junk food for 40 minutes, caved instantly at the register for a king-size candy bar and gossip mag.', emoji: '🍫' },
+      { id: 'ss-9', title: 'The Bagging Architect', definition: 'Re-arranges the cashier\'s bagging job to ensure weight distribution matches the laws of physics.', emoji: '📐' },
+      { id: 'ss-10', title: 'The One-Trip Parking Lot Hero', definition: 'Refuses to use a cart; carries 8 bags and a watermelon in both arms to prove their dignity.', emoji: '💪' }
+    ]
+  },
+
+  // --- Category 4: Road Trip Highway Survivors ---
+  {
+    id: 'road-trip-crew',
+    name: 'Road Trip Highway Survivors',
+    prompt: 'We are 6 hours into a 14-hour drive. Who are you inside the minivan?',
+    roles: [
+      { id: 'rt-1', title: 'The Auxiliary Cord Tyrant', definition: 'Skips songs 45 seconds in; insists everyone needs to hear their obscure 9-minute prog-rock ballad.', emoji: '🎵' },
+      { id: 'rt-2', title: 'The Human GPS Doubter', definition: 'Stares at Google Maps and whispers "I know a shortcut through this cornfield that saves 4 minutes."', emoji: '🗺️' },
+      { id: 'rt-3', title: 'The Gas Station Gourmet', definition: 'Emerges from a Shell station with pickled eggs, energy jerky, a slushie, and hot dogs of dubious origin.', emoji: '🌭' },
+      { id: 'rt-4', title: 'The 30-Minute Bladder Alarm', definition: 'Drank a 32oz iced tea right before departure; requests an emergency rest stop every 22 miles.', emoji: '⛽' },
+      { id: 'rt-5', title: 'The Instant Knockout Passenger', definition: 'Fastens seatbelt, puts on neck pillow, falls unconscious before the car leaves the driveway.', emoji: '😴' },
+      { id: 'rt-6', title: 'The Backseat Driving Coach', definition: 'Pushes their imaginary brake pedal through the passenger floorboard whenever a brake light turns red.', emoji: '🛑' },
+      { id: 'rt-7', title: 'The Armrest Imperialist', definition: 'Slowly inches their elbow over the middle divider until they occupy 85% of your personal territory.', emoji: '💪' },
+      { id: 'rt-8', title: 'The Speed Trap Spotter', definition: 'Constantly shouting "COP!" at highway maintenance trucks and billboards.', emoji: '🚨' },
+      { id: 'rt-9', title: 'The Trash Bag Overlord', definition: 'Shoves an empty plastic grocery bag into your face whenever you take one bite of food.', emoji: '🛍️' },
+      { id: 'rt-10', title: 'The Scenic Detour Fanatic', definition: 'Wants to add 3 hours to the trip to visit the World\'s Largest Concrete Ball of Twine.', emoji: '🧶' }
+    ]
+  },
+
+  // --- Category 5: The 24/7 Unhinged Group Chat ---
+  {
+    id: 'unhinged-group-chat',
+    name: 'The 24/7 Unhinged Group Chat',
+    prompt: 'When notifications explode at 2:00 AM, who are you in the group chat?',
+    roles: [
+      { id: 'gc-1', title: 'The Voice Note Podcaster', definition: 'Sends a 6-minute audio message walking down the street with heavy wind noise to say "I agree."', emoji: '🎙️' },
+      { id: 'gc-2', title: 'The 3:00 AM Meme Bomber', definition: 'Silent for 6 days straight, then drops 18 nonsensical TikToks in the middle of the night.', emoji: '💣' },
+      { id: 'gc-3', title: 'The Read-Receipt Ghost', definition: 'Reads every message within 12 seconds; has not contributed a typed word since August 2021.', emoji: '👻' },
+      { id: 'gc-4', title: 'The Typing Bubble Teaser', definition: 'Shows three bouncing dots for 7 continuous minutes, then sends: "k".', emoji: '💬' },
+      { id: 'gc-5', title: 'The Drama Screenshot Leaker', definition: 'Drops a cropped screenshot of an ex with zero context and says "I can\'t believe this".', emoji: '📸' },
+      { id: 'gc-6', title: 'The ALL-CAPS Panicker', definition: 'TYPES EVERY REACTION LIKE A HOUSE IS ACTIVELY BURNING DOWN AROUND THEM.', emoji: '🚨' },
+      { id: 'gc-7', title: 'The Accidental FaceTime Caller', definition: 'Taps the video icon while cleaning their phone; shows their double chin ceiling view to 12 people.', emoji: '🤳' },
+      { id: 'gc-8', title: 'The Plan Initiator Who Cancels', definition: 'Spends 3 hours getting everyone hyped for Saturday brunch, backs out Saturday at 8:00 AM.', emoji: '🗓️' },
+      { id: 'gc-9', title: 'The Chat Archaeologist', definition: 'Scrolls back 9 months to find an exact receipt or quote just to win a meaningless debate.', emoji: '⛏️' },
+      { id: 'gc-10', title: 'The Reaction GIF Purist', definition: 'Only communicates via vintage GIFs of Steve Carell, Judge Judy, or dancing babies.', emoji: '🖼️' }
+    ]
+  },
+
+  // --- Category 6: House Party Ecosystem ---
+  {
+    id: 'house-party-ecology',
+    name: 'House Party Ecosystem',
+    prompt: 'Who are you at a crowded house party full of strangers?',
+    roles: [
+      { id: 'hp-1', title: 'The Host\'s Dog\'s Best Friend', definition: 'Has ignored all 40 human guests; currently on the rug giving tummy rubs to the golden retriever.', emoji: '🐕' },
+      { id: 'hp-2', title: 'The Kitchen Island Squatter', definition: 'Has stood within 18 inches of the tortilla chip bowl for 4 consecutive hours.', emoji: '🥣' },
+      { id: 'hp-3', title: 'The AUX Cord Pirate', definition: 'Unplugs a crowd-pleasing dance track to play their cousin\'s Soundcloud rap demo.', emoji: '🔌' },
+      { id: 'hp-4', title: 'The Irish Exit Phantom', definition: 'Disappears without a single goodbye wave; already in bed wearing pajamas by 10:45 PM.', emoji: '🥷' },
+      { id: 'hp-5', title: 'The Deep Bathroom Philosopher', definition: 'Traps people washing their hands to explain the cyclical nature of human trauma.', emoji: '🪞' },
+      { id: 'hp-6', title: 'The Coat Bed Napper', definition: 'Discovered the guest bedroom full of winter coats; currently sleeping soundly beneath 14 parkas.', emoji: '🧥' },
+      { id: 'hp-7', title: 'The Uninvited Sommelier', definition: 'Inspects everyone\'s cheap boxed wine and gives unprompted lectures on oak barrel tannins.', emoji: '🍷' },
+      { id: 'hp-8', title: 'The Beer Pong Tryhard', definition: 'Brought their own custom ping pong balls; elbows on the table cause immediate verbal disputes.', emoji: '🏓' },
+      { id: 'hp-9', title: 'The Porch Vibe Master', definition: 'Never steps inside the house; lives entirely on the freezing back porch meeting strangers.', emoji: '🪵' },
+      { id: 'hp-10', title: 'The Cleanup Early-Bird', definition: 'Starts picking up red Solo cups and wiping counters at 11:15 PM while the party is still raging.', emoji: '🧹' }
+    ]
+  },
+
+  // --- Category 7: Survival Camping Outing ---
+  {
+    id: 'wilderness-camping',
+    name: 'Survival Camping Outing',
+    prompt: 'We are pitched in the woods with zero cell service. Who are you at the campsite?',
+    roles: [
+      { id: 'wc-1', title: 'The Pyromaniac Firetender', definition: 'Cannot stop poking the embers with a 6-foot stick; adds giant logs until flames reach the ozone.', emoji: '🔥' },
+      { id: 'wc-2', title: 'The 100% DEET Chemical Cloud', definition: 'Sprays insect repellant directly into their eyes and food; insects within 50 miles drop dead.', emoji: '🦟' },
+      { id: 'wc-3', title: 'The S\'mores Architect', definition: 'Spends 25 minutes achieving a mathematically golden-brown marshmallow without a single singe.', emoji: '🍫' },
+      { id: 'wc-4', title: 'The 3:00 AM Bear Siren', definition: 'Wakes the entire campsite screaming because a leaf gently brushed against their tent wall.', emoji: '🐻' },
+      { id: 'wc-5', title: 'The Ultralight Gear Snob', definition: 'Brought a titanium spork weighing 0.4 grams; lectures everyone on base pack weight.', emoji: '🎒' },
+      { id: 'wc-6', title: 'The Tent Pole Puzzle Casualty', definition: 'Has been wrestling with two fiberglass poles and a rainfly for 90 minutes in tears.', emoji: '⛺' },
+      { id: 'wc-7', title: 'The Campfire French Press Barista', definition: 'Refuses to drink water until hand-ground Ethiopian beans are steeped at 200°F over charcoal.', emoji: '☕' },
+      { id: 'wc-8', title: 'The Headlamp Blinder', definition: 'Walks around with 1,200 lumens strapped to their forehead, searing everyone\'s retinas during conversation.', emoji: '🔦' },
+      { id: 'wc-9', title: 'The Hammock Sloth', definition: 'Secured their parachute hammock between two birch trees at noon; has not touched soil since.', emoji: '🦥' },
+      { id: 'wc-10', title: 'The Wilderness Chef', definition: 'Cooks a 4-course beef bourguignon inside a cast-iron Dutch oven over open embers.', emoji: '🍳' }
+    ]
+  },
+
+  // --- Category 8: Board Game Night Demons ---
+  {
+    id: 'board-game-night',
+    name: 'Board Game Night Demons',
+    prompt: 'The cardboard comes out and tokens are dealt. Who are you across the table?',
+    roles: [
+      { id: 'bg-1', title: 'The Rulebook Supreme Court Justice', definition: 'Pulls out the FAQ appendix PDF on page 38 to clarify whether wheat trading is an instantaneous action.', emoji: '📖' },
+      { id: 'bg-2', title: 'The Spite-Fueled Kingmaker', definition: 'Knows they cannot win; burns their entire empire to the ground solely to ruin one friend\'s night.', emoji: '👑' },
+      { id: 'bg-3', title: 'The Analysis Paralysis Statue', definition: 'Takes a 14-minute turn in a game designed for ages 8 and up.', emoji: '🗿' },
+      { id: 'bg-4', title: 'The Greasy Finger Offender', definition: 'Reaches directly from a bowl of hot Cheetos to pick up a limited-edition collectible game card.', emoji: '🖐️' },
+      { id: 'bg-5', title: 'The Dice Floor Diver', definition: 'Throws dice with the velocity of an Olympic shotputter; spends 80% of the game under the couch.', emoji: '🎲' },
+      { id: 'bg-6', title: 'The "Wait, Whose Turn Is It?" Gamer', definition: 'Snaps out of a daydream every single round and asks what happened.', emoji: '🤷' },
+      { id: 'bg-7', title: 'The Turn-One Betrayer', definition: 'Forms an ironclad alliance at 7:00 PM; stabs their ally in the back at 7:04 PM with a smile.', emoji: '🗡️' },
+      { id: 'bg-8', title: 'The Over-Zealous Box Packer', definition: 'Gets furious if wooden tokens are not stored in their designated zip-top bags in numerical order.', emoji: '📦' },
+      { id: 'bg-9', title: 'The Sore Winner', definition: 'Wins by 2 points and brings up their tactical genius during casual brunch two weeks later.', emoji: '🏆' },
+      { id: 'bg-10', title: 'The Peaceful Vegetable Farmer', definition: 'Refuses to participate in combat; happily accumulates 4 sheep while everyone else nukes each other.', emoji: '🐑' }
+    ]
+  },
+
+  // --- Category 9: Indie Coffee Shop Dwellers ---
+  {
+    id: 'coffee-shop-dwellers',
+    name: 'Indie Coffee Shop Dwellers',
+    prompt: 'Who are you at the indie coffee house with $8 matcha and minimalist concrete stools?',
+    roles: [
+      { id: 'cs-1', title: 'The 6-Hour Single Espresso Squatter', definition: 'Paid $3.50 at 9:00 AM; has conducted four client Zoom meetings and eaten lunch from their backpack.', emoji: '☕' },
+      { id: 'cs-2', title: 'The 12-Step Custom Milk Requester', definition: 'Orders half-oat, half-macadamia milk steamed to precisely 148°F with two drops of agave.', emoji: '🥛' },
+      { id: 'cs-3', title: 'The Outlet Camper', definition: 'Sitting awkwardly on the floor behind an armchair just to keep their MacBook at 100%.', emoji: '🔌' },
+      { id: 'cs-4', title: 'The Screenplay Typist', definition: 'Typing on a clicky mechanical keyboard so everyone knows they are writing Act II of an indie thriller.', emoji: '⌨️' },
+      { id: 'cs-5', title: 'The Pastry Case Hypnotist', definition: 'Stares into the glass case for 6 minutes before asking "Is this croissant flakey?"', emoji: '🥐' },
+      { id: 'cs-6', title: 'The Acoustic Playlist Critic', definition: 'Shazams every song and loudly remarks that the barista\'s lo-fi jazz playlist is derivative.', emoji: '🎧' },
+      { id: 'cs-7', title: 'The Cold Brew IV Dependent', definition: 'Drinking a 24oz nitro brew; hands are trembling with the vibrational energy of a hummingbird.', emoji: '⚡' },
+      { id: 'cs-8', title: 'The Laptop Sticker Exhibitionist', definition: 'Back of laptop contains 45 overlapping indie stickers, none of which are remotely straight.', emoji: '💻' },
+      { id: 'cs-9', title: 'The Barista\'s Unwanted Soulmate', definition: 'Knows every employee\'s schedule, favorite bands, and childhood pets through sheer small talk.', emoji: '🫂' },
+      { id: 'cs-10', title: 'The Concrete Bench Sufferer', definition: 'Sitting on an unpadded wooden block for aesthetics while their lower spine completely disintegrates.', emoji: '🪑' }
+    ]
+  },
+
+  // --- Category 10: Escape Room Detainees ---
+  {
+    id: 'escape-room-detainees',
+    name: 'Escape Room Detainees',
+    prompt: 'We have 28 minutes left to crack the code and escape the room. Who are you?',
+    roles: [
+      { id: 'er-1', title: 'The Flashlight Hoarder', definition: 'Somehow holding all three UV flashlights while everyone else searches in pitch-black misery.', emoji: '🔦' },
+      { id: 'er-2', title: 'The Combination Brute-Forcer', definition: 'Ignored the riddles; is spinning the 4-digit padlock from 0000 to 9999 by hand.', emoji: '🔢' },
+      { id: 'er-3', title: 'The Walkie-Talkie Beggar', definition: 'Pushes the hint button 4 minutes in: "Excuse me, does this rug mean something?"', emoji: '📻' },
+      { id: 'er-4', title: 'The Clue Pocket Bandit', definition: 'Found a brass key and a slip of paper 20 minutes ago; forgot they were in their coat pocket.', emoji: '🔑' },
+      { id: 'er-5', title: 'The Broken Prop Apologizer', definition: 'Pulled a decorative radiator cover off the drywall thinking it was a secret compartment.', emoji: '🔨' },
+      { id: 'er-6', title: 'The Locked Box Shaker', definition: 'Holds every wooden box up to their ear and shakes it violently like a Christmas present.', emoji: '📦' },
+      { id: 'er-7', title: 'The Solitary Cypher Hermit', definition: 'Sitting in the corner with a notebook solving a substitution alphabet while sirens blare.', emoji: '📝' },
+      { id: 'er-8', title: 'The Countdown Screamer', definition: 'Announces the clock every 30 seconds: "FIVE MINUTES LEFT! WE ARE GOING TO DIE IN HERE!"', emoji: '⏳' },
+      { id: 'er-9', title: 'The Decorative Skull Investigator', definition: 'Convinced the cheap plastic skeleton holds the secret to life itself.', emoji: '💀' },
+      { id: 'er-10', title: 'The "I Solved It in My Head" Bragger', definition: 'Contributed nothing to physical puzzles, but claims they knew the answer 10 minutes ago.', emoji: '🧠' }
+    ]
+  },
+
+  // --- Frankenstein Hybrid 4: Medieval Fantasy RPG × Corporate HR ---
+  {
+    id: 'frankenstein-medieval-hr',
+    name: 'Medieval Fantasy RPG × Corporate HR',
+    prompt: 'The dungeon raid has been logged as an enterprise ticket. Which adventurer-employee are you?',
+    isFrankenstein: true,
+    roles: [
+      { id: 'mhr-1', title: 'The Dragon Slayer Exit Interviewer', definition: 'Demands constructive feedback from the dying dragon regarding workplace safety protocols.', emoji: '🐉' },
+      { id: 'mhr-2', title: 'The Synergistic Necromancer', definition: 'Keeps reviving long-dead quarterly OKRs that the team voted to cancel six months ago.', emoji: '💀' },
+      { id: 'mhr-3', title: 'The PTO Goblin', definition: 'Hoards 140 days of accrued vacation time in a cave; refuses to take an afternoon off.', emoji: '👺' },
+      { id: 'mhr-4', title: 'The Performance Review Paladin', definition: 'Smites underperforming squires with holy light while maintaining a neutral, constructive tone.', emoji: '🛡️' },
+      { id: 'mhr-5', title: 'The Office Morale Bard', definition: 'Plays inspirational lute ballads during mandatory Monday standup meetings.', emoji: '🪕' },
+      { id: 'mhr-6', title: 'The Compliance Rogue', definition: 'Sneaks silently into desks after hours to ensure nobody left confidential parchment out.', emoji: '🗡️' },
+      { id: 'mhr-7', title: 'The Fireable Warlock', definition: 'Signed a pact with an Eldritch demon because the onboarding documentation was unclear.', emoji: '📜' },
+      { id: 'mhr-8', title: 'The Health Insurance Cleric', definition: 'Refuses to cast healing spells until the injured warrior meets their 500 gold deductible.', emoji: '✨' },
+      { id: 'mhr-9', title: 'The Middle-Management Alchemist', definition: 'Transmutes team panic into colorful PowerPoint slides and herbal tea.', emoji: '⚗️' },
+      { id: 'mhr-10', title: 'The Level 1 Intern Peasant', definition: 'Armed with a broom; sent to fetch iced lattes from the goblin fortress.', emoji: '🧹' }
+    ]
+  },
+
+  // --- Frankenstein Hybrid 5: Pirate Crew × Tech Startup ---
+  {
+    id: 'frankenstein-pirate-startup',
+    name: 'Pirate Crew × Tech Startup',
+    prompt: 'We are sailing the stormy seas of Series A funding. Who are you on this galleon?',
+    isFrankenstein: true,
+    roles: [
+      { id: 'ps-1', title: 'The Disruptive Quartermaster', definition: 'Pitches web3 tokenization for stolen doubloons during weekly agile sprint reviews.', emoji: '🪙' },
+      { id: 'ps-2', title: 'The Peg-Leg Scrum Master', definition: 'Enforces 15-minute standing meetings on the deck even during Category 5 typhoons.', emoji: '🪵' },
+      { id: 'ps-3', title: 'The Plank-Walking Founder', definition: 'Calls budget cuts "restructuring the crew\'s nautical horizon" while pushing sailors overboard.', emoji: '🏴‍☠️' },
+      { id: 'ps-4', title: 'The Parroted PR Specialist', definition: 'Shoulder-mounted bird that repeats buzzwords: "Synergy! Scalability! Avast!"', emoji: '🦜' },
+      { id: 'ps-5', title: 'The Venture Booty Capitalist', definition: 'Gives the crew 3 barrels of grog in exchange for 40% equity in all future plunder.', emoji: '💎' },
+      { id: 'ps-6', title: 'The Scurvy-Driven Intern', definition: 'Paid exclusively in "valuable high-seas exposure" and half a moldy lime.', emoji: '🍋' },
+      { id: 'ps-7', title: 'The Cannonball Growth Hacker', definition: 'Fires experimental artillery at rival merchant ships without running A/B testing first.', emoji: '💣' },
+      { id: 'ps-8', title: 'The Mutinous CTO', definition: 'Threatens to maroon the captain on a desert island if they don\'t migrate to microservices.', emoji: '💻' },
+      { id: 'ps-9', title: 'The Treasure Map UX Designer', definition: 'Complains that the giant red "X" marking the treasure lacks sufficient visual contrast.', emoji: '🗺️' },
+      { id: 'ps-10', title: 'The Black Spot KPI Auditor', definition: 'Hands you a burnt piece of paper indicating your quarterly plunder goals were missed.', emoji: '📄' }
+    ]
+  },
+
+  // --- Frankenstein Hybrid 6: Reality Dating Show × Area 51 Aliens ---
+  {
+    id: 'frankenstein-alien-dating',
+    name: 'Reality Dating Show × Area 51 Aliens',
+    prompt: 'The cameras are rolling in Roswell: will you find true intergalactic love or state secrets?',
+    isFrankenstein: true,
+    roles: [
+      { id: 'ad-1', title: 'The Roswell Rose Master', definition: 'Hands out glowing green radioactive roses at the dramatic weekly elimination ceremony.', emoji: '🌹' },
+      { id: 'ad-2', title: 'The Tin-Foil Heartthrob', definition: 'Wears a bespoke metallic suit; claims they are only here "for the right reasons and signals."', emoji: '🛸' },
+      { id: 'ad-3', title: 'The Confessional Booth Telepath', definition: 'Doesn\'t speak to camera; beams 4K emotional breakdowns directly into the producer\'s cortex.', emoji: '🧠' },
+      { id: 'ad-4', title: 'The Tractor-Beam Flirter', definition: 'Pulls contestants across the cocktail lounge using localized anti-gravity fields.', emoji: '✨' },
+      { id: 'ad-5', title: 'The Secret Reptilian Bachelor', definition: 'Sweating under human latex skin; accidentally catches a housefly with a 3-foot tongue on tape.', emoji: '🦎' },
+      { id: 'ad-6', title: 'The Dramatic Saucer Departure', definition: 'Gets rejected on episode 3; beams up into the stratosphere leaving a scorched heart-shaped crop circle.', emoji: '🚀' },
+      { id: 'ad-7', title: 'The Area 51 Influencer', definition: 'Tagging classified hangar locations in their bikini thirst traps on Space-Gram.', emoji: '📸' },
+      { id: 'ad-8', title: 'The Probe-Curious Romantic', definition: 'Asks deeply personal questions on the first date that feel suspiciously like a biological medical exam.', emoji: '🧪' },
+      { id: 'ad-9', title: 'The Deep-State Host', definition: 'Wears dark sunglasses indoors; flashes a memory-eraser neuralyzer whenever a scene gets boring.', emoji: '🕶️' },
+      { id: 'ad-10', title: 'The Weather Balloon Gaslighter', definition: 'Whenever caught flirting with another contestant: "That was simply swamp gas reflecting moonlight."', emoji: '🎈' }
+    ]
+  },
+
+  // --- Frankenstein Hybrid 7: Ocean\'s Eleven Heist × Grandma\'s Sunday Dinner ---
+  {
+    id: 'frankenstein-heist-grandma',
+    name: 'Ocean\'s Eleven Heist × Grandma\'s Dinner',
+    prompt: 'We are cracking the family vault to liberate the secret pie recipe. Who is in the crew?',
+    isFrankenstein: true,
+    roles: [
+      { id: 'hg-1', title: 'The Safe-Cracking Matriarch', definition: 'Has a stethoscope up to the pantry padlock while muttering about proper yeast proofing.', emoji: '👵' },
+      { id: 'hg-2', title: 'The Tupperware Smuggler', definition: 'Brought 18 mismatched burp-seal containers in a trench coat to extract contraband brisket.', emoji: '🥡' },
+      { id: 'hg-3', title: 'The Cheek-Pinch Distraction Agent', definition: 'Subdues security guards by aggressively complimenting how big and strong they have grown.', emoji: '🤏' },
+      { id: 'hg-4', title: 'The Butter-Bribed Mastermind', definition: 'Runs the whole operation from a plastic-covered floral sofa while knitting a ski mask.', emoji: '🧶' },
+      { id: 'hg-5', title: 'The Hard-Candy Getaway Driver', definition: 'Driving a 1997 Buick LeSabre at 18 MPH with strawberry wrappers coating the dashboard.', emoji: '🚗' },
+      { id: 'hg-6', title: 'The Second-Helpings Extortionist', definition: 'Refuses to decrypt the vault blueprints until everyone finishes their mashed potatoes.', emoji: '🥔' },
+      { id: 'hg-7', title: 'The Cookie-Tin Wiretap Bug', definition: 'Planting audio listening devices inside Royal Dansk Danish butter cookie tins that hold sewing supplies.', emoji: '🍪' },
+      { id: 'hg-8', title: 'The Gravy Infiltration Specialist', definition: 'Can rappel from the ceiling into a roasting pan without dropping a single speck of flour.', emoji: '🪢' },
+      { id: 'hg-9', title: 'The Passive-Aggressive Guilt Master', definition: 'Says "No, it\'s fine, I didn\'t want any help robbing the diamond vault anyway..."', emoji: '🥺' },
+      { id: 'hg-10', title: 'The Plastic Furniture Fence', definition: 'Launders stolen family heirlooms through local Sunday church rummage sales.', emoji: '🛋️' }
+    ]
+  },
+
+  // --- Frankenstein Hybrid 8: Zombie Apocalypse × IKEA Showroom ---
+  {
+    id: 'frankenstein-zombie-ikea',
+    name: 'Zombie Apocalypse × IKEA Showroom',
+    prompt: 'The undead swarm outside, but we are fortified in Swedish furniture. Who are you?',
+    isFrankenstein: true,
+    roles: [
+      { id: 'zi-1', title: 'The Allen Wrench Samurai', definition: 'Dual-wielding 4mm hex keys; has fortified 8 barricades without using a single power drill.', emoji: '🔧' },
+      { id: 'zi-2', title: 'The Swedish Meatball Quartermaster', definition: 'Guards the cafeteria freezer with a lingonberry spoon; rations 3 meatballs per survivor daily.', emoji: '🧆' },
+      { id: 'zi-3', title: 'The BILLY Bookcase Fortifier', definition: 'Stacks flat-pack particle board 14 feet high to create an impenetrable, minimalist defensive wall.', emoji: '📚' },
+      { id: 'zi-4', title: 'The Showroom Living-Room Warlord', definition: 'Claimed the KIVIK sectional couch and fake TV setup; commands the apocalypse in cozy comfort.', emoji: '🛋️' },
+      { id: 'zi-5', title: 'The Floor Arrow Scout', definition: 'Only navigates by following the glowing arrows projected on the floor; refuses to take shortcuts.', emoji: '➡️' },
+      { id: 'zi-6', title: 'The Småland Ball-Pit Trapper', definition: 'Lured 40 zombies into the plastic ball pit; none of them can get their footing to escape.', emoji: '🟣' },
+      { id: 'zi-7', title: 'The Assembled-Backwards Casualty', definition: 'Built a defensive catapult, but step 14 was upside down so it shoots the survivor backwards.', emoji: '📦' },
+      { id: 'zi-8', title: 'The Blue FRAKTA Bag Hoarder', definition: 'Wearing 4 reinforced blue plastic bags like waterproof medieval chainmail armor.', emoji: '🛍️' },
+      { id: 'zi-9', title: 'The Display-Bed Deserter', definition: 'Sleeping peacefully under a display duvet while the horde bangs violently on the plate-glass doors.', emoji: '🛏️' },
+      { id: 'zi-10', title: 'The Pronunciation Martyr', definition: 'Refuses to hand over survival weapons unless survivors pronounce "FJÄLLBO" correctly.', emoji: '🇸🇪' }
+    ]
+  }
+];
+
+// Merge categories by ID
+const catMap = new Map();
+for (const c of existingCategories) {
+  catMap.set(c.id, c);
+}
+for (const c of NEW_CATEGORIES) {
+  catMap.set(c.id, c);
+}
+
+const mergedCategories = Array.from(catMap.values());
+
+const newFileContent = `import type { RolecallCategory, RoleItem } from './types';
+
+export const ROLECALL_CATEGORIES: RolecallCategory[] = ${JSON.stringify(mergedCategories, null, 2)};
+
+/** Selects exactly N roles for N players from the given category */
+export function selectRolesForN(category: RolecallCategory, n: number): RoleItem[] {
+  const shuffled = [...category.roles].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, Math.min(n, shuffled.length));
+}
+`;
+
+writeFileSync(categoriesTsPath, newFileContent, 'utf8');
+console.log(`✓ Merged Rolecall Categories! Total categories: ${mergedCategories.length}`);
+let totalRoles = 0;
+for (const c of mergedCategories) {
+  console.log(`  - [${c.isFrankenstein ? 'HYBRID' : 'CORE'}] ${c.name} (${c.roles.length} roles)`);
+  totalRoles += c.roles.length;
+}
+console.log(`Grand Total Role Archetypes: ${totalRoles}`);
