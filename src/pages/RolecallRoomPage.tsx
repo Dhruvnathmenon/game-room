@@ -5,7 +5,7 @@ import { useRolecallRoom, type RolecallHostInit } from '../games/rolecall/useRol
 import type { PlayerMatchSubmission, PublicRolecallState, RoleConsensus } from '../games/rolecall/types';
 import { Avatar } from '../components/Avatar';
 import { SoundToggle } from '../components/SoundToggle';
-import { TimerBar } from '../components/TimerBar';
+
 import { DragMatchBoard } from '../components/DragMatchBoard';
 import { sound } from '../lib/sound';
 
@@ -17,7 +17,7 @@ export function RolecallRoomPage() {
   const upper = code.toUpperCase();
   const nav = useNavigate();
 
-  const { state, status, offset, isHost, actions } = useRolecallRoom(upper, me, hostInit);
+  const { state, status, isHost, actions } = useRolecallRoom(upper, me, hostInit);
 
   if (status === 'notfound') {
     return <MsgCard title="Room Not Found" body={`No active room found with code ${upper}.`} onBack={() => nav('/rolecall')} />;
@@ -60,13 +60,13 @@ export function RolecallRoomPage() {
         <LobbyView s={state} isHost={isHost} actions={actions} />
       )}
       {state.phase === 'matching' && (
-        <MatchingView s={state} meId={me.id} offset={offset} actions={actions} />
+        <MatchingView s={state} meId={me.id} actions={actions} />
       )}
       {state.phase === 'reveal' && (
         <RevealView s={state} isHost={isHost} actions={actions} />
       )}
       {state.phase === 'tie_breaker' && (
-        <TieBreakerView s={state} meId={me.id} offset={offset} actions={actions} />
+        <TieBreakerView s={state} meId={me.id} actions={actions} />
       )}
       {state.phase === 'scores' && (
         <ScoresView s={state} isHost={isHost} actions={actions} />
@@ -205,12 +205,12 @@ function LobbyView({
 function MatchingView({
   s,
   meId,
-  offset,
+
   actions
 }: {
   s: PublicRolecallState;
   meId: string;
-  offset: number;
+
   actions: ReturnType<typeof useRolecallRoom>['actions'];
 }) {
   const activePlayers = s.players.filter((p) => p.connected !== false);
@@ -226,7 +226,7 @@ function MatchingView({
 
   return (
     <section className="panel pop">
-      <TimerBar endsAt={s.phaseEndsAt} total={60} offset={offset} />
+
 
       {/* Category header */}
       <div
@@ -393,12 +393,12 @@ function RevealView({
 function TieBreakerView({
   s,
   meId,
-  offset,
+
   actions
 }: {
   s: PublicRolecallState;
   meId: string;
-  offset: number;
+
   actions: ReturnType<typeof useRolecallRoom>['actions'];
 }) {
   const tb = s.tieBreaker;
@@ -414,7 +414,7 @@ function TieBreakerView({
 
   return (
     <section className="panel pop center">
-      <TimerBar endsAt={tb.phaseEndsAt} total={15} offset={offset} />
+
 
       <div className="roast-card pop">
         <span style={{ fontSize: 44 }}>⚖️</span>

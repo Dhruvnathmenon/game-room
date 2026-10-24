@@ -160,7 +160,7 @@ export class RolecallEngine {
     this.tieBreaker = undefined;
 
     // 60-second matching timer
-    this.phaseEndsAt = Date.now() + 60000;
+    this.phaseEndsAt = undefined;
     this.phase = 'matching';
     this.push();
   }
@@ -294,7 +294,7 @@ export class RolecallEngine {
         question: `Tie-breaker! Who fits "${cur.role.title}" best?`,
         candidates,
         votes: {},
-        phaseEndsAt: Date.now() + 15000
+        phaseEndsAt: undefined
       };
       this.phase = 'tie_breaker';
       this.push();
