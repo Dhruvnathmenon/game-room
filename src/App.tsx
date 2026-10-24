@@ -5,6 +5,7 @@ import { DeckPicker } from './pages/DeckPicker';
 import { RoomPage } from './pages/RoomPage';
 import { ImpostorHome } from './pages/ImpostorHome';
 import { ImpostorLocalPage } from './pages/ImpostorLocalPage';
+import { ImpostorRoomPage } from './pages/ImpostorRoomPage';
 import { ProfileGate } from './components/ProfileSheet';
 
 export function App() {
@@ -17,6 +18,7 @@ export function App() {
         <Route path="/psych/room/:code" element={<RoomPage />} />
         <Route path="/impostor" element={<ImpostorHome />} />
         <Route path="/impostor/local" element={<ImpostorLocalPage />} />
+        <Route path="/impostor/room/:code" element={<ImpostorRoomPage />} />
         <Route path="*" element={<Hub />} />
       </Routes>
     </ProfileGate>

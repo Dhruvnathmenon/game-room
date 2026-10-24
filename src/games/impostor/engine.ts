@@ -6,6 +6,7 @@ import type {
   Role,
   WordPair
 } from './types';
+import type { Profile } from '../psych/types';
 import { getRandomWordPair } from './words';
 
 const shuffle = <T>(arr: T[]): T[] => {
@@ -19,6 +20,8 @@ const shuffle = <T>(arr: T[]): T[] => {
 
 export class ImpostorEngine {
   private mode: 'local' | 'online';
+  private code?: string;
+  private hostId?: string;
   private phase: GamePhase = 'lobby';
   private round = 1;
   private players: ImpostorPlayer[] = [];
@@ -48,9 +51,13 @@ export class ImpostorEngine {
   constructor(
     mode: 'local' | 'online',
     onStateChange: (state: PublicImpostorState) => void,
-    initialSettings?: Partial<ImpostorSettings>
+    initialSettings?: Partial<ImpostorSettings>,
+    code?: string,
+    hostId?: string
   ) {
     this.mode = mode;
+    this.code = code;
+    this.hostId = hostId;
     this.onStateChange = onStateChange;
     if (initialSettings) {
       this.settings = { ...this.settings, ...initialSettings };
@@ -73,11 +80,13 @@ export class ImpostorEngine {
     this.push();
   }
 
+  /**
+   * Adjusts impostor count so there is at least 1 civilian (no 30% artificial clamp).
+   */
   private autoAdjustImpostors() {
     const total = this.players.length;
     if (total <= 0) return;
-    // Cap impostors at max 30% of total players (minimum 1)
-    const maxAllowed = Math.max(1, Math.floor(total * 0.3));
+    const maxAllowed = Math.max(1, total - 1);
     if (this.settings.impostorCount > maxAllowed) {
       this.settings.impostorCount = maxAllowed;
     }
@@ -86,10 +95,66 @@ export class ImpostorEngine {
     }
   }
 
+  // --- Online Presence & Roster ---
+
+  public join(profile: Profile) {
+    const existing = this.players.find((p) => p.id === profile.id);
+    if (existing) {
+      existing.name = profile.name;
+      existing.avatar = profile.avatar;
+      existing.color = profile.color;
+      existing.connected = true;
+    } else if (this.phase === 'lobby') {
+      this.players = [
+        ...this.players,
+        {
+          id: profile.id,
+          name: profile.name,
+          avatar: profile.avatar,
+          color: profile.color,
+          role: 'civilian',
+          word: '',
+          eliminated: false,
+          connected: true
+        }
+      ];
+    }
+    this.autoAdjustImpostors();
+    this.push();
+  }
+
+  public leave(id: string) {
+    if (this.phase === 'lobby') {
+      this.players = this.players.filter((p) => p.id !== id);
+    } else {
+      const p = this.players.find((x) => x.id === id);
+      if (p) p.connected = false;
+    }
+    this.autoAdjustImpostors();
+    this.push();
+  }
+
+  public setConnected(connectedIds: Set<string>) {
+    let changed = false;
+    for (const p of this.players) {
+      const isConn = connectedIds.has(p.id);
+      if (p.connected !== isConn) {
+        p.connected = isConn;
+        changed = true;
+      }
+    }
+    if (changed) this.push();
+  }
+
+  public getPrivateWord(playerId: string): string | undefined {
+    return this.players.find((p) => p.id === playerId)?.word;
+  }
+
   // --- Game Lifecycle ---
 
   public startMatch() {
-    if (this.players.length < 3) return;
+    const active = this.mode === 'online' ? this.players.filter((p) => p.connected) : this.players;
+    if (active.length < 3) return;
 
     this.round = 1;
     this.winner = undefined;
@@ -97,7 +162,7 @@ export class ImpostorEngine {
     this.eliminatedPlayer = undefined;
     this.votes.clear();
 
-    // Reset all players as active
+    // Reset active players
     this.players.forEach((p) => {
       p.eliminated = false;
     });
@@ -112,15 +177,15 @@ export class ImpostorEngine {
     this.civilianWord = aIsCivilian ? this.currentPair.wordA : this.currentPair.wordB;
     this.impostorWord = aIsCivilian ? this.currentPair.wordB : this.currentPair.wordA;
 
-    // Assign roles
-    const total = this.players.length;
+    // Assign roles based on impostorCount (unconstrained, up to total - 1)
+    const total = active.length;
     const roles: Role[] = [];
-    const impCount = Math.min(this.settings.impostorCount, Math.max(1, Math.floor(total * 0.3)));
+    const impCount = Math.min(this.settings.impostorCount, Math.max(1, total - 1));
 
     for (let i = 0; i < impCount; i++) {
       roles.push('impostor');
     }
-    if (this.settings.enableMrWhite && total >= 5) {
+    if (this.settings.enableMrWhite && total >= 5 && roles.length < total - 1) {
       roles.push('mrWhite');
     }
     while (roles.length < total) {
@@ -129,7 +194,7 @@ export class ImpostorEngine {
 
     const shuffledRoles = shuffle(roles);
     this.players = this.players.map((p, idx) => {
-      const role = shuffledRoles[idx];
+      const role = shuffledRoles[idx] ?? 'civilian';
       let word = this.civilianWord;
       if (role === 'impostor') word = this.impostorWord;
       if (role === 'mrWhite') word = '???';
@@ -152,17 +217,15 @@ export class ImpostorEngine {
     if (this.revealIndex + 1 < this.players.length) {
       this.revealIndex += 1;
       this.push();
-      return false; // Still more players to reveal
+      return false;
     } else {
-      // All players have seen their secret word! Move to Clues & Discussion.
       this.phase = 'clues';
       this.activeSpeakerIndex = 0;
       this.push();
-      return true; // Done revealing
+      return true;
     }
   }
 
-  /** Get player by index (for local mode reveal) */
   public getRevealPlayer(index: number = this.revealIndex): ImpostorPlayer | undefined {
     return this.players[index];
   }
@@ -197,7 +260,7 @@ export class ImpostorEngine {
         this.resolveVotes();
       }
     } else {
-      // In online mode, resolve when all active players have voted
+      // In online mode, broadcast vote progress and resolve if everyone has voted
       if (this.votes.size >= active.length) {
         this.resolveVotes();
       } else {
@@ -206,7 +269,6 @@ export class ImpostorEngine {
     }
   }
 
-  /** Direct eliminate by group discussion / consensus in local mode */
   public directEliminate(targetId: string) {
     const target = this.players.find((p) => p.id === targetId);
     if (!target) return;
@@ -233,7 +295,6 @@ export class ImpostorEngine {
       }
     }
 
-    // In case of a tie, the player who got voted by the majority or random tiebreaker
     if (!highestId) {
       const active = this.getActivePlayers();
       highestId = active[0]?.id;
@@ -250,7 +311,6 @@ export class ImpostorEngine {
     target.eliminated = true;
     this.eliminatedPlayer = { ...target };
 
-    // Check if Mr. White got eliminated and has a guess
     if (target.role === 'mrWhite') {
       this.phase = 'mr_white_guess';
       this.push();
@@ -305,13 +365,19 @@ export class ImpostorEngine {
   }
 
   public getActivePlayers(): ImpostorPlayer[] {
-    return this.players.filter((p) => !p.eliminated);
+    return this.players.filter((p) => !p.eliminated && (this.mode === 'local' || p.connected !== false));
+  }
+
+  public close() {
+    // cleanup
   }
 
   // --- Snapshot Generation ---
 
   public snapshot(): PublicImpostorState {
     return {
+      code: this.code,
+      hostId: this.hostId,
       mode: this.mode,
       phase: this.phase,
       round: this.round,
@@ -325,6 +391,7 @@ export class ImpostorEngine {
       })),
       category: this.currentPair?.category ?? 'General',
       settings: this.settings,
+      voted: [...this.votes.keys()],
       currentRevealIndex: this.revealIndex,
       currentVoteIndex: this.voteIndex,
       activeSpeakerIndex: this.activeSpeakerIndex,
@@ -343,7 +410,8 @@ export class ImpostorEngine {
       winReason: this.winReason,
       allRolesRevealed: this.phase === 'gameover' ? this.players : undefined,
       civilianWord: this.phase === 'gameover' ? this.civilianWord : undefined,
-      impostorWord: this.phase === 'gameover' ? this.impostorWord : undefined
+      impostorWord: this.phase === 'gameover' ? this.impostorWord : undefined,
+      serverNow: Date.now()
     };
   }
 

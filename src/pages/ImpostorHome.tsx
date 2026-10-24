@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SoundToggle } from '../components/SoundToggle';
 import { sound } from '../lib/sound';
+import { newImpostorCode } from '../games/impostor/useImpostorRoom';
 
 export function ImpostorHome() {
   const nav = useNavigate();
+  const [joining, setJoining] = useState(false);
+  const [code, setCode] = useState('');
 
   return (
     <main className="screen impostor-bg">
@@ -51,36 +55,83 @@ export function ImpostorHome() {
         >
           <span className="game-emoji">📱</span>
           <strong>Pass &amp; Play (1 Phone)</strong>
-          <span>Play instantly with friends around you. Pass the device to reveal words &amp; vote!</span>
+          <span>Play right now on this device. Pass the phone to reveal words &amp; vote!</span>
         </button>
 
-        <div
+        <button
+          type="button"
           className="game-card pop"
           style={{
             background: 'linear-gradient(160deg, #6366f1 0%, #4338ca 100%)',
-            opacity: 0.9
+            textAlign: 'left',
+            cursor: 'pointer',
+            border: 'none',
+            color: '#fff'
+          }}
+          onClick={() => {
+            sound.submit();
+            const c = newImpostorCode();
+            nav(`/impostor/room/${c}`, { state: { host: {} } });
           }}
         >
           <span className="game-emoji">🌐</span>
-          <strong>Online Multiplayer</strong>
-          <span>Join with room code across multiple devices (Coming next!)</span>
-        </div>
+          <strong>Host Online Room</strong>
+          <span>Create a room code and invite friends to play from their own phones!</span>
+        </button>
       </div>
 
       <div className="stack bottom">
         <button
-          className="btn primary"
+          className="btn light"
           onClick={() => {
-            sound.submit();
-            nav('/impostor/local');
+            sound.tap();
+            setJoining(true);
           }}
         >
-          Start Pass &amp; Play 🎮
+          Join Online Room with Code
         </button>
         <Link to="/" className="btn ghost" onClick={() => sound.tap()}>
           Back to Hub
         </Link>
       </div>
+
+      {joining && (
+        <div
+          className="sheet"
+          onClick={() => {
+            sound.tap();
+            setJoining(false);
+          }}
+        >
+          <form
+            className="sheet-card pop"
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (code.length === 4) {
+                sound.submit();
+                nav(`/impostor/room/${code}`);
+              }
+            }}
+          >
+            <h2>Enter room code</h2>
+            <input
+              className="input code-input"
+              value={code}
+              autoFocus
+              maxLength={4}
+              inputMode="text"
+              autoCapitalize="characters"
+              autoComplete="off"
+              placeholder="ABCD"
+              onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, ''))}
+            />
+            <button className="btn primary" disabled={code.length !== 4}>
+              Join Room
+            </button>
+          </form>
+        </div>
+      )}
     </main>
   );
 }
