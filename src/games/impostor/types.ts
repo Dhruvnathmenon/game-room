@@ -41,13 +41,16 @@ export interface EliminationResult {
 }
 
 export interface PublicImpostorState {
+  code?: string;
+  hostId?: string;
   mode: 'local' | 'online';
   phase: GamePhase;
   round: number;
   players: Omit<ImpostorPlayer, 'role' | 'word'>[];
   category: string;
   settings: ImpostorSettings;
-  // Specific to pass-and-play
+  // Voting & Clues progress
+  voted?: string[];
   currentRevealIndex?: number;
   currentVoteIndex?: number;
   activeSpeakerIndex?: number;
@@ -66,4 +69,5 @@ export interface PublicImpostorState {
   allRolesRevealed?: ImpostorPlayer[];
   civilianWord?: string;
   impostorWord?: string;
+  serverNow?: number;
 }

@@ -57,7 +57,7 @@ function LobbyView({ engine, s }: { engine: ImpostorEngine; s: PublicImpostorSta
   const [newName, setNewName] = useState('');
   const total = players.length;
 
-  const maxImpostors = Math.max(1, Math.floor(total * 0.3));
+  const maxImpostors = Math.max(1, total - 1);
 
   const addPlayer = (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,7 +167,7 @@ function LobbyView({ engine, s }: { engine: ImpostorEngine; s: PublicImpostorSta
           >
             {Array.from({ length: maxImpostors }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
-                {n} {n === 1 ? 'Impostor' : 'Impostors'} ({Math.round((n / total) * 100)}%)
+                {n} {n === 1 ? 'Impostor' : 'Impostors'} ({n} of {total})
               </option>
             ))}
           </select>
@@ -203,18 +203,27 @@ function PassRevealView({ engine, s }: { engine: ImpostorEngine; s: PublicImpost
     engine.nextReveal();
   };
 
+  const startHold = () => {
+    sound.tap();
+    setRevealed(true);
+  };
+
+  const endHold = () => {
+    setRevealed(false);
+  };
+
   return (
     <section className="panel pop center" key={player.id}>
       <span className="chip">
         Player {currentIndex + 1} of {total}
       </span>
 
-      <div className="secret-card">
+      <div className={`secret-card ${revealed ? 'revealed' : ''}`}>
         <Avatar p={player} size={76} />
         <h2 style={{ fontSize: 26, letterSpacing: 0.5 }}>Pass to {player.name}</h2>
         <p className="muted" style={{ fontSize: 15 }}>
           {revealed
-            ? 'Memorize your secret word and keep it hidden!'
+            ? 'Keep holding to view · Release to hide!'
             : `Hand the phone to ${player.name}. No one else look!`}
         </p>
 
@@ -223,8 +232,9 @@ function PassRevealView({ engine, s }: { engine: ImpostorEngine; s: PublicImpost
             {player.word}
           </div>
         ) : (
-          <div style={{ height: 60, display: 'grid', placeItems: 'center', opacity: 0.5 }}>
-            <span style={{ fontSize: 32 }}>🔒</span>
+          <div style={{ height: 60, display: 'grid', placeItems: 'center', opacity: 0.6 }}>
+            <span style={{ fontSize: 34 }}>🔒</span>
+            <span style={{ fontSize: 13, marginTop: 4 }}>Word Hidden</span>
           </div>
         )}
       </div>
@@ -232,29 +242,20 @@ function PassRevealView({ engine, s }: { engine: ImpostorEngine; s: PublicImpost
       <div className="stack bottom">
         <button
           type="button"
-          className="hold-btn"
-          onMouseDown={() => {
-            sound.tap();
-            setRevealed(true);
-          }}
-          onMouseUp={() => setRevealed(false)}
-          onTouchStart={() => {
-            sound.tap();
-            setRevealed(true);
-          }}
-          onTouchEnd={() => setRevealed(false)}
-          onClick={() => {
-            // Tap fallback for desktop clickers
-            sound.tap();
-            setRevealed((v) => !v);
-          }}
+          className={`hold-btn ${revealed ? 'holding' : ''}`}
+          onPointerDown={startHold}
+          onPointerUp={endHold}
+          onPointerLeave={endHold}
+          onPointerCancel={endHold}
+          onContextMenu={(e) => e.preventDefault()}
+          style={{ userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'none' }}
         >
-          <span>{revealed ? '👀 Word Visible (Tap to Hide)' : '👆 Hold to Reveal Word'}</span>
+          <span>{revealed ? '👀 RELEASE TO HIDE' : '👆 HOLD TO REVEAL WORD'}</span>
         </button>
 
         <button className="btn light" onClick={handleNext}>
           {currentIndex + 1 < total
-            ? `Pass to ${s.players[currentIndex + 1]?.name} ›`
+            ? `Next: Pass to ${s.players[currentIndex + 1]?.name} ›`
             : 'All Players Ready! Start Clues ›'}
         </button>
       </div>

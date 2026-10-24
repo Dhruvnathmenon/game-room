@@ -230,6 +230,14 @@ select { background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 0; bo
   word-break: break-word;
 }
 
+.secret-card.revealed {
+  border-color: #38bdf8;
+  box-shadow: 0 0 35px rgba(56, 189, 248, 0.4);
+  background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+  transform: scale(1.02);
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
 .hold-btn {
   background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
   color: #fff;
@@ -250,6 +258,12 @@ select { background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 0; bo
   transition: transform 80ms ease, box-shadow 80ms ease;
 }
 
+.hold-btn.holding {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  box-shadow: 0 2px 0 #065f46;
+  transform: translateY(4px);
+}
+
 .hold-btn:active {
   transform: translateY(4px);
   box-shadow: 0 2px 0 #991b1b;
@@ -266,6 +280,11 @@ select { background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 0; bo
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+.speaker-spotlight.my-turn {
+  border-color: #3ccf7a;
+  box-shadow: 0 8px 30px rgba(60, 207, 122, 0.35);
 }
 
 .role-tag {
