@@ -396,10 +396,12 @@ function OnlineElimination({
           <span className={`role-tag ${elim.role}`}>
             {isImpostor ? '🕵️ IMPOSTOR' : '👥 CIVILIAN'}
           </span>
-          <p style={{ fontSize: 16, lineHeight: 1.4 }}>
-            {elim.name} has been eliminated! Their secret word was:
+          <p style={{ fontSize: 18, marginTop: 8 }}>
+            {elim.name} was eliminated!
           </p>
-          <strong style={{ fontSize: 28, color: '#ffb627' }}>&ldquo;{elim.word}&rdquo;</strong>
+          <div style={{ fontSize: 24, fontWeight: 900, color: isImpostor ? '#f87171' : '#34d399', margin: '4px 0' }}>
+            {isImpostor ? 'They were an IMPOSTOR! 🕵️' : 'They were a CIVILIAN! 👥'}
+          </div>
         </div>
       )}
 

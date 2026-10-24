@@ -61,7 +61,7 @@ export interface PublicImpostorState {
     avatar: string;
     color: string;
     role: Role;
-    word: string;
+    word?: string;
     votes: number;
   };
   winner?: 'civilians' | 'impostors';

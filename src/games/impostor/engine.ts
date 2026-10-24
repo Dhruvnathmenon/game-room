@@ -402,7 +402,7 @@ export class ImpostorEngine {
             avatar: this.eliminatedPlayer.avatar,
             color: this.eliminatedPlayer.color,
             role: this.eliminatedPlayer.role,
-            word: this.eliminatedPlayer.word,
+            word: this.phase === 'gameover' ? this.eliminatedPlayer.word : undefined,
             votes: this.votes.get(this.eliminatedPlayer.id) ? 1 : 0
           }
         : undefined,
