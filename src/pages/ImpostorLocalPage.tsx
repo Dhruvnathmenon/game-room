@@ -172,6 +172,24 @@ function LobbyView({ engine, s }: { engine: ImpostorEngine; s: PublicImpostorSta
             ))}
           </select>
         </label>
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'var(--color-lab-card)', border: 'var(--border-thick)', borderRadius: 12, boxShadow: 'var(--shadow-retro-sm)', marginTop: 8 }}>
+          <div style={{ textAlign: 'left' }}>
+            <strong style={{ fontSize: 16 }}>🔞 18+ Mode</strong>
+            <div className="muted" style={{ fontSize: 12 }}>Include cheeky &amp; spicy party words</div>
+          </div>
+          <button
+            type="button"
+            className={`toggle-switch ${s.settings.is18Plus ? 'active' : ''}`}
+            onClick={() => {
+              sound.tap();
+              engine.updateSettings({ is18Plus: !s.settings.is18Plus });
+            }}
+            aria-label="Toggle 18+ Mode"
+          >
+            <span>{s.settings.is18Plus ? 'ON' : 'OFF'}</span>
+          </button>
+        </div>
       </div>
 
       <button

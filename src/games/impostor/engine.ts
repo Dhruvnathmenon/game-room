@@ -169,7 +169,7 @@ export class ImpostorEngine {
     });
 
     // Pick Word Pair
-    this.currentPair = getRandomWordPair(this.settings.category, this.usedPairIds);
+    this.currentPair = getRandomWordPair(this.settings.category, this.usedPairIds, this.settings.is18Plus);
     this.usedPairIds.push(this.currentPair.id);
     if (this.usedPairIds.length > 20) this.usedPairIds.shift();
 

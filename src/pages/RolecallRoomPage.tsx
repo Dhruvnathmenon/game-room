@@ -155,21 +155,47 @@ function LobbyView({
       </div>
 
       {isHost ? (
-        <button
-          className="btn primary"
-          style={{ marginTop: 'auto' }}
-          disabled={total < 3}
-          onClick={() => {
-            sound.submit();
-            actions.startMatch();
-          }}
-        >
-          {total < 3 ? 'Waiting for 3+ players…' : 'Start Rolecall 🚀'}
-        </button>
+        <>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'var(--color-lab-card)', border: 'var(--border-thick)', borderRadius: 12, boxShadow: 'var(--shadow-retro-sm)', marginTop: 'auto', marginBottom: 12 }}>
+            <div style={{ textAlign: 'left' }}>
+              <strong style={{ fontSize: 16 }}>🔞 18+ Mode</strong>
+              <div className="muted" style={{ fontSize: 12 }}>Include spicy, scandalous party archetypes</div>
+            </div>
+            <button
+              type="button"
+              className={`toggle-switch ${s.settings?.is18Plus ? 'active' : ''}`}
+              onClick={() => {
+                sound.tap();
+                actions.updateSettings({ is18Plus: !s.settings?.is18Plus });
+              }}
+              aria-label="Toggle 18+ Mode"
+            >
+              <span>{s.settings?.is18Plus ? 'ON' : 'OFF'}</span>
+            </button>
+          </div>
+
+          <button
+            className="btn primary"
+            disabled={total < 3}
+            onClick={() => {
+              sound.submit();
+              actions.startMatch();
+            }}
+          >
+            {total < 3 ? 'Waiting for 3+ players…' : 'Start Rolecall 🚀'}
+          </button>
+        </>
       ) : (
-        <p className="muted center" style={{ marginTop: 'auto' }}>
-          Waiting for the host to start the match…
-        </p>
+        <div style={{ marginTop: 'auto' }}>
+          {s.settings?.is18Plus && (
+            <div className="badge spicy-pill" style={{ margin: '0 auto 12px auto', display: 'inline-block' }}>
+              🔞 18+ Mode Active
+            </div>
+          )}
+          <p className="muted center">
+            Waiting for the host to start the match…
+          </p>
+        </div>
       )}
     </section>
   );

@@ -84,6 +84,8 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
               eng.submitMatches(from, m.matches as PlayerMatchSubmission);
             } else if (m.t === 'tie_vote') {
               eng.submitTieBreakerVote(from, String(m.candidateId ?? ''));
+            } else if (m.t === 'settings') {
+              eng.updateSettings(m.settings as { is18Plus?: boolean });
             } else if (m.t === 'sync') {
               t.send({ t: 'rolecall_state', from: me.id, s: eng.snapshot() });
             }
@@ -175,6 +177,13 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
         engine.current?.submitTieBreakerVote(me.id, candidateId);
       } else {
         send({ t: 'tie_vote', candidateId });
+      }
+    },
+    updateSettings: (settings: { is18Plus?: boolean }) => {
+      if (isHost) {
+        engine.current?.updateSettings(settings);
+      } else {
+        send({ t: 'settings', settings });
       }
     },
     advanceToNextRound: () => engine.current?.advanceToNextRound(),

@@ -2001,6 +2001,208 @@
           "answer": "dinner party"
         }
       ]
+    },
+    {
+      "id": "after-dark",
+      "name": "After Dark (18+)",
+      "blurb": "Cheeky, scandalous, and bizarre adult trivia from history, biology, and human romance.",
+      "color": "#be185d",
+      "emoji": "🔞",
+      "is18Plus": true,
+      "questions": [
+        {
+          "prompt": "In ancient Rome, prostitutes advertised their trade by wearing sandals that imprinted the words '____' into the dirt roads.",
+          "answer": "Follow me"
+        },
+        {
+          "prompt": "In Victorian England, doctors invented the first electromechanical vibrator as an official medical treatment for female ____.",
+          "answer": "hysteria"
+        },
+        {
+          "prompt": "The Kama Sutra contains an entire detailed chapter dedicated to the strategic art of ____.",
+          "answer": "biting and scratching"
+        },
+        {
+          "prompt": "In 16th-century Venice, high-end courtesans were legally required to wear bright yellow ____ in public to distinguish them from noblewomen.",
+          "answer": "veils"
+        },
+        {
+          "prompt": "The average biological duration of intercourse across all mammals is approximately ____ seconds.",
+          "answer": "12"
+        },
+        {
+          "prompt": "Barnacles have the largest penis relative to their body size of any animal on Earth, measuring up to ____ times their body length.",
+          "answer": "eight (8)"
+        },
+        {
+          "prompt": "In 18th-century Europe, before modern latex existed, men commonly used condoms crafted from oiled sheep ____.",
+          "answer": "intestines"
+        },
+        {
+          "prompt": "Cleopatra reportedly invented an ancient vibrating adult toy by filling a hollow gourd with angry buzzing ____.",
+          "answer": "bees"
+        },
+        {
+          "prompt": "In Renaissance Italy, women put drops of toxic belladonna extract in their eyes to dilate their pupils because it made them look ____.",
+          "answer": "aroused / seduced"
+        },
+        {
+          "prompt": "A 2015 study revealed that listening to the music of singer ____ during romantic intimacy increased satisfaction more than any other artist.",
+          "answer": "Marvin Gaye"
+        },
+        {
+          "prompt": "The word 'vanilla' comes from the Latin word 'vagina', which literally translates to 'little ____'.",
+          "answer": "sheath"
+        },
+        {
+          "prompt": "Female bed bugs reproduce through a bizarre biological process known as traumatic ____.",
+          "answer": "insemination"
+        },
+        {
+          "prompt": "In ancient Greece, male statues were deliberately sculpted with small penises because a large penis was considered a sign of ____.",
+          "answer": "barbarism / foolishness"
+        },
+        {
+          "prompt": "The male honeybee dies during mating because his reproductive organ explodes inside the queen with an audible ____.",
+          "answer": "pop"
+        },
+        {
+          "prompt": "The Guinness World Record for the largest group shower took place in Spain with 3,185 ____ participants.",
+          "answer": "naked"
+        },
+        {
+          "prompt": "In ancient Egypt, the Pharaoh would publicly ejaculate into the Nile River during an annual fertility ritual to ensure good ____.",
+          "answer": "crops / harvest"
+        },
+        {
+          "prompt": "In 1797, Casanova reportedly used half a hollowed-out ____ skin as a primitive barrier contraceptive.",
+          "answer": "lemon"
+        },
+        {
+          "prompt": "During mating, male garter snakes secrete a sticky gelatinous plug inside the female to prevent other males from ____.",
+          "answer": "mating with her"
+        },
+        {
+          "prompt": "The word 'clitoris' comes from an ancient Greek verb meaning 'to ____'.",
+          "answer": "rub or tickle"
+        },
+        {
+          "prompt": "Porcupines mate only after the male successfully urinates on the female from a distance of up to ____ feet away.",
+          "answer": "six"
+        },
+        {
+          "prompt": "In 19th-century America, Graham crackers and corn flakes were both originally invented to suppress human ____.",
+          "answer": "libido / masturbation"
+        },
+        {
+          "prompt": "In medieval Europe, men accused of adultery had to swear their innocence while holding their own ____.",
+          "answer": "testicles"
+        },
+        {
+          "prompt": "A male Argentine lake duck has a corkscrew-shaped penis that measures as long as its entire ____.",
+          "answer": "body"
+        },
+        {
+          "prompt": "In ancient Sparta, newlywed brides shaved their heads and dressed in men's clothes on their wedding night to ease their husbands into ____.",
+          "answer": "marriage"
+        },
+        {
+          "prompt": "The word 'gymnasium' comes from the ancient Greek word 'gymnos', which literally translates to '____'.",
+          "answer": "naked"
+        },
+        {
+          "prompt": "Snails are hermaphrodites that reproduce by shooting sharp calcium carbonate 'love ____' into each other's bodies.",
+          "answer": "darts"
+        },
+        {
+          "prompt": "Before modern latex, Japanese lovers used condoms made from tortoiseshell and animal ____.",
+          "answer": "leather"
+        },
+        {
+          "prompt": "In ancient Pompeii, the walls of the public brothel featured painted frescoes that served as an illustrated ____.",
+          "answer": "menu of services"
+        },
+        {
+          "prompt": "The scientific term for having a sexual attraction to trees and plants is ____.",
+          "answer": "dendrophilia"
+        },
+        {
+          "prompt": "In 1917, the United States Navy opened a designated red-light district in New Orleans known as ____ to regulate vice.",
+          "answer": "Storyville"
+        },
+        {
+          "prompt": "Male sea horses are the only animal species on Earth where the male becomes ____ and gives birth to offspring.",
+          "answer": "pregnant"
+        },
+        {
+          "prompt": "In ancient Rome, citizens wore phallic charms called 'fascinum' around their necks to ward off the ____.",
+          "answer": "evil eye"
+        },
+        {
+          "prompt": "A female ferret will actually die of estrogen toxicity if she goes into heat and cannot find a ____.",
+          "answer": "mate"
+        },
+        {
+          "prompt": "In 1998, Pfizer originally developed the drug sildenafil (Viagra) to treat cardiovascular high ____.",
+          "answer": "blood pressure / angina"
+        },
+        {
+          "prompt": "Bonobo chimpanzees are famous for resolving social conflicts within their troop using spontaneous ____.",
+          "answer": "sexual contact"
+        },
+        {
+          "prompt": "Male koalas have two ____.",
+          "answer": "penises"
+        },
+        {
+          "prompt": "In 1974, an American man famously streaked completely naked across the live stage at the 46th Academy ____.",
+          "answer": "Awards (Oscars)"
+        },
+        {
+          "prompt": "The biological term for morning erections that occur during REM sleep is nocturnal penile ____.",
+          "answer": "tumescence"
+        },
+        {
+          "prompt": "In ancient Rome, gladiators' sweat and dirt was scraped off with curved blades and sold in vials to wealthy women as an ____.",
+          "answer": "aphrodisiac"
+        },
+        {
+          "prompt": "In medieval England, the legal term for an unfaithful spouse's lover was a ____.",
+          "answer": "paramour"
+        },
+        {
+          "prompt": "King Henry VIII of England had a specialized royal servant whose official court title was the 'Groom of the ____'.",
+          "answer": "Stool"
+        },
+        {
+          "prompt": "The world's oldest surviving pair of leather underpants was discovered in a bog and dates back over ____ years.",
+          "answer": "2,000"
+        },
+        {
+          "prompt": "In ancient Greece, throwing an ____ at someone was considered a traditional marriage proposal.",
+          "answer": "apple"
+        },
+        {
+          "prompt": "In 18th-century Britain, women would sometimes test if a suitor was wealthy by checking if he carried a silver-tipped ____ case.",
+          "answer": "condom"
+        },
+        {
+          "prompt": "During the Victorian era, table legs were sometimes covered in fabric skirts because bare furniture legs were considered too ____.",
+          "answer": "suggestive / provocative"
+        },
+        {
+          "prompt": "The slang term 'hooker' gained widespread popularity during the American Civil War due to General Joseph ____ and the women who followed his brigade.",
+          "answer": "Hooker"
+        },
+        {
+          "prompt": "In 1928, an Australian town passed a municipal ordinance forbidding couples from kissing in public parks without ____.",
+          "answer": "chaperones"
+        },
+        {
+          "prompt": "Sea otters are known to be polyamorous and will keep multiple partners across different ____.",
+          "answer": "coves"
+        }
+      ]
     }
   ]
 }

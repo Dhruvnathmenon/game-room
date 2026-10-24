@@ -100,6 +100,8 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
               eng.leave(from);
             } else if (m.t === 'vote') {
               eng.submitVote(from, String(m.targetId ?? ''));
+            } else if (m.t === 'update_settings') {
+              eng.updateSettings(m.patch as Partial<ImpostorSettings>);
             } else if (m.t === 'sync') {
               t.send({ t: 'impostor_state', from: me.id, s: eng.snapshot() });
               const w = eng.getPrivateWord(from);

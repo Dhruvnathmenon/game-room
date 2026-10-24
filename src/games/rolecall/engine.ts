@@ -31,6 +31,7 @@ export class RolecallEngine {
   private currentRevealIndex = 0;
   private tieBreaker?: TieBreakerState;
   private phaseEndsAt?: number;
+  private is18Plus = false;
 
   private onStateChange: (state: PublicRolecallState) => void;
 
@@ -52,6 +53,13 @@ export class RolecallEngine {
 
   public setPlayers(players: RolecallPlayer[]) {
     this.players = players;
+    this.push();
+  }
+
+  public updateSettings(partial: { is18Plus?: boolean }) {
+    if (partial.is18Plus !== undefined) {
+      this.is18Plus = partial.is18Plus;
+    }
     this.push();
   }
 
@@ -121,11 +129,23 @@ export class RolecallEngine {
     // Pick category: in Round 3 (or later rounds), prioritize Frankenstein hybrids!
     const isRound3 = this.round >= 3;
     let pool = ROLECALL_CATEGORIES.filter((c) => !this.usedCategoryIds.includes(c.id));
+    
+    // Filter by 18+ mode
+    if (!this.is18Plus) {
+      pool = pool.filter((c) => !c.is18Plus);
+    } else {
+      // If 18+ is on, prioritize spicy categories
+      const adultPool = pool.filter((c) => c.is18Plus);
+      if (adultPool.length > 0 && Math.random() < 0.7) {
+        pool = adultPool;
+      }
+    }
+
     if (isRound3) {
       const franks = pool.filter((c) => c.isFrankenstein);
       if (franks.length > 0) pool = franks;
     }
-    if (pool.length === 0) pool = ROLECALL_CATEGORIES;
+    if (pool.length === 0) pool = this.is18Plus ? ROLECALL_CATEGORIES : ROLECALL_CATEGORIES.filter((c) => !c.is18Plus);
 
     const cat = pool[Math.floor(Math.random() * pool.length)];
     this.currentCategory = cat;
@@ -392,7 +412,10 @@ export class RolecallEngine {
       currentRevealIndex: this.currentRevealIndex,
       roleConsensuses: this.roleConsensuses,
       tieBreaker: this.tieBreaker,
-      winnerId: this.phase === 'gameover' ? sorted[0]?.id : undefined
+      winnerId: this.phase === 'gameover' ? sorted[0]?.id : undefined,
+      settings: {
+        is18Plus: this.is18Plus
+      }
     };
   }
 

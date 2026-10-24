@@ -948,7 +948,48 @@ export const WORD_PAIRS: WordPair[] = [
     "category": "Professions",
     "wordA": "Security Guard",
     "wordB": "Bouncer"
-  }
+  },
+  // --- 18+ Adult Mode / Spicy ---
+  { id: 'ad-1', category: '18+ / Spicy', wordA: 'Panties', wordB: 'Bra' },
+  { id: 'ad-2', category: '18+ / Spicy', wordA: 'Boxers', wordB: 'Briefs' },
+  { id: 'ad-3', category: '18+ / Spicy', wordA: 'Prostitute', wordB: 'Escort' },
+  { id: 'ad-4', category: '18+ / Spicy', wordA: 'Hookup', wordB: 'One-Night Stand' },
+  { id: 'ad-5', category: '18+ / Spicy', wordA: 'Strip Club', wordB: 'Night Club' },
+  { id: 'ad-6', category: '18+ / Spicy', wordA: 'Foreplay', wordB: 'Dirty Talk' },
+  { id: 'ad-7', category: '18+ / Spicy', wordA: 'Blindfold', wordB: 'Handcuffs' },
+  { id: 'ad-8', category: '18+ / Spicy', wordA: 'Tequila Shot', wordB: 'Body Shot' },
+  { id: 'ad-9', category: '18+ / Spicy', wordA: 'Tinder', wordB: 'Grindr' },
+  { id: 'ad-10', category: '18+ / Spicy', wordA: 'Threesome', wordB: 'Group Chat' },
+  { id: 'ad-11', category: '18+ / Spicy', wordA: 'Lap Dance', wordB: 'Slow Dance' },
+  { id: 'ad-12', category: '18+ / Spicy', wordA: 'Hickey', wordB: 'Scratch' },
+  { id: 'ad-13', category: '18+ / Spicy', wordA: 'Sex Toy', wordB: 'Massager' },
+  { id: 'ad-14', category: '18+ / Spicy', wordA: 'Adult Store', wordB: 'Party Shop' },
+  { id: 'ad-15', category: '18+ / Spicy', wordA: 'Skinny Dipping', wordB: 'Mooning' },
+  { id: 'ad-16', category: '18+ / Spicy', wordA: 'BDSM', wordB: 'Vanilla' },
+  { id: 'ad-17', category: '18+ / Spicy', wordA: 'Booty Call', wordB: 'Butt Dial' },
+  { id: 'ad-18', category: '18+ / Spicy', wordA: 'Flirting', wordB: 'Teasing' },
+  { id: 'ad-19', category: '18+ / Spicy', wordA: 'Sexting', wordB: 'Drunk Texting' },
+  { id: 'ad-20', category: '18+ / Spicy', wordA: 'Safe Word', wordB: 'Secret Word' },
+  { id: 'ad-21', category: '18+ / Spicy', wordA: 'Friends with Benefits', wordB: 'Ex-Lovers' },
+  { id: 'ad-22', category: '18+ / Spicy', wordA: 'Sugar Daddy', wordB: 'Benefactor' },
+  { id: 'ad-23', category: '18+ / Spicy', wordA: 'OnlyFans', wordB: 'Instagram' },
+  { id: 'ad-24', category: '18+ / Spicy', wordA: 'Mile High Club', wordB: 'Couch Cuddle' },
+  { id: 'ad-25', category: '18+ / Spicy', wordA: 'Truth or Dare', wordB: 'Never Have I Ever' },
+  { id: 'ad-26', category: '18+ / Spicy', wordA: 'French Kiss', wordB: 'Peck' },
+  { id: 'ad-27', category: '18+ / Spicy', wordA: 'Fifty Shades of Grey', wordB: 'Twilight' },
+  { id: 'ad-28', category: '18+ / Spicy', wordA: 'Lingerie', wordB: 'Pajamas' },
+  { id: 'ad-29', category: '18+ / Spicy', wordA: 'Champagne', wordB: 'Whipped Cream' },
+  { id: 'ad-30', category: '18+ / Spicy', wordA: 'Secret Affair', wordB: 'Open Relationship' },
+  { id: 'ad-31', category: '18+ / Spicy', wordA: 'Strip Poker', wordB: 'Spin the Bottle' },
+  { id: 'ad-32', category: '18+ / Spicy', wordA: 'G-String', wordB: 'Jockstrap' },
+  { id: 'ad-33', category: '18+ / Spicy', wordA: 'Hot Tub', wordB: 'Sauna' },
+  { id: 'ad-34', category: '18+ / Spicy', wordA: 'Fantasy', wordB: 'Fetish' },
+  { id: 'ad-35', category: '18+ / Spicy', wordA: 'Morning After Pill', wordB: 'Energy Drink' },
+  { id: 'ad-36', category: '18+ / Spicy', wordA: 'Walk of Shame', wordB: 'Stride of Pride' },
+  { id: 'ad-37', category: '18+ / Spicy', wordA: 'Stripper', wordB: 'Burlesque Dancer' },
+  { id: 'ad-38', category: '18+ / Spicy', wordA: 'Gay Bar', wordB: 'Drag Show' },
+  { id: 'ad-39', category: '18+ / Spicy', wordA: 'Pillow Talk', wordB: 'Sleep Talking' },
+  { id: 'ad-40', category: '18+ / Spicy', wordA: 'Speed Dating', wordB: 'Blind Date' }
 ];
 
 export const CATEGORIES = [
@@ -959,15 +1000,28 @@ export const CATEGORIES = [
   "Nature",
   "Objects",
   "Transport",
-  "Professions"
+  "Professions",
+  "18+ / Spicy"
 ];
 
-export function getRandomWordPair(category?: string, excludeIds: string[] = []): WordPair {
+export function getRandomWordPair(category?: string, excludeIds: string[] = [], is18Plus: boolean = false): WordPair {
   let pool = WORD_PAIRS.filter((p) => !excludeIds.includes(p.id));
+  
+  if (!is18Plus && (!category || category === 'All')) {
+    // Family-friendly: exclude 18+ unless explicitly enabled
+    pool = pool.filter((p) => p.category !== '18+ / Spicy');
+  } else if (is18Plus && (!category || category === 'All')) {
+    // 18+ mode enabled: prioritize 18+ words (70% chance when pool has them)
+    const adultPool = pool.filter((p) => p.category === '18+ / Spicy');
+    if (adultPool.length > 0 && Math.random() < 0.7) {
+      pool = adultPool;
+    }
+  }
+
   if (category && category !== 'All') {
     const filtered = pool.filter((p) => p.category === category);
     if (filtered.length > 0) pool = filtered;
   }
-  if (pool.length === 0) pool = WORD_PAIRS;
+  if (pool.length === 0) pool = is18Plus ? WORD_PAIRS : WORD_PAIRS.filter((p) => p.category !== '18+ / Spicy');
   return pool[Math.floor(Math.random() * pool.length)];
 }

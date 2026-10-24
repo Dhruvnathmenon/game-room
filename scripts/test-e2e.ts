@@ -374,5 +374,39 @@ mrWhiteEngine.handleMrWhiteGuess('completely wrong guess');
 assert(mrWhiteState!.phase === 'elimination', 'Wrong guess eliminates Mr. White; game continues');
 console.log('✓ Mr. White Mechanics: Correctly triggers secret guess phase and validates civilian word');
 
+console.log('\n--- 6. Testing 18+ Adult Mode Across Games ---');
+// Test 6.1: Impostor 18+ Toggle
+let imp18State: PublicImpostorState | null = null;
+const imp18Engine = new ImpostorEngine('online', (s) => {
+  imp18State = s;
+}, { impostorCount: 1, is18Plus: false }, 'IMP18', 'p1');
+
+for (const p of players) {
+  imp18Engine.join(p);
+}
+assert(imp18State!.settings.is18Plus === false, 'Impostor 18+ defaults to false');
+imp18Engine.updateSettings({ is18Plus: true });
+assert(imp18State!.settings.is18Plus === true, 'Impostor 18+ toggles to true via updateSettings');
+
+// Test 6.2: Rolecall 18+ Toggle
+let rc18State: PublicRolecallState | null = null;
+const rc18Engine = new RolecallEngine('online', 'RC18', 'p1', (s) => {
+  rc18State = s;
+});
+for (const p of players) {
+  rc18Engine.join(p);
+}
+assert(rc18State!.settings?.is18Plus === false, 'Rolecall 18+ defaults to false');
+rc18Engine.updateSettings({ is18Plus: true });
+assert(rc18State!.settings?.is18Plus === true, 'Rolecall 18+ updates to true in public state');
+
+// Verify 18+ categories exist in ROLECALL_CATEGORIES
+const spicyCategories = ROLECALL_CATEGORIES.filter((c) => c.is18Plus);
+assert(spicyCategories.length >= 4, `Expected at least 4 spicy categories, found ${spicyCategories.length}`);
+for (const sc of spicyCategories) {
+  assert(sc.roles.length === 10, `Spicy category ${sc.name} must have 10 roles`);
+}
+console.log(`✓ 18+ Mode: Successfully verified across Impostor and Rolecall (${spicyCategories.length} adult categories with 10 roles each)`);
+
 console.log('\n🎉 ALL EXTENDED END-TO-END VALIDATION TESTS PASSED 100%!');
 

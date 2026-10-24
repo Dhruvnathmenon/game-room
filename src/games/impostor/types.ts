@@ -25,6 +25,7 @@ export interface ImpostorSettings {
   enableMrWhite: boolean;
   discussionSecs: number;
   category?: string;
+  is18Plus?: boolean;
 }
 
 export interface WordPair {

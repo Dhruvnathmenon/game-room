@@ -126,6 +126,19 @@ function Lobby({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
   const [copied, setCopied] = useState(false);
   const link = `${location.origin}/psych/room/${s.code}`;
   const active = s.players.filter((p) => p.connected).length;
+  const is18 = s.deck.id === 'after-dark';
+  const availableDecks = is18 ? decks : decks.filter((d) => d.id !== 'after-dark');
+
+  const toggle18 = () => {
+    sound.tap();
+    if (is18) {
+      const regular = decks.find((d) => d.id !== 'after-dark') ?? decks[0];
+      if (regular) actions.changeDeck(regular);
+    } else {
+      const adult = decks.find((d) => d.id === 'after-dark');
+      if (adult) actions.changeDeck(adult);
+    }
+  };
 
   const share = async () => {
     sound.tap();
@@ -165,7 +178,7 @@ function Lobby({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
               }
             }}
           >
-            {decks.map((d) => (
+            {availableDecks.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.name}
               </option>
@@ -173,6 +186,23 @@ function Lobby({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
           </select>
         )}
       </div>
+
+      {isHost && (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'var(--color-lab-card)', border: 'var(--border-thick)', borderRadius: 12, boxShadow: 'var(--shadow-retro-sm)', margin: '10px 0' }}>
+          <div style={{ textAlign: 'left' }}>
+            <strong style={{ fontSize: 16 }}>🔞 18+ Mode</strong>
+            <div className="muted" style={{ fontSize: 12 }}>Unlock spicy &amp; cheeky trivia (After Dark deck)</div>
+          </div>
+          <button
+            type="button"
+            className={`toggle-switch ${is18 ? 'active' : ''}`}
+            onClick={toggle18}
+            aria-label="Toggle 18+ Mode"
+          >
+            <span>{is18 ? 'ON' : 'OFF'}</span>
+          </button>
+        </div>
+      )}
 
       <h3 className="muted">Players ({active})</h3>
       <ul className="players">
@@ -196,7 +226,14 @@ function Lobby({ s, me, isHost, actions }: { s: PublicState; me: string; isHost:
           </button>
         </>
       ) : (
-        <p className="muted center">Waiting for the host to start…</p>
+        <div style={{ marginTop: 'auto' }}>
+          {is18 && (
+            <div className="badge spicy-pill" style={{ margin: '0 auto 12px auto', display: 'inline-block' }}>
+              🔞 18+ Mode Active
+            </div>
+          )}
+          <p className="muted center">Waiting for the host to start…</p>
+        </div>
       )}
     </section>
   );

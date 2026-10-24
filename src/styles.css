@@ -1063,3 +1063,55 @@ select {
   gap: 6px;
   color: var(--color-lab-dark);
 }
+
+/* Tactile Toggle Switch (18+ Adult Mode) */
+.toggle-switch {
+  appearance: none;
+  border: var(--border-thick);
+  border-radius: var(--radius-pill);
+  background: var(--color-lab-bg);
+  color: var(--color-lab-dark);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 16px;
+  min-height: 44px;
+  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-retro-sm);
+  transition: transform var(--transition-bounce), background-color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.toggle-switch:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-retro);
+}
+
+.toggle-switch:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.toggle-switch.active {
+  background: var(--color-lab-orange);
+  color: #FFFFFF;
+  border-color: var(--color-lab-dark);
+}
+
+.spicy-pill {
+  background: #FFE4E6;
+  color: #BE123C;
+  border: 2px solid #BE123C;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  box-shadow: 2px 2px 0px 0px rgba(190, 18, 60, 0.4);
+}

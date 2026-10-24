@@ -20,6 +20,7 @@ export interface RolecallCategory {
   prompt: string;
   roles: RoleItem[];
   isFrankenstein?: boolean;
+  is18Plus?: boolean;
 }
 
 export interface RolecallPlayer {
@@ -80,4 +81,7 @@ export interface PublicRolecallState {
   tieBreaker?: TieBreakerState;
   // Final summary
   winnerId?: string;
+  settings?: {
+    is18Plus?: boolean;
+  };
 }

@@ -1415,6 +1415,278 @@ export const ROLECALL_CATEGORIES: RolecallCategory[] = [
         "emoji": "🇸🇪"
       }
     ]
+  },
+  {
+    "id": "morning-after-18",
+    "name": "The Morning After & Walk of Shame (18+)",
+    "prompt": "It's 8:00 AM on Sunday after a chaotic party night. Which archetype are you?",
+    "is18Plus": true,
+    "roles": [
+      {
+        "id": "ma-1",
+        "title": "The Sunglasses Indoors",
+        "definition": "Wearing dark designer shades at breakfast pretending the kitchen lights aren't searing their retinas.",
+        "emoji": "🕶️"
+      },
+      {
+        "id": "ma-2",
+        "title": "The Text Log Archeologist",
+        "definition": "Waking up in a cold sweat, furiously scrolling through sent texts, voice memos, and call logs with one eye closed.",
+        "emoji": "📱"
+      },
+      {
+        "id": "ma-3",
+        "title": "The Floor Sleep Diplomat",
+        "definition": "Somehow ended up sleeping under a coat rack wrapped in a shower curtain, claiming it was 'surprisingly ergonomic'.",
+        "emoji": "🧥"
+      },
+      {
+        "id": "ma-4",
+        "title": "The Uber Confessor",
+        "definition": "Spent the entire 20-minute ride home telling the driver their deepest childhood trauma and relationship regrets.",
+        "emoji": "🚕"
+      },
+      {
+        "id": "ma-5",
+        "title": "The Mismatched Sock Nomad",
+        "definition": "Wearing one sneaker, one slip-on sandal, someone else's oversized hoodie, and supreme unearned confidence.",
+        "emoji": "🧦"
+      },
+      {
+        "id": "ma-6",
+        "title": "The 4 AM Gourmet Chef",
+        "definition": "Left a charred quesadilla in the microwave, three open jars of salsa on the rug, and zero regrets.",
+        "emoji": "🌮"
+      },
+      {
+        "id": "ma-7",
+        "title": "The French Exit Phantom",
+        "definition": "Vanished without saying goodbye at 11:30 PM; currently sipping iced matcha at home while everyone thinks they were kidnapped.",
+        "emoji": "👻"
+      },
+      {
+        "id": "ma-8",
+        "title": "The Gatorade Evangelist",
+        "definition": "Chugged two blue sports drinks, three Ibuprofens, and is now lecturing everyone on cellular hydration.",
+        "emoji": "⚡"
+      },
+      {
+        "id": "ma-9",
+        "title": "The Memory Keeper",
+        "definition": "The only sober one who remembers every single embarrassing confession, drunken dance battle, and bad decision made by the room.",
+        "emoji": "🧠"
+      },
+      {
+        "id": "ma-10",
+        "title": "The Optimistic Stumbler",
+        "definition": "Wakes up still humming the club bassline, claiming 'Honestly, I feel completely fine' before immediately lying back down.",
+        "emoji": "💃"
+      }
+    ]
+  },
+  {
+    "id": "dating-app-flags-18",
+    "name": "Dating App Red & Green Flags (18+)",
+    "prompt": "If your dating habits and romance history were put on trial, which archetype are you?",
+    "is18Plus": true,
+    "roles": [
+      {
+        "id": "df-1",
+        "title": "The 'Fluent in Sarcasm'",
+        "definition": "Bio says 'love to laugh, tacos, and travel'; sends messages consisting entirely of reaction GIFs and cryptic cynicism.",
+        "emoji": "🚩"
+      },
+      {
+        "id": "df-2",
+        "title": "The Accidental Ghost",
+        "definition": "Has 47 unread matches, stared at a message for three days trying to craft the perfect reply, then forgot forever.",
+        "emoji": "👻"
+      },
+      {
+        "id": "df-3",
+        "title": "The Profile Detective",
+        "definition": "Knows your ex's middle name, your high school mascot, and your LinkedIn endorsements within 6 minutes of matching.",
+        "emoji": "🕵️"
+      },
+      {
+        "id": "df-4",
+        "title": "The Golden Retriever Dater",
+        "definition": "Enthusiastic about literally everything; plans a 4-course dinner and an axe-throwing tournament for date #1.",
+        "emoji": "🐶"
+      },
+      {
+        "id": "df-5",
+        "title": "The Situationship Veteran",
+        "definition": "Has been 'just seeing where things go' for 14 consecutive months with three different people.",
+        "emoji": "🔄"
+      },
+      {
+        "id": "df-6",
+        "title": "The Over-Sharer on Drink Two",
+        "definition": "Drops their entire astrological birth chart, family drama, and credit score before the appetizers arrive.",
+        "emoji": "🍷"
+      },
+      {
+        "id": "df-7",
+        "title": "The 'Must Love Dogs' Extremist",
+        "definition": "Has four photos holding someone else's golden retriever; secretly allergic to dogs.",
+        "emoji": "🐕"
+      },
+      {
+        "id": "df-8",
+        "title": "The Voice Note Novelist",
+        "definition": "Sends an 8-minute uninterrupted podcast episode instead of typing 'sounds good'.",
+        "emoji": "🎙️"
+      },
+      {
+        "id": "df-9",
+        "title": "The 45-Minute Playlist Romantic",
+        "definition": "Curates a 45-song Spotify mixtape for someone they matched with 45 minutes ago.",
+        "emoji": "🎵"
+      },
+      {
+        "id": "df-10",
+        "title": "The 'Check Please' Speedrunner",
+        "definition": "Spots one mild political disagreement or chewing quirk and immediately fakes an emergency work call.",
+        "emoji": "🏃"
+      }
+    ]
+  },
+  {
+    "id": "bedroom-disasters-18",
+    "name": "Bedroom Roleplay Disasters (18+)",
+    "prompt": "When things get spicy in the bedroom, what's your ultimate disaster archetype?",
+    "is18Plus": true,
+    "roles": [
+      {
+        "id": "rd-1",
+        "title": "The Traffic Cop Who Cites Codes",
+        "definition": "Starts frisking, pauses to lecture you on brake light violations and city ordinances.",
+        "emoji": "👮"
+      },
+      {
+        "id": "rd-2",
+        "title": "The Giggle Attack Saboteur",
+        "definition": "Tries to whisper something sultry, makes eye contact, and bursts into uncontrollable hysterical snorting.",
+        "emoji": "🤭"
+      },
+      {
+        "id": "rd-3",
+        "title": "The Over-Ambitious Acrobat",
+        "definition": "Saw a gymnastic pose in a magazine; pulls a hamstring and needs ice wrapped in a tea towel within 90 seconds.",
+        "emoji": "🤸"
+      },
+      {
+        "id": "rd-4",
+        "title": "The Background Music Critic",
+        "definition": "Stops everything because the shuffle playlist transitioned from smooth R&B to the Shrek soundtrack.",
+        "emoji": "🎶"
+      },
+      {
+        "id": "rd-5",
+        "title": "The French Accent Failure",
+        "definition": "Attempts a mysterious European whisper, ends up sounding like an angry cartoon chef from Ratatouille.",
+        "emoji": "🥖"
+      },
+      {
+        "id": "rd-6",
+        "title": "The Pillow Fort Architect",
+        "definition": "Takes 35 minutes optimizing the pillow ergonomic incline and lighting angles before anything even starts.",
+        "emoji": "🏰"
+      },
+      {
+        "id": "rd-7",
+        "title": "The Scented Candle Hazard",
+        "definition": "Lit six lavender soy candles for mood; sets a sleeve on fire while reaching for water.",
+        "emoji": "🕯️"
+      },
+      {
+        "id": "rd-8",
+        "title": "The 'Did You Lock the Front Door?'",
+        "definition": "Suddenly freezes mid-passion with wide eyes, convinced someone is breaking in or the oven is on.",
+        "emoji": "🚪"
+      },
+      {
+        "id": "rd-9",
+        "title": "The Tickle-Triggered Defender",
+        "definition": "Has one hyper-sensitive spot on their ribs; will reflexively elbow you into the headboard if grazed.",
+        "emoji": "⚡"
+      },
+      {
+        "id": "rd-10",
+        "title": "The Sheet Thread-Count Snob",
+        "definition": "Spends the post-game cuddle critiquing the polyester blend and asking if these are Egyptian cotton.",
+        "emoji": "🛏️"
+      }
+    ]
+  },
+  {
+    "id": "dirty-secrets-18",
+    "name": "Dirty Little Secrets in the Room (18+)",
+    "prompt": "Which slightly scandalous, shameless secret describes your inner soul?",
+    "is18Plus": true,
+    "roles": [
+      {
+        "id": "ds-1",
+        "title": "The Ex's Vacation Stalker",
+        "definition": "Has monitored an ex's new partner's vacation stories from an alternate account without leaving a single trace.",
+        "emoji": "🔍"
+      },
+      {
+        "id": "ds-2",
+        "title": "The Bathroom Mirror Pop Star",
+        "definition": "Performs full Coachella headline choreography with hairbrush microphone while the shower warms up.",
+        "emoji": "🎤"
+      },
+      {
+        "id": "ds-3",
+        "title": "The Regifted Luxury Scandal",
+        "definition": "Took an expensive gift from someone they disliked and regifted it to their best friend with genuine tears.",
+        "emoji": "🎁"
+      },
+      {
+        "id": "ds-4",
+        "title": "The Fake Emergency Fabricator",
+        "definition": "Has invented a dying goldfish or leaking radiator to escape a terrible first date within 15 minutes.",
+        "emoji": "🐟"
+      },
+      {
+        "id": "ds-5",
+        "title": "The Fridge Sneak at 3 AM",
+        "definition": "Eats leftover shredded cheese straight out of the bag in the dark like a feral goblin.",
+        "emoji": "🧀"
+      },
+      {
+        "id": "ds-6",
+        "title": "The Online Cart Hoarder",
+        "definition": "Has $4,000 worth of leather jackets and designer boots in carts across 12 tabs with zero intention of buying.",
+        "emoji": "🛒"
+      },
+      {
+        "id": "ds-7",
+        "title": "The Secret Drama Instigator",
+        "definition": "Whispers 'OMG did you hear about...' knowing full well they invented the rumor 5 minutes ago for drama.",
+        "emoji": "🤫"
+      },
+      {
+        "id": "ds-8",
+        "title": "The Towel Reuse Extremist",
+        "definition": "Believes bath towels are permanently clean because 'I'm clean when I use it'; hasn't washed it since June.",
+        "emoji": "🧼"
+      },
+      {
+        "id": "ds-9",
+        "title": "The Movie Lie Expert",
+        "definition": "Nodded vigorously through a 30-minute discussion of The Godfather having never seen a single scene.",
+        "emoji": "🎬"
+      },
+      {
+        "id": "ds-10",
+        "title": "The Accidental Thirst Trap Poster",
+        "definition": "Posts a photo 'showing off my new bookshelf' where the bookshelf is out of focus in the top 5% of the frame.",
+        "emoji": "📸"
+      }
+    ]
   }
 ];
 
