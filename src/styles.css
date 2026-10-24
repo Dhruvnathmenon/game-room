@@ -377,3 +377,168 @@ select { background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 0; bo
   color: #fff;
   box-shadow: 0 5px 0 #b91c1c;
 }
+
+/* ================= ROLECALL (Jackbox Role Models Spin-Off) ================= */
+.rolecall-bg {
+  background: linear-gradient(180deg, #2e1065 0%, #0f172a 100%);
+}
+
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(168, 85, 247, 0.6);
+  color: #d8b4fe;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  align-self: center;
+}
+
+.frankenstein-badge {
+  background: linear-gradient(90deg, #f43f5e, #a855f7);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.role-match-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.role-match-card:hover {
+  border-color: rgba(168, 85, 247, 0.7);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+.role-match-card.selected {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.role-match-card.matched {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.player-target-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 100ms ease, border-color 100ms ease, background 100ms ease;
+  user-select: none;
+}
+
+.player-target-card:hover {
+  border-color: #a855f7;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.player-target-card.highlight {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  transform: scale(1.01);
+}
+
+.player-target-card.assigned {
+  border-style: solid;
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.reveal-spotlight {
+  background: linear-gradient(160deg, #1e1b4b 0%, #0f172a 100%);
+  border: 3px solid #a855f7;
+  border-radius: 24px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(168, 85, 247, 0.3);
+}
+
+.vote-tally-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.vote-tally-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 10px 14px;
+  transition: transform 120ms;
+}
+
+.vote-tally-item.winner {
+  background: rgba(234, 179, 8, 0.2);
+  border: 2px solid #eab308;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.35);
+}
+
+.roast-card {
+  background: linear-gradient(160deg, #831843 0%, #500724 100%);
+  border: 3px solid #f43f5e;
+  border-radius: 24px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(244, 63, 94, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.persona-card {
+  background: linear-gradient(160deg, #2e1065 0%, #1e1b4b 100%);
+  border: 3px solid #c084fc;
+  border-radius: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 12px 35px rgba(192, 132, 252, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.role-badge-tag {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

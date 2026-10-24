@@ -26,6 +26,7 @@ Branch per task: `<owner>/<task-slug>`. Edit this table in the same PR.
 | Stats and leaderboard page from `profiles` | either | | todo |
 | Unit tests for `engine.ts` (vitest) | either | | todo |
 | Game #2: Impostor (Undercover - Local Pass & Play + Online) | antigravity | antigravity | done |
+| Game #3: ROLECALL (Role Models spin-off: 1-to-1 drag matching & Frankenstein rounds) | antigravity | antigravity | done |
 
 ## Ideas parking lot
 - Spectator mode, reactions, room chat

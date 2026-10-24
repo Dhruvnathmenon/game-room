@@ -6,6 +6,8 @@ import { RoomPage } from './pages/RoomPage';
 import { ImpostorHome } from './pages/ImpostorHome';
 import { ImpostorLocalPage } from './pages/ImpostorLocalPage';
 import { ImpostorRoomPage } from './pages/ImpostorRoomPage';
+import { RolecallHome } from './pages/RolecallHome';
+import { RolecallRoomPage } from './pages/RolecallRoomPage';
 import { ProfileGate } from './components/ProfileSheet';
 
 export function App() {
@@ -19,6 +21,8 @@ export function App() {
         <Route path="/impostor" element={<ImpostorHome />} />
         <Route path="/impostor/local" element={<ImpostorLocalPage />} />
         <Route path="/impostor/room/:code" element={<ImpostorRoomPage />} />
+        <Route path="/rolecall" element={<RolecallHome />} />
+        <Route path="/rolecall/room/:code" element={<RolecallRoomPage />} />
         <Route path="*" element={<Hub />} />
       </Routes>
     </ProfileGate>

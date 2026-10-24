@@ -53,6 +53,16 @@ export function Hub() {
           <strong>Undercover</strong>
           <span>Spot the fake word. Catch the spy.</span>
         </Link>
+        <Link
+          to="/rolecall"
+          className="game-card"
+          style={{ background: 'linear-gradient(160deg,#8b5cf6,#6d28d9)' }}
+          onClick={() => sound.tap()}
+        >
+          <span className="game-emoji">🎭</span>
+          <strong>ROLECALL</strong>
+          <span>Match friends to quirky roles &amp; archetypes.</span>
+        </Link>
       </div>
       {edit && <ProfileEditor onDone={() => setEdit(false)} onCancel={() => setEdit(false)} />}
     </main>
