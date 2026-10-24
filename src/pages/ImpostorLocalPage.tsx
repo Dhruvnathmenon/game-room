@@ -88,7 +88,7 @@ function LobbyView({ engine, s }: { engine: ImpostorEngine; s: PublicImpostorSta
 
   return (
     <section className="panel pop">
-      <div className="prompt-card compact" style={{ background: '#1e293b', color: '#fff', border: '2px solid rgba(255,255,255,0.1)' }}>
+      <div className="prompt-card compact">
         <h2 style={{ fontSize: 20 }}>Local Pass &amp; Play</h2>
         <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>
           Play on one phone! Pass the device around to secretly view your word, give clues out loud, and hunt the impostor.
@@ -508,18 +508,18 @@ function GameOverView({ engine, s }: { engine: ImpostorEngine; s: PublicImpostor
         {s.winReason}
       </p>
 
-      <div className="prompt-card compact" style={{ background: '#1e293b', color: '#fff', border: '2px solid rgba(255,255,255,0.1)' }}>
+      <div className="prompt-card compact">
         <div style={{ display: 'flex', justifyContent: 'space-around', gap: 10 }}>
           <div>
             <span className="muted" style={{ fontSize: 12 }}>CIVILIAN WORD</span>
-            <div style={{ fontSize: 20, fontWeight: 900, color: '#3ccf7a' }}>
+            <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--color-lab-teal)' }}>
               {s.civilianWord}
             </div>
           </div>
-          <div style={{ width: 1, background: 'rgba(255,255,255,0.2)' }} />
+          <div style={{ width: 2, background: 'var(--color-lab-dark)' }} />
           <div>
             <span className="muted" style={{ fontSize: 12 }}>IMPOSTOR WORD</span>
-            <div style={{ fontSize: 20, fontWeight: 900, color: '#ff5f6d' }}>
+            <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--color-lab-orange)' }}>
               {s.impostorWord}
             </div>
           </div>

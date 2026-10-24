@@ -227,9 +227,10 @@ function OnlineClues({
       <div
         className="prompt-card compact pop"
         style={{
-          background: 'linear-gradient(160deg, #1e293b 0%, #0f172a 100%)',
-          color: '#fff',
-          border: '2px solid rgba(56, 189, 248, 0.4)',
+          background: 'var(--color-lab-card)',
+          color: 'var(--color-lab-dark)',
+          border: 'var(--border-thick)',
+          boxShadow: 'var(--shadow-retro)',
           cursor: 'pointer'
         }}
         onClick={() => setHideWord((v) => !v)}
@@ -237,7 +238,7 @@ function OnlineClues({
         <span className="muted" style={{ fontSize: 12, textTransform: 'uppercase' }}>
           Your Secret Word (Tap to {hideWord ? 'show' : 'hide'})
         </span>
-        <div style={{ fontSize: 26, fontWeight: 900, color: '#38bdf8', marginTop: 4 }}>
+        <div style={{ fontSize: 26, fontWeight: 900, color: 'var(--color-lab-teal)', marginTop: 4 }}>
           {hideWord ? '••••••••' : myWord ?? 'Loading…'}
         </div>
       </div>
@@ -359,11 +360,11 @@ function OnlineVote({
       </div>
 
       <div className="stack bottom">
-        <div className="prompt-card compact" style={{ background: '#1e293b', color: '#fff' }}>
+        <div className="prompt-card compact">
           <span className="muted" style={{ fontSize: 13 }}>
             Votes cast: {totalVotes} / {activePlayers.length}
           </span>
-          <div style={{ fontSize: 14, color: '#38bdf8', marginTop: 4 }}>
+          <div style={{ fontSize: 14, color: 'var(--color-lab-teal)', marginTop: 4 }}>
             Secret word reminder: <strong>{myWord}</strong>
           </div>
         </div>
@@ -447,16 +448,16 @@ function OnlineGameOver({
         {s.winReason}
       </p>
 
-      <div className="prompt-card compact" style={{ background: '#1e293b', color: '#fff', border: '2px solid rgba(255,255,255,0.1)' }}>
+      <div className="prompt-card compact">
         <div style={{ display: 'flex', justifyContent: 'space-around', gap: 10 }}>
           <div>
             <span className="muted" style={{ fontSize: 12 }}>CIVILIAN WORD</span>
-            <div style={{ fontSize: 20, fontWeight: 900, color: '#3ccf7a' }}>{s.civilianWord}</div>
+            <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--color-lab-teal)' }}>{s.civilianWord}</div>
           </div>
-          <div style={{ width: 1, background: 'rgba(255,255,255,0.2)' }} />
+          <div style={{ width: 2, background: 'var(--color-lab-dark)' }} />
           <div>
             <span className="muted" style={{ fontSize: 12 }}>IMPOSTOR WORD</span>
-            <div style={{ fontSize: 20, fontWeight: 900, color: '#ff5f6d' }}>{s.impostorWord}</div>
+            <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--color-lab-orange)' }}>{s.impostorWord}</div>
           </div>
         </div>
       </div>

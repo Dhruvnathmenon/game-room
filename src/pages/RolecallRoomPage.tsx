@@ -206,9 +206,10 @@ function MatchingView({
       <div
         className="prompt-card compact pop"
         style={{
-          background: isFrankenstein ? 'linear-gradient(160deg, #831843 0%, #3b0764 100%)' : '#1e1b4b',
-          border: isFrankenstein ? '2px solid #f43f5e' : '2px solid rgba(168, 85, 247, 0.4)',
-          color: '#fff',
+          background: isFrankenstein ? 'var(--color-lab-yellow)' : 'var(--color-lab-card)',
+          border: 'var(--border-thick)',
+          boxShadow: 'var(--shadow-retro)',
+          color: 'var(--color-lab-dark)',
           textAlign: 'center'
         }}
       >
@@ -447,9 +448,10 @@ function ScoresView({
         <div
           className="prompt-card compact pop"
           style={{
-            background: 'linear-gradient(160deg, #831843 0%, #3b0764 100%)',
-            border: '2px solid #f43f5e',
-            color: '#fff'
+            background: 'var(--color-lab-yellow)',
+            border: 'var(--border-thick)',
+            boxShadow: 'var(--shadow-retro)',
+            color: 'var(--color-lab-dark)'
           }}
         >
           <span className="frankenstein-badge">Next: Round 3</span>

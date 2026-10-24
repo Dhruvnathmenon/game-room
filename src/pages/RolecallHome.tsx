@@ -25,15 +25,16 @@ export function RolecallHome() {
       <div
         className="prompt-card pop"
         style={{
-          background: 'linear-gradient(160deg, #1e1b4b 0%, #0f172a 100%)',
-          color: '#fff',
-          border: '2px solid rgba(168, 85, 247, 0.4)',
+          background: 'var(--color-lab-card)',
+          color: 'var(--color-lab-dark)',
+          border: 'var(--border-thick)',
+          boxShadow: 'var(--shadow-retro)',
           textAlign: 'center',
           padding: '24px 18px'
         }}
       >
         <div style={{ fontSize: 52, marginBottom: 8 }}>🧪</div>
-        <h2 style={{ fontSize: 24, fontWeight: 900 }}>Who in the room fits the role?</h2>
+        <h2 style={{ fontSize: 24 }}>Who in the room fits the role?</h2>
         <p className="muted" style={{ fontSize: 15, marginTop: 6, lineHeight: 1.4 }}>
           Each round generates <strong>exactly $N$ quirky roles for $N$ players</strong>. Drag and match your friends to
           their true archetypes, discover hilarious group consensus, and survive Frankenstein hybrid rounds!
@@ -45,11 +46,10 @@ export function RolecallHome() {
           type="button"
           className="game-card pop"
           style={{
-            background: 'linear-gradient(160deg, #8b5cf6 0%, #6d28d9 100%)',
+            background: 'var(--color-lab-yellow)',
             textAlign: 'left',
             cursor: 'pointer',
-            border: 'none',
-            color: '#fff'
+            color: 'var(--color-lab-dark)'
           }}
           onClick={() => {
             sound.submit();
@@ -59,17 +59,16 @@ export function RolecallHome() {
         >
           <span className="game-emoji">📺</span>
           <strong>Host Online Room</strong>
-          <span>Display on TV/laptop or stream. Friends join on their mobile phones with a code!</span>
+          <span style={{ color: 'var(--color-lab-dark)' }}>Display on TV/laptop or stream. Friends join on their mobile phones with a code!</span>
         </button>
 
         <button
           type="button"
           className="game-card pop"
           style={{
-            background: 'linear-gradient(160deg, #ec4899 0%, #be185d 100%)',
+            background: 'var(--color-lab-teal)',
             textAlign: 'left',
             cursor: 'pointer',
-            border: 'none',
             color: '#fff'
           }}
           onClick={() => {
@@ -78,8 +77,8 @@ export function RolecallHome() {
           }}
         >
           <span className="game-emoji">📱</span>
-          <strong>Join with Room Code</strong>
-          <span>Enter 4-letter room code to use your phone as a drag-and-match controller!</span>
+          <strong style={{ color: '#fff' }}>Join with Room Code</strong>
+          <span style={{ color: '#fff' }}>Enter 4-letter room code to use your phone as a drag-and-match controller!</span>
         </button>
       </div>
 

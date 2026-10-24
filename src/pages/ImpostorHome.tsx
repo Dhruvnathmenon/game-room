@@ -22,15 +22,16 @@ export function ImpostorHome() {
       <div
         className="prompt-card pop"
         style={{
-          background: 'linear-gradient(160deg, #1e293b 0%, #0f172a 100%)',
-          color: '#fff',
-          border: '2px solid rgba(255, 255, 255, 0.12)',
+          background: 'var(--color-lab-card)',
+          color: 'var(--color-lab-dark)',
+          border: 'var(--border-thick)',
+          boxShadow: 'var(--shadow-retro)',
           textAlign: 'center',
           padding: '24px 18px'
         }}
       >
         <div style={{ fontSize: 52, marginBottom: 8 }}>🕵️‍♂️</div>
-        <h2 style={{ fontSize: 24, fontWeight: 900 }}>Find the Impostor</h2>
+        <h2 style={{ fontSize: 24 }}>Find the Impostor</h2>
         <p className="muted" style={{ fontSize: 15, marginTop: 6, lineHeight: 1.4 }}>
           Civilians receive the secret word. The Impostor gets a closely related word without realizing they are the spy!
           Give clues, listen closely, and eliminate the fake.
@@ -42,10 +43,9 @@ export function ImpostorHome() {
           type="button"
           className="game-card pop"
           style={{
-            background: 'linear-gradient(160deg, #0ea5e9 0%, #0369a1 100%)',
+            background: 'var(--color-lab-teal)',
             textAlign: 'left',
             cursor: 'pointer',
-            border: 'none',
             color: '#fff'
           }}
           onClick={() => {
@@ -62,10 +62,9 @@ export function ImpostorHome() {
           type="button"
           className="game-card pop"
           style={{
-            background: 'linear-gradient(160deg, #6366f1 0%, #4338ca 100%)',
+            background: 'var(--color-lab-orange)',
             textAlign: 'left',
             cursor: 'pointer',
-            border: 'none',
             color: '#fff'
           }}
           onClick={() => {

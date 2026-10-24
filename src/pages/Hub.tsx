@@ -46,42 +46,42 @@ export function Hub() {
           to="/rolecall"
           className="game-card pop"
           style={{
-            background: 'linear-gradient(150deg, #ec4899 0%, #8b5cf6 100%)',
-            borderColor: 'rgba(236, 72, 153, 0.4)'
+            background: 'var(--color-lab-yellow)',
+            color: 'var(--color-lab-dark)',
           }}
           onClick={() => sound.tap()}
         >
           <span className="game-emoji">🎭</span>
           <strong>ROLECALL</strong>
-          <span>Match friends to quirky roles &amp; archetypes.</span>
+          <span style={{ color: 'var(--color-lab-dark)' }}>Match friends to quirky roles &amp; archetypes.</span>
         </Link>
 
         <Link
           to="/psych"
           className="game-card pop"
           style={{
-            background: 'linear-gradient(150deg, #f59e0b 0%, #ea580c 100%)',
-            borderColor: 'rgba(245, 158, 11, 0.4)'
+            background: 'var(--color-lab-teal)',
+            color: '#FFFFFF',
           }}
           onClick={() => sound.tap()}
         >
           <span className="game-emoji">🤪</span>
-          <strong>{PSYCH_NAME}</strong>
-          <span>Fake answers. Real laughs.</span>
+          <strong style={{ color: '#FFFFFF' }}>{PSYCH_NAME}</strong>
+          <span style={{ color: '#FFFFFF' }}>Fake answers. Real laughs.</span>
         </Link>
 
         <Link
           to="/impostor"
           className="game-card pop"
           style={{
-            background: 'linear-gradient(150deg, #06b6d4 0%, #0284c7 100%)',
-            borderColor: 'rgba(6, 182, 212, 0.4)'
+            background: 'var(--color-lab-orange)',
+            color: '#FFFFFF',
           }}
           onClick={() => sound.tap()}
         >
           <span className="game-emoji">🕵️</span>
-          <strong>Undercover</strong>
-          <span>Spot the fake word. Catch the spy.</span>
+          <strong style={{ color: '#FFFFFF' }}>Undercover</strong>
+          <span style={{ color: '#FFFFFF' }}>Spot the fake word. Catch the spy.</span>
         </Link>
       </div>
 
