@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "seed": "node scripts/seed-db.mjs",
-    "import:trivia": "node scripts/import-opentdb.mjs"
+    "import:trivia": "node scripts/import-opentdb.mjs",
+    "test": "npx tsx scripts/test-e2e.ts && npx tsx scripts/test-transport-e2e.ts"
   },
   "dependencies": {
     "@netlify/functions": "^2.8.2",

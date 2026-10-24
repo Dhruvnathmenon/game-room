@@ -14,8 +14,8 @@ export interface Transport {
   close(): void;
 }
 
-const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const URL = import.meta.env?.VITE_SUPABASE_URL as string | undefined;
+const KEY = import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 export const hasSupabase = Boolean(URL && KEY);
 let client: SupabaseClient | null = null;
@@ -46,7 +46,7 @@ class LocalTransport implements Transport {
     };
     this.beat();
     this.bc.postMessage({ k: 'hello' });
-    this.timer = window.setInterval(() => this.beat(), 1000);
+    this.timer = (typeof window !== 'undefined' ? window.setInterval : setInterval)(() => this.beat(), 1000) as unknown as number;
   }
 
   private beat() {
@@ -81,7 +81,7 @@ class LocalTransport implements Transport {
     return () => this.presCbs.delete(cb);
   }
   close() {
-    window.clearInterval(this.timer);
+    (typeof window !== 'undefined' ? window.clearInterval : clearInterval)(this.timer);
     this.bc?.postMessage({ k: 'bye', id: this.me.id });
     this.bc?.close();
   }
@@ -134,6 +134,6 @@ class SupabaseTransport implements Transport {
 }
 
 export function createTransport(): Transport {
-  const forceLocal = new URLSearchParams(location.search).has('local');
+  const forceLocal = typeof location !== 'undefined' && new URLSearchParams(location.search).has('local');
   return hasSupabase && !forceLocal ? new SupabaseTransport() : new LocalTransport();
 }

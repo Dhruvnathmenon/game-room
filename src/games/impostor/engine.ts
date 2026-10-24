@@ -82,10 +82,11 @@ export class ImpostorEngine {
 
   /**
    * Adjusts impostor count so there is at least 1 civilian (no 30% artificial clamp).
+   * Only clamps once there are at least 3 players in the lobby, so host settings are preserved while players join.
    */
   private autoAdjustImpostors() {
     const total = this.players.length;
-    if (total <= 0) return;
+    if (total < 3) return;
     const maxAllowed = Math.max(1, total - 1);
     if (this.settings.impostorCount > maxAllowed) {
       this.settings.impostorCount = maxAllowed;
