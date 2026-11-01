@@ -1,3 +1,2 @@
-/** One place to rename the game or hub. */
-export const HUB_NAME = 'Game Room';
+export const HUB_NAME = 'Gamemates';
 export const PSYCH_NAME = 'Get Psyched';

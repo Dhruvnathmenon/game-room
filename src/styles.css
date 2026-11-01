@@ -1339,3 +1339,85 @@ select {
   transform: translate(2px, 2px);
   box-shadow: none;
 }
+
+
+/* Philosophical Nonsense Bogus Quote Card */
+.bogus-quote-card {
+  background: var(--color-lab-card);
+  border: var(--border-thick);
+  border-radius: var(--radius-card);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-retro);
+  margin-bottom: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--transition-bounce), box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.bogus-quote-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-retro-lg);
+}
+
+.bogus-quote-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.made-by-dhruv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: lowercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--muted);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.add-quote-pill {
+  appearance: none;
+  background: var(--color-lab-bg);
+  color: var(--color-lab-dark);
+  border: 1.5px solid var(--color-lab-dark);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  cursor: pointer;
+  box-shadow: 1px 1px 0px 0px var(--color-lab-dark);
+}
+
+.quote-body {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-body.fading {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.quote-text {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.45;
+  margin: 0 0 6px 0;
+  color: var(--color-lab-dark);
+}
+
+.quote-author {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+  color: var(--color-lab-orange);
+  letter-spacing: 0.3px;
+}

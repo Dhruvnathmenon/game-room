@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Game Room',
-        short_name: 'Game Room',
+        name: 'Gamemates',
+        short_name: 'Gamemates',
         description: 'Our own party games, played live with friends.',
         theme_color: '#2f6fb3',
         background_color: '#2f6fb3',

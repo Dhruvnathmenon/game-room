@@ -6,6 +6,7 @@ import { Avatar } from '../components/Avatar';
 import { ProfileEditor } from '../components/ProfileSheet';
 import { SoundToggle } from '../components/SoundToggle';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { BogusQuoteBanner } from '../components/BogusQuoteBanner';
 import { sound } from '../lib/sound';
 import { useLobbyRooms, type RoomInfo } from '../lib/lobby';
 
@@ -69,7 +70,10 @@ export function Hub() {
         </div>
       </header>
 
-      <p className="muted center" style={{ fontSize: 14, fontWeight: 700 }}>
+      {/* Rotating Philosophical Nonsense Card */}
+      <BogusQuoteBanner />
+
+      <p className="muted center" style={{ fontSize: 14, fontWeight: 700, margin: '4px 0 12px' }}>
         {s.games} matches played · {s.wins} wins · {s.fooled} friends fooled
       </p>
 
