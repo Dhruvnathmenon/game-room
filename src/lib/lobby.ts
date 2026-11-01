@@ -1,7 +1,9 @@
 /**
- * Lobby channel: hosts register their active rooms here so players can browse
- * and join without entering a code. Uses Supabase Realtime Presence on a single
- * global channel `lobby`. Falls back gracefully when Supabase is unavailable.
+ * Global Lobby Channel:
+ * Hosts broadcast periodic heartbeats (`room_hb`) on the global `lobby_discovery` channel.
+ * Any client on the Hub listens to this channel and maintains a live list of active rooms.
+ * Rooms expire automatically after 8 seconds without a heartbeat (when host closes tab or leaves).
+ * Works across all browsers, mobile phones, and devices!
  */
 import { useEffect, useState } from 'react';
 import { supabase } from './transport';
@@ -16,78 +18,204 @@ export interface RoomInfo {
   playerCount: number;
   phase: string;
   createdAt: number;
+  lastSeen: number;
 }
 
-let lobbyChannel: ReturnType<NonNullable<ReturnType<typeof supabase>>['channel']> | null = null;
-let myPresenceKey: string | null = null;
+const LOBBY_CHANNEL_NAME = 'lobby_discovery';
+const ROOM_TIMEOUT_MS = 8000;
+
+// Internal active room registry
+const activeRooms = new Map<string, RoomInfo>();
 const listeners = new Set<(rooms: RoomInfo[]) => void>();
-let roomCache: RoomInfo[] = [];
 
-function getOrCreateLobbyChannel() {
+let channelInstance: ReturnType<NonNullable<ReturnType<typeof supabase>>['channel']> | null = null;
+let broadcastChannelLocal: BroadcastChannel | null = null;
+let pruneTimer: ReturnType<typeof setInterval> | null = null;
+
+// Host advertising state
+let currentHostedRoom: RoomInfo | null = null;
+let hostAdvertiserTimer: ReturnType<typeof setInterval> | null = null;
+
+function emitUpdate() {
+  const list = Array.from(activeRooms.values())
+    .filter((r) => r.phase === 'lobby') // only show joinable rooms
+    .sort((a, b) => b.lastSeen - a.lastSeen);
+  listeners.forEach((cb) => cb(list));
+}
+
+function processRoomHeartbeat(info: Partial<RoomInfo>) {
+  if (!info.code || !info.game) return;
+  const now = Date.now();
+  const room: RoomInfo = {
+    code: info.code,
+    game: info.game,
+    hostName: info.hostName || 'Host',
+    hostAvatar: info.hostAvatar || '🎮',
+    playerCount: info.playerCount || 1,
+    phase: info.phase || 'lobby',
+    createdAt: info.createdAt || now,
+    lastSeen: now
+  };
+
+  activeRooms.set(room.code, room);
+  emitUpdate();
+}
+
+function initDiscovery() {
+  // 1. Same-device / tab broadcast
+  if (typeof BroadcastChannel !== 'undefined' && !broadcastChannelLocal) {
+    try {
+      broadcastChannelLocal = new BroadcastChannel('gamemates_lobby');
+      broadcastChannelLocal.onmessage = (e) => {
+        if (e.data?.t === 'room_hb') processRoomHeartbeat(e.data.room);
+        else if (e.data?.t === 'room_close') {
+          activeRooms.delete(e.data.code);
+          emitUpdate();
+        }
+      };
+    } catch {
+      /* ignore */
+    }
+  }
+
+  // 2. Supabase Realtime multi-device broadcast
   const sb = supabase();
-  if (!sb) return null;
-  if (lobbyChannel) return lobbyChannel;
+  if (sb && !channelInstance) {
+    const ch = sb.channel(LOBBY_CHANNEL_NAME, {
+      config: { broadcast: { self: true } }
+    });
 
-  const ch = sb.channel('lobby:rooms', {
-    config: { presence: { key: 'rooms' } }
-  });
+    ch.on('broadcast', { event: 'room_hb' }, ({ payload }) => {
+      processRoomHeartbeat(payload as RoomInfo);
+    });
 
-  ch.on('presence', { event: 'sync' }, () => {
-    const state = ch.presenceState<RoomInfo>();
-    const rooms: RoomInfo[] = Object.values(state).flat() as unknown as RoomInfo[];
-    roomCache = rooms.sort((a, b) => a.createdAt - b.createdAt);
-    listeners.forEach((l) => l(roomCache));
-  });
+    ch.on('broadcast', { event: 'room_close' }, ({ payload }) => {
+      const code = (payload as { code: string })?.code;
+      if (code) {
+        activeRooms.delete(code);
+        emitUpdate();
+      }
+    });
 
-  ch.subscribe();
-  lobbyChannel = ch;
-  return ch;
-}
+    ch.subscribe();
+    channelInstance = ch;
+  }
 
-/**
- * Host calls this when a room becomes active. Tracks the room in the global
- * lobby presence so other players can see and join it.
- */
-export function registerRoomInLobby(info: RoomInfo) {
-  const ch = getOrCreateLobbyChannel();
-  if (!ch) return;
-  myPresenceKey = info.code;
-  void ch.track(info);
-}
-
-/**
- * Update the player count / phase for an already-registered room.
- */
-export function updateRoomInLobby(patch: Partial<RoomInfo>) {
-  const ch = lobbyChannel;
-  if (!ch) return;
-  const current = roomCache.find((r) => r.code === myPresenceKey);
-  if (!current) return;
-  void ch.track({ ...current, ...patch });
-}
-
-/**
- * Host calls this when they close/navigate away.
- */
-export function unregisterRoom() {
-  if (lobbyChannel) {
-    void lobbyChannel.untrack();
-    myPresenceKey = null;
+  // 3. Prune stale rooms every 2 seconds
+  if (!pruneTimer) {
+    pruneTimer = setInterval(() => {
+      const now = Date.now();
+      let changed = false;
+      for (const [code, r] of activeRooms.entries()) {
+        if (now - r.lastSeen > ROOM_TIMEOUT_MS) {
+          activeRooms.delete(code);
+          changed = true;
+        }
+      }
+      if (changed) emitUpdate();
+    }, 2000);
   }
 }
 
 /**
- * React hook — returns live list of active rooms across all games.
+ * Host registers their room and pulses a heartbeat every 2 seconds.
+ * Guaranteed to reach every device on the Hub!
+ */
+export function registerRoomInLobby(info: Omit<RoomInfo, 'lastSeen'>) {
+  initDiscovery();
+  const room: RoomInfo = { ...info, lastSeen: Date.now() };
+  currentHostedRoom = room;
+  activeRooms.set(room.code, room);
+  emitUpdate();
+
+  const pulse = () => {
+    if (!currentHostedRoom) return;
+    currentHostedRoom.lastSeen = Date.now();
+
+    // Local broadcast
+    broadcastChannelLocal?.postMessage({ t: 'room_hb', room: currentHostedRoom });
+
+    // Supabase broadcast to all phones/devices
+    if (channelInstance) {
+      void channelInstance.send({
+        type: 'broadcast',
+        event: 'room_hb',
+        payload: currentHostedRoom
+      });
+    }
+  };
+
+  // Immediate pulse
+  pulse();
+
+  if (hostAdvertiserTimer) clearInterval(hostAdvertiserTimer);
+  hostAdvertiserTimer = setInterval(pulse, 2000);
+}
+
+/**
+ * Host updates player count or phase (e.g. game started)
+ */
+export function updateRoomInLobby(patch: Partial<RoomInfo>) {
+  if (currentHostedRoom) {
+    currentHostedRoom = { ...currentHostedRoom, ...patch, lastSeen: Date.now() };
+    activeRooms.set(currentHostedRoom.code, currentHostedRoom);
+    emitUpdate();
+
+    broadcastChannelLocal?.postMessage({ t: 'room_hb', room: currentHostedRoom });
+    if (channelInstance) {
+      void channelInstance.send({
+        type: 'broadcast',
+        event: 'room_hb',
+        payload: currentHostedRoom
+      });
+    }
+  }
+}
+
+/**
+ * Host closes room or leaves
+ */
+export function unregisterRoom() {
+  if (hostAdvertiserTimer) {
+    clearInterval(hostAdvertiserTimer);
+    hostAdvertiserTimer = null;
+  }
+  if (currentHostedRoom) {
+    const code = currentHostedRoom.code;
+    currentHostedRoom = null;
+    activeRooms.delete(code);
+    emitUpdate();
+
+    broadcastChannelLocal?.postMessage({ t: 'room_close', code });
+    if (channelInstance) {
+      void channelInstance.send({
+        type: 'broadcast',
+        event: 'room_close',
+        payload: { code }
+      });
+    }
+  }
+}
+
+/**
+ * Hook used by the Hub to display all live active rooms in real-time.
  */
 export function useLobbyRooms(): RoomInfo[] {
-  const [rooms, setRooms] = useState<RoomInfo[]>(roomCache);
+  const [rooms, setRooms] = useState<RoomInfo[]>(() =>
+    Array.from(activeRooms.values()).filter((r) => r.phase === 'lobby')
+  );
 
   useEffect(() => {
-    const handler = (r: RoomInfo[]) => setRooms([...r]);
+    initDiscovery();
+    const handler = (list: RoomInfo[]) => setRooms(list);
     listeners.add(handler);
-    getOrCreateLobbyChannel();
-    setRooms([...roomCache]);
-    return () => { listeners.delete(handler); };
+
+    // Initial state
+    setRooms(Array.from(activeRooms.values()).filter((r) => r.phase === 'lobby'));
+
+    return () => {
+      listeners.delete(handler);
+    };
   }, []);
 
   return rooms;

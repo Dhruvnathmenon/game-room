@@ -3,7 +3,7 @@ import { createTransport, type Msg, type Peer, type Transport } from '../../lib/
 import { ImpostorEngine } from './engine';
 import type { ImpostorSettings, PublicImpostorState } from './types';
 import type { Profile } from '../psych/types';
-import { registerRoomInLobby, unregisterRoom } from '../../lib/lobby';
+import { registerRoomInLobby, updateRoomInLobby, unregisterRoom } from '../../lib/lobby';
 import { type ChatMsg, parseChatMsg } from '../../components/AnonChat';
 
 export type RoomStatus = 'connecting' | 'joined' | 'notfound' | 'error' | 'hostleft';
@@ -74,6 +74,7 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
           'online',
           (s) => {
             applyState(s);
+            updateRoomInLobby({ playerCount: s.players.filter((p) => p.connected !== false).length, phase: s.phase });
             latest = s;
             if (!flushTimer) {
               flushTimer = setTimeout(() => {

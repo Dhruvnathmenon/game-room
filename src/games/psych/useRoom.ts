@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { registerRoomInLobby, unregisterRoom } from '../../lib/lobby';
+import { registerRoomInLobby, updateRoomInLobby, unregisterRoom } from '../../lib/lobby';
 import { createTransport, type Msg, type Peer, type Transport } from '../../lib/transport';
 import { fetchQuestions } from '../../lib/decks';
 import { PsychEngine } from './engine';
@@ -70,6 +70,7 @@ export function useRoom(code: string, me: Profile, hostInit?: HostInit) {
           async (n, deckId) => (await pool(deckId)).slice(0, n),
           (s) => {
             applyState(s);
+            updateRoomInLobby({ playerCount: s.players.filter((p) => p.connected !== false).length, phase: s.phase });
             // Coalesce bursts (e.g. 30 players voting at once) into one broadcast per ~80ms.
             latest = s;
             if (!flushTimer)

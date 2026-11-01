@@ -64,10 +64,11 @@ assert(lastImpState!.impostorWord === undefined, 'Security: impostorWord must NO
 assert(lastImpState!.allRolesRevealed === undefined, 'Security: allRolesRevealed must NOT leak during play');
 console.log('✓ Security Check: Secret words and roles remain hidden during active round');
 
-// Test 1.5: Speaker turns
-assert(lastImpState!.activeSpeakerIndex === 0, 'Active speaker starts at 0');
+// Test 1.5: Speaker turns (randomized start speaker)
+const initialSpeaker = lastImpState!.activeSpeakerIndex;
+assert(typeof initialSpeaker === 'number' && initialSpeaker >= 0 && initialSpeaker < 4, 'Active speaker is valid randomized index');
 impEngine.nextSpeaker();
-assert(lastImpState!.activeSpeakerIndex === 1, 'Active speaker moves to 1');
+assert(lastImpState!.activeSpeakerIndex === (initialSpeaker + 1) % 4, 'Active speaker cycles properly to next player');
 console.log('✓ Clue Speaker turns cycle properly');
 
 // Test 1.6: Start voting

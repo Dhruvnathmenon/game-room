@@ -27,15 +27,18 @@ function RoomCard({ room }: { room: RoomInfo }) {
       style={{ borderLeft: `6px solid ${g.color}` }}
       onClick={() => { sound.tap(); nav(g.path + room.code); }}
     >
-      <span style={{ fontSize: 28 }}>{room.hostAvatar}</span>
+      <span style={{ fontSize: 32 }}>{room.hostAvatar}</span>
       <div style={{ flex: 1, textAlign: 'left' }}>
-        <strong style={{ fontSize: 15 }}>{g.emoji} {g.name}</strong>
-        <div className="muted" style={{ fontSize: 12 }}>
-          Hosted by {room.hostName} · {room.playerCount} player{room.playerCount !== 1 ? 's' : ''} · {room.phase === 'lobby' ? 'In lobby' : 'In progress'}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <strong style={{ fontSize: 16 }}>{g.emoji} {g.name}</strong>
+          <span className="live-dot" title="Live game" />
+        </div>
+        <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
+          Hosted by <strong>{room.hostName}</strong> &bull; {room.playerCount} player{room.playerCount !== 1 ? 's' : ''} in room
         </div>
       </div>
-      <span className="btn primary" style={{ fontSize: 13, padding: '6px 14px', pointerEvents: 'none' }}>
-        Join →
+      <span className="btn primary" style={{ fontSize: 13, padding: '8px 16px', pointerEvents: 'none', borderRadius: 999 }}>
+        Join Now &rarr;
       </span>
     </button>
   );
@@ -73,17 +76,35 @@ export function Hub() {
       {/* Rotating Philosophical Nonsense Card */}
       <BogusQuoteBanner />
 
-      <p className="muted center" style={{ fontSize: 14, fontWeight: 700, margin: '4px 0 12px' }}>
-        {s.games} matches played · {s.wins} wins · {s.fooled} friends fooled
-      </p>
-
-      {/* Live Active Rooms */}
-      {rooms.length > 0 && (
-        <div className="stack" style={{ gap: 10, marginBottom: 8 }}>
-          <h3 style={{ fontSize: 15, margin: 0 }}>🟢 Active Rooms <span className="muted" style={{ fontWeight: 400, fontSize: 13 }}>— tap to jump in</span></h3>
-          {rooms.map((r) => <RoomCard key={r.code} room={r} />)}
+      {/* Dedicated ACTIVE ROOMS Section */}
+      <section className="active-rooms-section">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+          <h2 style={{ fontSize: 16, margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span>🔥</span> Active Rooms ({rooms.length})
+          </h2>
+          {rooms.length > 0 && (
+            <span className="live-pill">LIVE NOW</span>
+          )}
         </div>
-      )}
+
+        {rooms.length > 0 ? (
+          <div className="stack" style={{ gap: 10 }}>
+            {rooms.map((r) => <RoomCard key={r.code} room={r} />)}
+          </div>
+        ) : (
+          <div className="empty-rooms-box pop">
+            <span style={{ fontSize: 24, marginBottom: 4 }}>👀</span>
+            <p style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>No open rooms right now</p>
+            <span className="muted" style={{ fontSize: 12 }}>
+              Pick a game below to host one! It will appear here for all your friends instantly.
+            </span>
+          </div>
+        )}
+      </section>
+
+      <p className="muted center" style={{ fontSize: 14, fontWeight: 700, margin: '8px 0 12px' }}>
+        {s.games} matches played &bull; {s.wins} wins &bull; {s.fooled} friends fooled
+      </p>
 
       {/* Game grid */}
       <div className="grid">

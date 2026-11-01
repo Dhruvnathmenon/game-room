@@ -3,7 +3,7 @@ import { createTransport, type Msg, type Peer, type Transport } from '../../lib/
 import { RolecallEngine } from './engine';
 import type { PlayerMatchSubmission, PublicRolecallState } from './types';
 import type { Profile } from '../psych/types';
-import { registerRoomInLobby, unregisterRoom } from '../../lib/lobby';
+import { registerRoomInLobby, updateRoomInLobby, unregisterRoom } from '../../lib/lobby';
 import { type ChatMsg, parseChatMsg } from '../../components/AnonChat';
 
 export type RolecallRoomStatus = 'connecting' | 'joined' | 'notfound' | 'error' | 'hostleft';
@@ -60,6 +60,7 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
           me.id,
           (s) => {
             applyState(s);
+            updateRoomInLobby({ playerCount: s.players.filter((p) => p.connected !== false).length, phase: s.phase });
             latest = s;
             if (!flushTimer) {
               flushTimer = setTimeout(() => {
