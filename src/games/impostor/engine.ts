@@ -257,8 +257,12 @@ export class ImpostorEngine {
   // --- Voting Phase ---
 
   public submitVote(voterId: string, targetId: string) {
-    this.votes.set(voterId, targetId);
     const active = this.getActivePlayers();
+    // Guard: eliminated or disconnected players are not allowed to vote
+    const isVoterEligible = active.some((p) => p.id === voterId);
+    if (!isVoterEligible) return;
+
+    this.votes.set(voterId, targetId);
 
     if (this.mode === 'local') {
       if (this.voteIndex + 1 < active.length) {

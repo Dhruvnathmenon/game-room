@@ -341,8 +341,10 @@ function OnlineVote({
   actions: ReturnType<typeof useImpostorRoom>['actions'];
 }) {
   const [picked, setPicked] = useState<string | null>(null);
+  const myPlayer = s.players.find((p) => p.id === meId);
+  const isEliminated = myPlayer?.eliminated === true;
   const activePlayers = s.players.filter((p) => !p.eliminated && p.connected !== false);
-  const hasVoted = s.voted?.includes(meId) || picked !== null;
+  const hasVoted = isEliminated || s.voted?.includes(meId) || picked !== null;
   const totalVotes = s.voted?.length ?? 0;
 
   const handleVote = (targetId: string) => {
@@ -355,9 +357,13 @@ function OnlineVote({
   return (
     <section className="panel pop">
       <div className="center">
-        <h2 style={{ fontSize: 24 }}>Who is the Impostor?</h2>
+        <h2 style={{ fontSize: 24 }}>{isEliminated ? '👻 Spectator Mode' : 'Who is the Impostor?'}</h2>
         <p className="muted" style={{ fontSize: 14 }}>
-          {hasVoted ? 'Your vote is locked in ✓' : 'Vote for who gave the most suspicious clue:'}
+          {isEliminated
+            ? 'You were eliminated! You are spectating this vote.'
+            : hasVoted
+            ? 'Your vote is locked in ✓'
+            : 'Vote for who gave the most suspicious clue:'}
         </p>
       </div>
 
