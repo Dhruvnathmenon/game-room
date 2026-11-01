@@ -44,20 +44,20 @@ export function PsychHome() {
         <button
           className="btn primary"
           onClick={() => {
-            sound.tap();
-            setJoining(true);
-          }}
-        >
-          Join Game
-        </button>
-        <button
-          className="btn light"
-          onClick={() => {
             sound.submit();
             nav(`/psych/room/${newCode()}`, { state: { host: { deck: decks[0] } } });
           }}
         >
           Start Game
+        </button>
+        <Link to="/" className="btn light" onClick={() => sound.tap()}>
+          ← Hub (join from active rooms)
+        </Link>
+        <button
+          className="btn ghost"
+          onClick={() => { sound.tap(); setJoining(true); }}
+        >
+          Join via Code
         </button>
         <Link to="/psych/decks" className="btn ghost" onClick={() => sound.tap()}>
           Choose deck
@@ -67,10 +67,7 @@ export function PsychHome() {
       {joining && (
         <div
           className="sheet"
-          onClick={() => {
-            sound.tap();
-            setJoining(false);
-          }}
+          onClick={() => { sound.tap(); setJoining(false); }}
         >
           <form
             className="sheet-card pop"

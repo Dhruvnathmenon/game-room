@@ -3,6 +3,8 @@ import { createTransport, type Msg, type Peer, type Transport } from '../../lib/
 import { ImpostorEngine } from './engine';
 import type { ImpostorSettings, PublicImpostorState } from './types';
 import type { Profile } from '../psych/types';
+import { registerRoomInLobby, unregisterRoom } from '../../lib/lobby';
+import { type ChatMsg, parseChatMsg } from '../../components/AnonChat';
 
 export type RoomStatus = 'connecting' | 'joined' | 'notfound' | 'error' | 'hostleft';
 
@@ -19,12 +21,14 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
   const [status, setStatus] = useState<RoomStatus>('connecting');
   const [myWord, setMyWord] = useState<string | null>(null);
   const [offset, setOffset] = useState(0);
+  const [chatMsg, setChatMsg] = useState<ChatMsg | undefined>();
 
   const tx = useRef<Transport | null>(null);
   const engine = useRef<ImpostorEngine | null>(null);
   const isHost = Boolean(hostInit);
   const meRef = useRef(me);
   meRef.current = me;
+  const lastSnapshotRef = useRef<PublicImpostorState | null>(null);
 
   useEffect(() => {
     const t = createTransport();
@@ -36,6 +40,7 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
     const applyState = (s: PublicImpostorState) => {
       if (s.serverNow) setOffset(s.serverNow - Date.now());
       setState(s);
+      lastSnapshotRef.current = s;
     };
 
     const run = async () => {
@@ -86,11 +91,15 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
         eng.join(me);
         setStatus('joined');
 
+        // Register in global lobby browser
+        registerRoomInLobby({ code, game: 'impostor', hostName: me.name, hostAvatar: me.avatar, playerCount: 1, phase: 'lobby', createdAt: Date.now() });
+
         unsubs.push(
           t.onMessage((m: Msg) => {
             if (m.to && m.to !== me.id) return;
             const from = m.from;
 
+            if (m.t === 'chat') { /* forwarded to all */ t.send(m); return; }
             if (m.t === 'join') {
               eng.join(m.profile as Profile);
               // If match is active, resend this player's private word
@@ -106,6 +115,9 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
               t.send({ t: 'impostor_state', from: me.id, s: eng.snapshot() });
               const w = eng.getPrivateWord(from);
               if (w) t.send({ t: 'secret_word', from: me.id, to: from, word: w });
+            } else if (m.t === 'chat') {
+              const cm = parseChatMsg(m); if (cm) setChatMsg(cm);
+              t.send(m); // relay to all guests
             }
           })
         );
@@ -145,8 +157,13 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
             gotState = true;
             applyState(m.s as PublicImpostorState);
             setStatus('joined');
+            // Persist last room for rejoin
+            try { sessionStorage.setItem('lastRoom', location.pathname); } catch { /* ignore */ }
           } else if (m.t === 'secret_word') {
             setMyWord(String(m.word ?? ''));
+          } else if (m.t === 'chat') {
+            const cm = parseChatMsg(m);
+            if (cm) setChatMsg(cm);
           }
         })
       );
@@ -178,6 +195,7 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
       timers.forEach(clearInterval);
       unsubs.forEach((u) => u());
       if (!isHost) t.send({ t: 'leave', from: me.id });
+      else unregisterRoom();
       engine.current?.close();
       engine.current = null;
       t.close();
@@ -204,8 +222,13 @@ export function useImpostorRoom(code: string, me: Profile, hostInit?: HostInit) 
     directEliminate: (targetId: string) => engine.current?.directEliminate(targetId),
     nextRound: () => engine.current?.nextRound(),
     playAgain: () => engine.current?.startMatch(),
-    updateSettings: (patch: Partial<ImpostorSettings>) => engine.current?.updateSettings(patch)
+    updateSettings: (patch: Partial<ImpostorSettings>) => engine.current?.updateSettings(patch),
+    sendChat: (alias: string, text: string) => {
+      const msg: Msg = { t: 'chat', from: me.id, alias, text, msgId: `${Date.now()}-${Math.random()}` };
+      if (isHost) { const cm = parseChatMsg(msg); if (cm) setChatMsg(cm); tx.current?.send(msg); }
+      else send({ t: 'chat', alias, text, msgId: msg.msgId });
+    }
   };
 
-  return { state, status, myWord, offset, isHost, actions };
+  return { state, status, myWord, offset, isHost, actions, chatMsg };
 }

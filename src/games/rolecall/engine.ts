@@ -71,10 +71,16 @@ export class RolecallEngine {
       existing.color = profile.color;
       existing.connected = true;
     } else if (this.phase === 'lobby') {
+      const takenAvatars = new Set(this.players.map((p) => p.avatar));
+      let resolvedAvatar = profile.avatar;
+      if (takenAvatars.has(resolvedAvatar)) {
+        const ALL = ['😎','🦊','🐸','🐙','🦄','🐼','🐯','🦖','👾','🤖','🧙','🥷','🍕','🌵','🔥','🚀','🎸','🦋','🌊','🎭'];
+        resolvedAvatar = ALL.find((a) => !takenAvatars.has(a)) ?? profile.avatar;
+      }
       this.players.push({
         id: profile.id,
         name: profile.name,
-        avatar: profile.avatar,
+        avatar: resolvedAvatar,
         color: profile.color,
         score: 0,
         connected: true,

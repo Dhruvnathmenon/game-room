@@ -106,12 +106,18 @@ export class ImpostorEngine {
       existing.color = profile.color;
       existing.connected = true;
     } else if (this.phase === 'lobby') {
+      const takenAvatars = new Set(this.players.map((p) => p.avatar));
+      let resolvedAvatar = profile.avatar;
+      if (takenAvatars.has(resolvedAvatar)) {
+        const ALL = ['😎','🦊','🐸','🐙','🦄','🐼','🐯','🦖','👾','🤖','🧙','🥷','🍕','🌵','🔥','🚀','🎸','🦋','🌊','🎭'];
+        resolvedAvatar = ALL.find((a) => !takenAvatars.has(a)) ?? profile.avatar;
+      }
       this.players = [
         ...this.players,
         {
           id: profile.id,
           name: profile.name,
-          avatar: profile.avatar,
+          avatar: resolvedAvatar,
           color: profile.color,
           role: 'civilian',
           word: '',
@@ -208,7 +214,8 @@ export class ImpostorEngine {
     });
 
     this.revealIndex = 0;
-    this.activeSpeakerIndex = 0;
+    const activeAtStart = this.players.filter((p) => !p.eliminated && (this.mode === 'local' || p.connected !== false));
+    this.activeSpeakerIndex = activeAtStart.length > 1 ? Math.floor(Math.random() * activeAtStart.length) : 0;
     this.phase = this.mode === 'local' ? 'pass_reveal' : 'clues';
     this.push();
   }
@@ -359,7 +366,8 @@ export class ImpostorEngine {
     this.round += 1;
     this.votes.clear();
     this.voteIndex = 0;
-    this.activeSpeakerIndex = 0;
+    const activeAtRound = this.getActivePlayers();
+    this.activeSpeakerIndex = activeAtRound.length > 1 ? Math.floor(Math.random() * activeAtRound.length) : 0;
     this.eliminatedPlayer = undefined;
     this.phase = 'clues';
     this.push();

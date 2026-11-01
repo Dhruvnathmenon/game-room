@@ -7,6 +7,7 @@ import type { PublicImpostorState } from '../games/impostor/types';
 import { Avatar } from '../components/Avatar';
 import { SoundToggle } from '../components/SoundToggle';
 import { sound } from '../lib/sound';
+import { AnonChat } from '../components/AnonChat';
 
 export function ImpostorRoomPage() {
   const { code = '' } = useParams();
@@ -16,7 +17,7 @@ export function ImpostorRoomPage() {
   const upper = code.toUpperCase();
   const nav = useNavigate();
 
-  const { state, status, myWord, isHost, actions } = useImpostorRoom(upper, me, hostInit);
+  const { state, status, myWord, isHost, actions, chatMsg } = useImpostorRoom(upper, me, hostInit);
 
   if (status === 'notfound') {
     return <MsgCard title="Room Not Found" body={`No active room found with code ${upper}.`} onBack={() => nav('/impostor')} />;
@@ -64,6 +65,9 @@ export function ImpostorRoomPage() {
       )}
       {state.phase === 'elimination' && (
         <OnlineElimination s={state} isHost={isHost} actions={actions} />
+      )}
+      {state.phase !== 'lobby' && state.phase !== 'gameover' && (
+        <AnonChat onSend={actions.sendChat} incoming={chatMsg} roundKey={state.round} />
       )}
       {state.phase === 'gameover' && (
         <OnlineGameOver s={state} isHost={isHost} actions={actions} />

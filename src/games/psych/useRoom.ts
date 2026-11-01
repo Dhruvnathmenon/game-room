@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { registerRoomInLobby, unregisterRoom } from '../../lib/lobby';
 import { createTransport, type Msg, type Peer, type Transport } from '../../lib/transport';
 import { fetchQuestions } from '../../lib/decks';
 import { PsychEngine } from './engine';
@@ -81,6 +82,7 @@ export function useRoom(code: string, me: Profile, hostInit?: HostInit) {
         engine.current = eng;
         eng.join(me);
         setStatus('joined');
+        registerRoomInLobby({ code, game: 'psych', hostName: me.name, hostAvatar: me.avatar, playerCount: 1, phase: 'lobby', createdAt: Date.now() });
 
         unsubs.push(
           t.onMessage((m: Msg) => {
@@ -146,6 +148,7 @@ export function useRoom(code: string, me: Profile, hostInit?: HostInit) {
       timers.forEach(clearInterval);
       unsubs.forEach((u) => u());
       if (!isHost) t.send({ t: 'leave', from: me.id });
+      else unregisterRoom();
       engine.current?.close();
       engine.current = null;
       t.close();

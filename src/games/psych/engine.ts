@@ -90,7 +90,13 @@ export class PsychEngine {
     if (existing) {
       Object.assign(existing, profile, { connected: true });
     } else if (this.phase === 'lobby') {
-      this.players = [...this.players, { ...profile, connected: true, score: 0 }];
+      const takenAvatars = new Set(this.players.map((p) => p.avatar));
+      let resolvedAvatar = profile.avatar;
+      if (takenAvatars.has(resolvedAvatar)) {
+        const ALL = ['😎','🦊','🐸','🐙','🦄','🐼','🐯','🦖','👾','🤖','🧙','🥷','🍕','🌵','🔥','🚀','🎸','🦋','🌊','🎭'];
+        resolvedAvatar = ALL.find((a) => !takenAvatars.has(a)) ?? profile.avatar;
+      }
+      this.players = [...this.players, { ...profile, avatar: resolvedAvatar, connected: true, score: 0 }];
     } else {
       // Late joiners can watch but not play mid-game; they join the next game.
       return;

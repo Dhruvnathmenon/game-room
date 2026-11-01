@@ -3,6 +3,8 @@ import { createTransport, type Msg, type Peer, type Transport } from '../../lib/
 import { RolecallEngine } from './engine';
 import type { PlayerMatchSubmission, PublicRolecallState } from './types';
 import type { Profile } from '../psych/types';
+import { registerRoomInLobby, unregisterRoom } from '../../lib/lobby';
+import { type ChatMsg, parseChatMsg } from '../../components/AnonChat';
 
 export type RolecallRoomStatus = 'connecting' | 'joined' | 'notfound' | 'error' | 'hostleft';
 
@@ -18,6 +20,7 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
   const [state, setState] = useState<PublicRolecallState | null>(null);
   const [status, setStatus] = useState<RolecallRoomStatus>('connecting');
   const [offset, setOffset] = useState(0);
+  const [chatMsg, setChatMsg] = useState<ChatMsg | undefined>();
 
   const tx = useRef<Transport | null>(null);
   const engine = useRef<RolecallEngine | null>(null);
@@ -71,6 +74,8 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
         eng.join(me);
         setStatus('joined');
 
+        registerRoomInLobby({ code, game: 'rolecall', hostName: me.name, hostAvatar: me.avatar, playerCount: 1, phase: 'lobby', createdAt: Date.now() });
+
         unsubs.push(
           t.onMessage((m: Msg) => {
             if (m.to && m.to !== me.id) return;
@@ -86,6 +91,9 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
               eng.submitTieBreakerVote(from, String(m.candidateId ?? ''));
             } else if (m.t === 'settings') {
               eng.updateSettings(m.settings as { is18Plus?: boolean });
+            } else if (m.t === 'chat') {
+              const cm = parseChatMsg(m); if (cm) setChatMsg(cm);
+              t.send(m); // relay to all guests
             } else if (m.t === 'sync') {
               t.send({ t: 'rolecall_state', from: me.id, s: eng.snapshot() });
             }
@@ -120,6 +128,9 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
             gotState = true;
             applyState(m.s as PublicRolecallState);
             setStatus('joined');
+            try { sessionStorage.setItem('lastRoom', location.pathname); } catch { /* ignore */ }
+          } else if (m.t === 'chat') {
+            const cm = parseChatMsg(m); if (cm) setChatMsg(cm);
           }
         })
       );
@@ -151,6 +162,7 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
       timers.forEach(clearInterval);
       unsubs.forEach((u) => u());
       if (!isHost) t.send({ t: 'leave', from: me.id });
+      else unregisterRoom();
       engine.current = null;
       t.close();
     };
@@ -187,8 +199,13 @@ export function useRolecallRoom(code: string, me: Profile, hostInit?: RolecallHo
       }
     },
     advanceToNextRound: () => engine.current?.advanceToNextRound(),
-    playAgain: () => engine.current?.startMatch()
+    playAgain: () => engine.current?.startMatch(),
+    sendChat: (alias: string, text: string) => {
+      const msg: Msg = { t: 'chat', from: me.id, alias, text, msgId: `${Date.now()}-${Math.random()}` };
+      if (isHost) { const cm = parseChatMsg(msg); if (cm) setChatMsg(cm); tx.current?.send(msg); }
+      else send({ t: 'chat', alias, text, msgId: msg.msgId });
+    }
   };
 
-  return { state, status, offset, isHost, actions };
+  return { state, status, offset, isHost, actions, chatMsg };
 }

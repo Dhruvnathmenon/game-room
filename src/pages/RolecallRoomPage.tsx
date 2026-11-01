@@ -8,6 +8,7 @@ import { SoundToggle } from '../components/SoundToggle';
 
 import { DragMatchBoard } from '../components/DragMatchBoard';
 import { sound } from '../lib/sound';
+import { AnonChat } from '../components/AnonChat';
 
 export function RolecallRoomPage() {
   const { code = '' } = useParams();
@@ -17,7 +18,7 @@ export function RolecallRoomPage() {
   const upper = code.toUpperCase();
   const nav = useNavigate();
 
-  const { state, status, isHost, actions } = useRolecallRoom(upper, me, hostInit);
+  const { state, status, isHost, actions, chatMsg } = useRolecallRoom(upper, me, hostInit);
 
   if (status === 'notfound') {
     return <MsgCard title="Room Not Found" body={`No active room found with code ${upper}.`} onBack={() => nav('/rolecall')} />;
@@ -70,6 +71,9 @@ export function RolecallRoomPage() {
       )}
       {state.phase === 'scores' && (
         <ScoresView s={state} isHost={isHost} actions={actions} />
+      )}
+      {state.phase !== 'lobby' && state.phase !== 'gameover' && (
+        <AnonChat onSend={actions.sendChat} incoming={chatMsg} roundKey={state.round} />
       )}
       {state.phase === 'gameover' && (
         <GameOverView s={state} isHost={isHost} actions={actions} />
